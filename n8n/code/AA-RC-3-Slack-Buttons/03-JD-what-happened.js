@@ -1245,7 +1245,7 @@ function sqlSaveTestRun(score, total, details) {
 
 // ===== this step =====
 const r = $input.first().json;
-const s = $('Load settings (Postgres)').first().json;
+const s = $('Load settings (Execute a SQL query)').first().json;
 const a = $("Check it's really Slack (Code in JavaScript)").first().json.a;
 if (!r.changed) {
   const c = r.current || {};

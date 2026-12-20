@@ -6,14 +6,15 @@ import fs from "node:fs";
 import path from "node:path";
 
 const LABEL = {
-  "n8n-nodes-base.code": "Code in JavaScript", "n8n-nodes-base.httpRequest": "HTTP Request", "n8n-nodes-base.postgres": "Postgres",
+  "n8n-nodes-base.code": "Code in JavaScript", "n8n-nodes-base.httpRequest": "HTTP Request", "n8n-nodes-base.postgres": "Execute a SQL query",
   "n8n-nodes-base.if": "If", "n8n-nodes-base.switch": "Switch", "n8n-nodes-base.webhook": "Webhook",
-  "n8n-nodes-base.respondToWebhook": "Respond to Webhook", "n8n-nodes-base.extractFromFile": "Extract from File",
-  "n8n-nodes-base.gmail": "Gmail", "n8n-nodes-base.gmailTrigger": "Gmail Trigger", "n8n-nodes-base.scheduleTrigger": "Schedule Trigger",
+  "n8n-nodes-base.respondToWebhook": "Respond to Webhook", "n8n-nodes-base.extractFromFile": "Extract from PDF",
+  "n8n-nodes-base.gmail": "Send a message", "n8n-nodes-base.gmailTrigger": "Gmail Trigger", "n8n-nodes-base.scheduleTrigger": "Schedule Trigger",
   "n8n-nodes-base.errorTrigger": "Error Trigger", "n8n-nodes-base.manualTrigger": "Manual Trigger", "n8n-nodes-base.noOp": "No Operation, do nothing",
   "n8n-nodes-base.formTrigger": "On form submission",
 };
-// "Name" -> "Name (Node type)". Names that already end with their type stay as they are.
+// "Name" -> "Name (default n8n name)": newer n8n names action nodes after what they do
+// (a Postgres query node is "Execute a SQL query", Gmail send is "Send a message"). Names that already end with their type stay as they are.
 export const suffixed = (n) => {
   const label = LABEL[n.type];
   if (!label || n.name.endsWith(` (${label})`)) return n.name;

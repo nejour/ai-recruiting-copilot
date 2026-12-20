@@ -1245,7 +1245,7 @@ function sqlSaveTestRun(score, total, details) {
 
 // ===== this step =====
 const k = $('Keep the raw request (Code in JavaScript)').first().json;
-const s = $('Load settings (Postgres)').first().json;
+const s = $('Load settings (Execute a SQL query)').first().json;
 const v = verifySlack({ rawBody: k.raw, timestamp: k.ts, signature: k.sig, signingSecret: s.slack_signing_secret });
 const a = parseAction(k.raw ? parseForm(k.raw) : k.body);
 const say = (t) => [{ json: { route: 'tell', response_url: a.response_url, eph: { response_type: 'ephemeral', replace_original: false, text: t } } }];

@@ -176,7 +176,7 @@ function candidateOpportunityBody({ pipelineId, stageId }, c, role, contactId, l
 
 
 // ===== this step =====
-const s = $('Load settings (Postgres)').first().json;
+const s = $('Load settings (Execute a SQL query)').first().json;
 const d = $('Can we start outreach? (Code in JavaScript)').first().json;
 const contact = $('GHL: create/update contact (HTTP Request)').first().json;
 const contactId = (contact.contact && contact.contact.id) || contact.id || null;

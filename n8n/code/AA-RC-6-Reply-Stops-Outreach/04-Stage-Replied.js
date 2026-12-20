@@ -176,7 +176,7 @@ function candidateOpportunityBody({ pipelineId, stageId }, c, role, contactId, l
 
 
 // ===== this step =====
-const s = $('Load settings (Postgres)').first().json;
+const s = $('Load settings (Execute a SQL query)').first().json;
 const pipes = $input.first().json;
 return $('Move in GHL? (If)').all().map((it) => {
   try { const ids = pickStage(pipes, s.ghl_pipeline_name, 'Replied'); return { json: { opp: it.json.ghl, body: { pipelineId: ids.pipelineId, pipelineStageId: ids.stageId } } }; }

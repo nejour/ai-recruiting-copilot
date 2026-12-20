@@ -682,7 +682,7 @@ function geminiOcrRequest(fileBase64, mime) {
 
 // ===== this step =====
 const f = $('Read the file (Code in JavaScript)').first().json;
-const reg = $('Register file (Postgres)').first().json;
+const reg = $('Register file (Execute a SQL query)').first().json;
 let text = '', method = null, problem = null;
 if (f.kind === 'docx') { if (f.read_error) problem = 'The Word file could not be opened: ' + f.read_error; else { text = f.text || ''; method = 'docx'; } }
 else if (f.kind === 'pdf') { text = String($input.first().json.text || ''); method = 'pdf_text'; }

@@ -176,7 +176,7 @@ function candidateOpportunityBody({ pipelineId, stageId }, c, role, contactId, l
 
 
 // ===== this step =====
-const s = $('Load settings (Postgres)').first().json;
+const s = $('Load settings (Execute a SQL query)').first().json;
 const pipes = $input.first().json;
 const closes = $('Sort them (Code in JavaScript)').first().json.closes || [];
 let ids = null, names = {};

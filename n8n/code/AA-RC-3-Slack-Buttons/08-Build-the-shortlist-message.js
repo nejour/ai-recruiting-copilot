@@ -929,7 +929,7 @@ function plainText(blocks) {
 
 
 // ===== this step =====
-const s = $('Load settings (Postgres)').first().json;
+const s = $('Load settings (Execute a SQL query)').first().json;
 const p = $('Pick the top 5 (Code in JavaScript)').first().json;
 const role = $input.first().json.role;
 const items = $input.first().json.items || [];

@@ -133,7 +133,7 @@ function geminiJson(resp) {
 // ===== this step =====
 const out = [];
 const replies = $('Keep new replies (Code in JavaScript)').all();
-$('Stop the sequence (Postgres)').all().forEach((it, i) => {
+$('Stop the sequence (Execute a SQL query)').all().forEach((it, i) => {
   const r = it.json, ev = replies[i] ? replies[i].json : {};
   if (r.stopped) out.push({ json: { ghl: r.ghl_opportunity_id || null, text: '💬 *' + r.name + '* replied about *' + r.role_title + '*. Outreach stopped (' + r.cancelled + ' planned email(s) cancelled). Over to you!' + (ev.snippet ? '\n> ' + ev.snippet : '') } });
   else if (r.kind === 'client_jd') out.push({ json: { ghl: null, text: '📨 The client replied to the JD for *' + r.role_title + '*: ' + (ev.snippet || ev.subject || '') } });

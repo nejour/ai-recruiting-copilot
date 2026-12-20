@@ -930,7 +930,7 @@ function plainText(blocks) {
 
 // ===== this step =====
 const pick = (n) => { try { return $(n).first().json; } catch (e) { return null; } };
-const s = $('Load settings (Postgres)').first().json;
+const s = $('Load settings (Execute a SQL query)').first().json;
 const api = pick('Portal ask API (Webhook)');
 if (api) {
   const q = String((api.body || {}).question || '').trim().slice(0, 500);

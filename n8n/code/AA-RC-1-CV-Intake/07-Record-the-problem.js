@@ -447,7 +447,7 @@ function sqlSaveTestRun(score, total, details) {
 
 // ===== this step =====
 const f = $('Read the file (Code in JavaScript)').first().json;
-const reg = $('Register file (Postgres)').first().json;
+const reg = $('Register file (Execute a SQL query)').first().json;
 const j = $input.first().json;
 const err = j.error && (j.error.message || j.error.description || JSON.stringify(j.error));
 const status = err ? 'failed' : (j.status || 'unreadable');

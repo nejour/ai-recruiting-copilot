@@ -449,7 +449,7 @@ function sqlSaveTestRun(score, total, details) {
 // Fallbacks if the database itself is down. EDIT THESE LINES ONCE.
 const FALLBACK = { slack_channel: '#aa-recruiting', alert_email: 'you@example.com', slack_api_base: 'https://slack.com/api' };
 const t = $('When any workflow fails (Error Trigger)').first().json;
-const s = $('Load settings (Postgres)').first().json || {};
+const s = $('Load settings (Execute a SQL query)').first().json || {};
 const ex = t.execution || {}; const err = ex.error || (t.trigger && t.trigger.error) || {};
 const text = '🚨 *' + ((t.workflow && t.workflow.name) || 'A workflow') + '* failed' + (ex.lastNodeExecuted ? ' at step "' + ex.lastNodeExecuted + '"' : '') +
   '\n' + (err.message || 'Unknown error') + (err.description ? '\n' + err.description : '') + (ex.url ? '\nOpen the run: ' + ex.url : '') + '\nTime: ' + new Date().toISOString();

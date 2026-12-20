@@ -1461,7 +1461,7 @@ function sqlSaveTestRun(score, total, details) {
 
 // ===== this step =====
 const q = $('Read the question (Code in JavaScript)').first().json;
-const s = $('Load settings (Postgres)').first().json;
+const s = $('Load settings (Execute a SQL query)').first().json;
 const { reqs, how } = understandQuestion($('Gemini: understand the question (HTTP Request)').first().json, q.question);
 const row = $input.first().json;
 const r = search(reqs, row.candidates || [], { mode: 'ask' });

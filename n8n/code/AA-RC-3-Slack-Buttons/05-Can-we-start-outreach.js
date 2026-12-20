@@ -560,7 +560,7 @@ function sqlSaveTestRun(score, total, details) {
 // ===== this step =====
 const c = $input.first().json || {};
 const a = $("Check it's really Slack (Code in JavaScript)").first().json.a;
-const s = $('Load settings (Postgres)').first().json;
+const s = $('Load settings (Execute a SQL query)').first().json;
 const say = (t) => [{ json: { ok: false, response_url: a.response_url, eph: { response_type: 'ephemeral', replace_original: false, text: t } } }];
 if (!c.item_id) return say('This shortlist entry no longer exists.');
 if (c.approval_token !== a.token) return say('⛔ This button is not valid.');

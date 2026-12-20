@@ -929,7 +929,7 @@ function plainText(blocks) {
 
 
 // ===== this step =====
-const s = $('Load settings (Postgres)').first().json;
+const s = $('Load settings (Execute a SQL query)').first().json;
 const a = $("Check it's really Slack (Code in JavaScript)").first().json.a;
 const role = $input.first().json.role;
 return [{ json: { update: { channel: a.channel, ts: a.ts, text: 'Shortlist for ' + role.title, blocks: shortlistBlocks(role, $input.first().json.items || [], { understood: role.understood, portalUrl: s.portal_url }) } } }];

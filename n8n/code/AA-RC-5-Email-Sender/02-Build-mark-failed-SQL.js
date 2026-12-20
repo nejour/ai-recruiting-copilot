@@ -448,4 +448,4 @@ function sqlSaveTestRun(score, total, details) {
 // ===== this step =====
 const e = $json.error;
 const msg = (e && (e.message || e.description)) || (typeof e === 'string' ? e : JSON.stringify($json).slice(0, 300));
-return { json: { sql: sqlMarkFailed($('Claim due emails (Postgres)').item.json.id, msg) } };
+return { json: { sql: sqlMarkFailed($('Claim due emails (Execute a SQL query)').item.json.id, msg) } };

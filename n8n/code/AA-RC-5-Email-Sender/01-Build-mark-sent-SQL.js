@@ -446,4 +446,4 @@ function sqlSaveTestRun(score, total, details) {
 
 
 // ===== this step =====
-return { json: { sql: sqlMarkSent($('Claim due emails (Postgres)').item.json.id, $json.id || null, $json.threadId || null) } };
+return { json: { sql: sqlMarkSent($('Claim due emails (Execute a SQL query)').item.json.id, $json.id || null, $json.threadId || null) } };

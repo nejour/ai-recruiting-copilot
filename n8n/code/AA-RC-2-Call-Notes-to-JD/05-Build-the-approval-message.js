@@ -929,6 +929,6 @@ function plainText(blocks) {
 
 
 // ===== this step =====
-const s = $('Load settings (Postgres)').first().json;
+const s = $('Load settings (Execute a SQL query)').first().json;
 const role = $input.first().json;
 return [{ json: { role, msg: { channel: s.slack_channel, text: 'New job description to approve: ' + role.title, blocks: jdBlocks(role, { portalUrl: s.portal_url }) } } }];
