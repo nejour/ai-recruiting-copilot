@@ -75,7 +75,7 @@
       "typeVersion": 2,
       "position": [
         720,
-        0
+        -180
       ],
       "alwaysOutputData": true
     },
@@ -111,7 +111,7 @@
       "typeVersion": 2.2,
       "position": [
         960,
-        -160
+        -180
       ]
     },
     {
@@ -142,7 +142,7 @@
       "typeVersion": 4.5,
       "position": [
         1200,
-        -176
+        -180
       ],
       "credentials": {
         "httpHeaderAuth": {
@@ -165,7 +165,7 @@
       "typeVersion": 2,
       "position": [
         1440,
-        -240
+        -300
       ],
       "onError": "continueErrorOutput"
     },
@@ -185,7 +185,7 @@
       "typeVersion": 2.1,
       "position": [
         1680,
-        -144
+        -160
       ],
       "credentials": {
         "gmailOAuth2": {
@@ -206,8 +206,8 @@
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.8,
       "position": [
-        960,
-        200
+        720,
+        180
       ],
       "credentials": {
         "postgres": {
@@ -248,8 +248,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1200,
-        200
+        960,
+        180
       ]
     },
     {
@@ -289,12 +289,12 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        1440,
-        200
+        1200,
+        180
       ],
       "credentials": {
         "httpHeaderAuth": {
-          "id": "aaRcGhlKey000001",
+          "id": "3UzFbEJvswNVGLMq",
           "name": "AA-RC GHL Private Integration"
         }
       },
@@ -305,15 +305,15 @@
     },
     {
       "parameters": {
-        "jsCode": "// Finds our pipeline and its stages in GoHighLevel, then plans:\n//  - one \"close\" item per candidate who never replied (move to Closed - No Response)\n//  - one \"sync\" item to copy manual stage moves from GHL back to the database\nfunction findPipeline(resp, name) {\n  const norm = (s) => String(s || '').trim().toLowerCase();\n  return ((resp && resp.pipelines) || []).find((p) => norm(p.name) === norm(name)) || null;\n}\nconst s = $('Load settings (Execute a SQL query)').first().json;\nconst pipes = $input.first().json;\nconst closes = $('Sort them (Code in JavaScript)').first().json.closes || [];\nconst p = findPipeline(pipes, s.ghl_pipeline_name);\nif (!p) return [{ json: { kind: 'skip', error: 'GoHighLevel pipeline \"' + s.ghl_pipeline_name + '\" not found (or GHL could not be reached).' } }];\nconst names = {};\nfor (const st of p.stages || []) names[st.id] = st.name;\nconst closed = (p.stages || []).find((st) => String(st.name).trim().toLowerCase() === 'closed - no response');\nconst out = [];\nif (closed) for (const opp of closes) out.push({ json: { kind: 'close', opp, body: { pipelineId: p.id, pipelineStageId: closed.id } } });\nout.push({ json: { kind: 'sync', pipelineId: p.id, names } });\nreturn out;\n"
+        "jsCode": "// Finds our pipeline and its stages in GoHighLevel, then plans:\n//  - one \"close\" item per candidate who never replied (move to Closed - No Response)\n//  - one \"sync\" item to copy manual stage moves from GHL back to the database\nfunction findPipeline(resp, name) {\n  const norm = (s) => String(s || '').trim().toLowerCase();\n  return ((resp && resp.pipelines) || []).find((p) => norm(p.name) === norm(name)) || null;\n}\nconst s = $('Load settings (Execute a SQL query)').first().json;\nconst pipes = $input.first().json;\nconst closes = $('Find new problems (Execute a SQL query)').all().map((i) => i.json.ghl_opportunity_id).filter(Boolean);\nconst p = findPipeline(pipes, s.ghl_pipeline_name);\nif (!p) return [{ json: { kind: 'skip', error: 'GoHighLevel pipeline \"' + s.ghl_pipeline_name + '\" not found (or GHL could not be reached).' } }];\nconst names = {};\nfor (const st of p.stages || []) names[st.id] = st.name;\nconst closed = (p.stages || []).find((st) => String(st.name).trim().toLowerCase() === 'closed - no response');\nconst out = [];\nif (closed) for (const opp of closes) out.push({ json: { kind: 'close', opp, body: { pipelineId: p.id, pipelineStageId: closed.id } } });\nout.push({ json: { kind: 'sync', pipelineId: p.id, names } });\nreturn out;\n"
       },
       "id": "183a647e-21a6-5e6e-98d5-f9535a1ab901",
       "name": "Plan GHL moves (Code in JavaScript)",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1680,
-        200
+        1440,
+        180
       ]
     },
     {
@@ -380,8 +380,8 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
-        1920,
-        200
+        1680,
+        180
       ]
     },
     {
@@ -415,12 +415,12 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        2160,
-        112
+        1920,
+        80
       ],
       "credentials": {
         "httpHeaderAuth": {
-          "id": "aaRcGhlKey000001",
+          "id": "3UzFbEJvswNVGLMq",
           "name": "AA-RC GHL Private Integration"
         }
       },
@@ -474,12 +474,12 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        2160,
-        304
+        1920,
+        280
       ],
       "credentials": {
         "httpHeaderAuth": {
-          "id": "aaRcGhlKey000001",
+          "id": "3UzFbEJvswNVGLMq",
           "name": "AA-RC GHL Private Integration"
         }
       },
@@ -497,8 +497,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2400,
-        304
+        2160,
+        280
       ]
     },
     {
@@ -512,8 +512,8 @@
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.8,
       "position": [
-        2640,
-        304
+        2400,
+        280
       ],
       "credentials": {
         "postgres": {
@@ -534,7 +534,7 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        920,
+        680,
         -420
       ]
     },
@@ -550,8 +550,8 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        920,
-        460
+        680,
+        420
       ]
     }
   ],
@@ -585,6 +585,11 @@
             "node": "Sort them (Code in JavaScript)",
             "type": "main",
             "index": 0
+          },
+          {
+            "node": "Count GHL cards (Execute a SQL query)",
+            "type": "main",
+            "index": 0
           }
         ]
       ]
@@ -594,11 +599,6 @@
         [
           {
             "node": "Anything to report? (If)",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Count GHL cards (Execute a SQL query)",
             "type": "main",
             "index": 0
           }
