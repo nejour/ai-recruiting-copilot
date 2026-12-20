@@ -24,7 +24,7 @@
     {
       "parameters": {
         "operation": "executeQuery",
-        "query": "select s.*, (select count(*) from pipeline where ghl_opportunity_id is not null)::int as ghl_cards from app_settings s",
+        "query": "select * from app_settings",
         "options": {}
       },
       "id": "73da2a34-90eb-5ed9-9e88-755ec63a848c",
@@ -197,6 +197,28 @@
     },
     {
       "parameters": {
+        "operation": "executeQuery",
+        "query": "select count(*)::int as ghl_cards from pipeline where ghl_opportunity_id is not null",
+        "options": {}
+      },
+      "id": "86dedbca-747d-59e2-9908-de177b1d168b",
+      "name": "Count GHL cards (Execute a SQL query)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        960,
+        200
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "qy9GPRfPZaw8ItZb",
+          "name": "AA-RC Supabase"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
         "conditions": {
           "options": {
             "caseSensitive": true,
@@ -206,8 +228,8 @@
           },
           "conditions": [
             {
-              "id": "ac9adfcb-803b-5d45-a035-70a838d569fc",
-              "leftValue": "={{ $('Load settings (Execute a SQL query)').first().json.ghl_cards > 0 }}",
+              "id": "eefce4ab-0fe2-5429-9b96-7034c7bb74e1",
+              "leftValue": "={{ $json.ghl_cards > 0 }}",
               "rightValue": "",
               "operator": {
                 "type": "boolean",
@@ -226,7 +248,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        960,
+        1200,
         200
       ]
     },
@@ -267,7 +289,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        1200,
+        1440,
         200
       ],
       "credentials": {
@@ -290,7 +312,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1440,
+        1680,
         200
       ]
     },
@@ -358,7 +380,7 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
-        1680,
+        1920,
         200
       ]
     },
@@ -393,7 +415,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        1920,
+        2160,
         112
       ],
       "credentials": {
@@ -452,7 +474,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        1920,
+        2160,
         304
       ],
       "credentials": {
@@ -475,7 +497,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2160,
+        2400,
         304
       ]
     },
@@ -490,7 +512,7 @@
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.8,
       "position": [
-        2400,
+        2640,
         304
       ],
       "credentials": {
@@ -520,7 +542,7 @@
       "parameters": {
         "content": "### Row 2: GoHighLevel, only when it has cards from us\nMoves silent candidates to **Closed - No Response** and copies manual stage moves (Interviewing, Placed...) back to the database. Skipped while no candidate has been approved yet.",
         "height": 160,
-        "width": 640,
+        "width": 1700,
         "color": 6
       },
       "id": "5f973540-a58a-532b-9261-e56c2bbc12b7",
@@ -575,6 +597,17 @@
             "type": "main",
             "index": 0
           },
+          {
+            "node": "Count GHL cards (Execute a SQL query)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Count GHL cards (Execute a SQL query)": {
+      "main": [
+        [
           {
             "node": "Anything in GoHighLevel? (If)",
             "type": "main",
