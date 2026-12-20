@@ -67,7 +67,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Turns the rows from \"Find new problems\" into one Slack message + a list of GHL cards to close.\nconst rows = $input.all().map((i) => i.json);\nconst alerts = rows.filter((r) => r.alert_key);\nconst closes = rows.filter((r) => r.ghl_opportunity_id).map((r) => r.ghl_opportunity_id);\nconst icon = (l) => (l === 'error' ? '🚨' : l === 'info' ? 'ℹ️' : '⚠️');\nreturn [{ json: { any: alerts.length > 0, closes,\n  text: '*Watchdog: ' + alerts.length + ' new item(s)*\\n' + alerts.map((r) => icon(r.level) + ' *' + r.title + '*: ' + r.details).join('\\n') } }];\n"
+        "jsCode": "// Row 1 only: turns the problems found into one Slack message.\nconst rows = $input.all().map((i) => i.json);\nconst alerts = rows.filter((r) => r.alert_key);\nconst icon = (l) => (l === 'error' ? '🚨' : l === 'info' ? 'ℹ️' : '⚠️');\nreturn [{ json: { any: alerts.length > 0,\n  text: '*Watchdog: ' + alerts.length + ' new item(s)*\\n' + alerts.map((r) => icon(r.level) + ' *' + r.title + '*: ' + r.details).join('\\n') } }];\n"
       },
       "id": "6a076f01-7830-579e-8f64-5987d71fc38d",
       "name": "Sort them (Code in JavaScript)",
