@@ -2,3 +2,5 @@
 .env.local
 node_modules/
 .vercel/
+Steps/
+n8n/

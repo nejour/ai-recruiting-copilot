@@ -1,7 +1,6 @@
 # My workflows (built by hand in n8n)
 
 These are the workflows as I built them myself in n8n, exported from my instance.
-`n8n/` holds the generated reference versions they were built from.
 
 | File | What it does |
 |---|---|

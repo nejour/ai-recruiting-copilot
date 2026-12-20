@@ -1,7 +1,7 @@
 # AI Recruiting Copilot (AA-)
 
-Live portal: `https://<your-project>.vercel.app` (fill in after deploying, see `Steps/Project-3-Step-by-Step-Guide.md`) · Repo: https://github.com/nejour/ai-recruiting-copilot
-Slack: `#aa-recruiting` in your own workspace (`/aa-ask` + Approve buttons) · n8n workflows: `n8n/*.json` · Preview with no accounts: `npm run demo`
+Live portal: `https://<your-project>.vercel.app` (fill in after deploying) · Repo: https://github.com/nejour/ai-recruiting-copilot
+Slack: `#aa-recruiting` in your own workspace (`/aa-ask` + Approve buttons) · n8n workflows: `my-workflows/*.json` · Preview with no accounts: `npm run demo`
 
 ## How it works
 
@@ -130,8 +130,7 @@ Data (made up with AI, messy on purpose, see `data/README.md`)
 - The portal is read-only for GHL: stages moved in GHL show up within 15 minutes, not instantly.
 
 ## Files
-- `n8n/` the 9 workflows + `n8n/README.md` · `supabase/schema.sql` · `slack/app-manifest.yml`
+- `my-workflows/` the workflows as built in n8n · `supabase/schema.sql` · `slack/app-manifest.yml`
 - `index.html` portal · `api/` Vercel functions · `lib/` all logic · `tests/` (+ `tests/e2e/` n8n end-to-end harness)
 - `data/transcripts/` 5 call notes · `data/cvs/` 60 CVs · `data/extra-tests/` 2 unreadable files · `data/test-questions.json` · `data/ground-truth/` how the data was made
 - `scripts/` build workflows, upload CVs, send transcripts, local preview, data generators (`scripts/data/`)
-- `Steps/Project-3-Step-by-Step-Guide.md` setup, tests and the Loom script
