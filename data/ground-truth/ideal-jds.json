@@ -1,0 +1,83 @@
+{
+  "01-brightpath-growth-ghl-specialist.txt": {
+    "title": "GoHighLevel Automation Specialist", "client_company": "Brightpath Growth", "client_contact": "Dana Whitfield", "client_email": "dana@brightpathgrowth.example",
+    "summary": "Brightpath Growth is a 22-person marketing agency in Tampa that runs lead generation for dental practices and med spas, entirely on GoHighLevel. You will own the GoHighLevel build for new client sub-accounts and keep their automations running.",
+    "responsibilities": ["Set up about eight new GoHighLevel sub-accounts a month from snapshots", "Build workflows, calendars, pipelines and missed-call text back", "Connect GoHighLevel to Google Sheets, Slack and practice software with Zapier or Make", "Build simple funnel pages in GoHighLevel", "Work daily with the account managers and the current GHL specialist"],
+    "must_haves": [
+      {"text": "3+ years of hands-on GoHighLevel (workflows, snapshots, calendars)", "term": "GoHighLevel", "kind": "skill", "min_years": 3, "level": "any", "quote": "Let's say three years minimum"},
+      {"text": "Strong with Zapier or Make, including webhooks", "term": "Zapier or Make", "kind": "skill", "min_years": 0, "level": "any", "quote": "they need to know at least one of Zapier or Make well enough"},
+      {"text": "Fluent English for daily calls", "term": "English", "kind": "language", "min_years": 0, "level": "fluent", "quote": "English has to be fluent, they'll be on calls with our account managers every day"}
+    ],
+    "nice_to_haves": [
+      {"text": "Arabic (two new dental groups in Dubai)", "term": "Arabic", "kind": "language", "min_years": 0, "level": "any", "quote": "if they speak Arabic, that's a big plus"},
+      {"text": "n8n", "term": "n8n", "kind": "skill", "min_years": 0, "level": "any", "quote": "That would be a nice bonus, not a must"}
+    ],
+    "not_required": ["ActiveCampaign", "Copywriting", "Design"],
+    "hours": "At least 4 hours overlap, 9am-1pm Eastern, every weekday", "employment": "Full time (40 h), long term, contractor", "pay": "$15-22 per hour depending on experience", "start_date": "Within 2-3 weeks", "budget_max_usd_per_hour": 22
+  },
+  "02-ledgerly-bilingual-customer-success.txt": {
+    "title": "Bilingual Customer Success Manager (Spanish/English)", "client_company": "Ledgerly", "client_contact": "Priya Shah", "client_email": "priya.shah@ledgerly.example",
+    "summary": "Ledgerly makes invoicing and payments software for small businesses and has just launched in Mexico and Colombia. You will own about 80 Latin American accounts, in Spanish and English.",
+    "responsibilities": ["Run onboarding calls in Spanish and English", "Hold check-ins and renewals for about 80 LatAm accounts", "Spot churn risk early", "Help in the Zendesk ticket queue when it is busy", "Look up deals in HubSpot CRM"],
+    "must_haves": [
+      {"text": "Fully fluent Spanish", "term": "Spanish", "kind": "language", "min_years": 0, "level": "fluent", "quote": "we need a customer success manager who is fully fluent in spanish"},
+      {"text": "2+ years in customer success or account management at a SaaS company", "term": "Customer Success", "kind": "skill", "min_years": 2, "level": "any", "quote": "at least two years in customer success or account management at a SaaS company"},
+      {"text": "Zendesk", "term": "Zendesk", "kind": "skill", "min_years": 0, "level": "any", "quote": "they need to know zendesk, I don't want to train someone on the basics"},
+      {"text": "Fluent English", "term": "English", "kind": "language", "min_years": 0, "level": "fluent", "quote": "fluent english too obviously"}
+    ],
+    "nice_to_haves": [
+      {"text": "HubSpot CRM", "term": "HubSpot", "kind": "skill", "min_years": 0, "level": "any", "quote": "hubspot is a nice to have actually because sales still uses hubspot crm"}
+    ],
+    "not_required": ["Salesforce", "Outbound-only sales profiles"],
+    "hours": "9am-5pm Central, full overlap", "employment": "Full time", "pay": "$1,800-2,400 per month", "start_date": "January 5", "budget_max_usd_per_hour": 14
+  },
+  "03-parcelwise-fullstack-developer.txt": {
+    "title": "Full-Stack Developer (React + Node.js)", "client_company": "Parcelwise", "client_contact": "Jordan Lee", "client_email": "jordan@parcelwise.example",
+    "summary": "Parcelwise is a last-mile delivery software startup in Chicago with eleven engineers. You will work on the customer dashboard and the driver app back end.",
+    "responsibilities": ["Build features in the React customer dashboard", "Write Node.js (Express, Fastify) services for the driver app", "Write SQL and migrations in PostgreSQL", "Join standup at 10am Central and work async on Slack"],
+    "must_haves": [
+      {"text": "4+ years of production React", "term": "React", "kind": "skill", "min_years": 4, "level": "any", "quote": "For React I want at least four years"},
+      {"text": "Node.js in production", "term": "Node.js", "kind": "skill", "min_years": 0, "level": "any", "quote": "they must have done Node.js in production"},
+      {"text": "Comfortable with PostgreSQL", "term": "PostgreSQL", "kind": "skill", "min_years": 0, "level": "any", "quote": "Postgres they need to be comfortable writing SQL, migrations"}
+    ],
+    "nice_to_haves": [
+      {"text": "TypeScript", "term": "TypeScript", "kind": "skill", "min_years": 0, "level": "any", "quote": "Nice to have. They'll pick it up fast"},
+      {"text": "AWS", "term": "AWS", "kind": "skill", "min_years": 0, "level": "any", "quote": "AWS also nice to have"},
+      {"text": "Docker", "term": "Docker", "kind": "skill", "min_years": 0, "level": "any", "quote": "Docker nice to have"}
+    ],
+    "not_required": ["Vue.js", "Logistics background"],
+    "hours": "Standup 10am Central, available until at least 1pm Central", "employment": "Full time contractor", "pay": "$35-50 per hour", "start_date": "", "budget_max_usd_per_hour": 50
+  },
+  "04-summit-home-services-media-buyer.txt": {
+    "title": "Paid Media Buyer (Meta + Google Ads)", "client_company": "Summit Home Services", "client_contact": "Rick Alvarez", "client_email": "rick.alvarez@summithomeservices.example",
+    "summary": "Summit Home Services runs nine HVAC and plumbing locations around Denver and spends $60-70k a month on ads. They are moving the work from an agency to their own remote media buyer.",
+    "responsibilities": ["Run Meta (Facebook and Instagram) campaigns and creative tests", "Run Google Ads: Local Services Ads and search", "Manage a $60-70k monthly budget", "Report in Looker Studio and GA4", "Join the Monday 9am marketing meeting"],
+    "must_haves": [
+      {"text": "3+ years running Meta Ads campaigns", "term": "Meta Ads", "kind": "skill", "min_years": 3, "level": "any", "quote": "For Meta, I want three years minimum of actually running campaigns"},
+      {"text": "Has run Google Ads", "term": "Google Ads", "kind": "skill", "min_years": 0, "level": "any", "quote": "For Google Ads, they need to have run it"},
+      {"text": "Fluent English", "term": "English", "kind": "language", "min_years": 0, "level": "fluent", "quote": "English, fluent"}
+    ],
+    "nice_to_haves": [
+      {"text": "Looker Studio dashboards", "term": "Looker Studio", "kind": "skill", "min_years": 0, "level": "any", "quote": "Nice to have if they've built dashboards there"},
+      {"text": "Google Analytics (GA4)", "term": "Google Analytics", "kind": "skill", "min_years": 0, "level": "any", "quote": "Google Analytics they should know, GA4"},
+      {"text": "Spanish for ad copy", "term": "Spanish", "kind": "language", "min_years": 0, "level": "any", "quote": "Spanish would help with some of our ad copy"}
+    ],
+    "not_required": ["TikTok Ads"],
+    "hours": "Reachable 8am-12pm Mountain, plus Monday 9am meeting", "employment": "Full time", "pay": "$20-30 per hour", "start_date": "First week of January", "budget_max_usd_per_hour": 30
+  },
+  "05-hartwell-law-executive-assistant.txt": {
+    "title": "Executive Assistant & Bookkeeper", "client_company": "Hartwell Law Group", "client_contact": "Margaret Hartwell", "client_email": "m.hartwell@hartwelllaw.example",
+    "summary": "Hartwell Law Group is a four-attorney family law and estate planning firm in Boston. You will support the managing partner and keep the firm's books.",
+    "responsibilities": ["Manage the managing partner's calendar: court dates, client meetings, depositions", "Handle the inbox and schedule client calls", "Prepare documents for signature and book occasional travel", "Invoice clients, enter bills and reconcile the bank in QuickBooks Online", "Prepare the books for the CPA"],
+    "must_haves": [
+      {"text": "2+ years as an executive assistant to a senior person", "term": "Executive Assistant", "kind": "skill", "min_years": 2, "level": "any", "quote": "She must have at least two years as an executive assistant"},
+      {"text": "QuickBooks Online", "term": "QuickBooks Online", "kind": "skill", "min_years": 0, "level": "any", "quote": "She needs to already know QuickBooks Online"},
+      {"text": "Excellent written English", "term": "English", "kind": "language", "min_years": 0, "level": "fluent", "quote": "Excellent written English"}
+    ],
+    "nice_to_haves": [
+      {"text": "Clio (legal practice software)", "term": "Clio", "kind": "skill", "min_years": 0, "level": "any", "quote": "It would be wonderful if she knew Clio"}
+    ],
+    "not_required": ["Spanish"],
+    "hours": "9am-5pm Eastern, full overlap", "employment": "Full time", "pay": "$12-18 per hour", "start_date": "Before Christmas handover", "budget_max_usd_per_hour": 18
+  }
+}

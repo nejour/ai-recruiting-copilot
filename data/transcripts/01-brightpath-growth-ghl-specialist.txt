@@ -1,0 +1,33 @@
+Brightpath Growth <> Remote Staffing intro call
+Recorded: Nov 18, 2026 · 31 min · auto-transcript (may contain errors)
+Speakers: Dana Whitfield (Brightpath Growth, COO), Sam (Recruiter)
+
+[00:00] Sam: Hey Dana, can you hear me okay? I think my camera's frozen, sorry.
+[00:04] Dana: Yeah yeah I can hear you fine. No worries.
+[00:07] Sam: Great. So just to start, tell me a bit about Brightpath and what's going on.
+[00:12] Dana: Sure. So we're a marketing agency, about 22 people, based in Tampa. We do lead gen for dental practices mostly, some med spas. Everything runs on GoHighLevel. Like, everything. Funnels, the CRM, the SMS follow ups, the calendars, the reputation stuff.
+[00:31] Sam: Okay, so it's a GoHighLevel role.
+[00:33] Dana: Exactly. We need someone who lives in GHL. Our current guy is drowning, we onboard like eight new sub-accounts a month and each one needs snapshots set up, workflows, calendars, the pipeline, the missed-call text back, all that.
+[00:49] Sam: How much GHL experience are you looking for?
+[00:52] Dana: Um, I'd say two years is fine. Hmm. Actually no. Let's say three years minimum. The last contractor we had had like two years and it was honestly a disaster, he didn't understand workflows at all. So three plus, real hands-on.
+[01:10] Sam: Got it, three plus years of hands-on GoHighLevel. What else do they connect GHL to?
+[01:16] Dana: Zapier mostly. Some Make. Honestly I don't care which one, but they need to know at least one of Zapier or Make well enough to connect GHL to Google Sheets, Slack, the dental practice management software, that kind of stuff. Webhooks.
+[01:33] Sam: And n8n?
+[01:35] Dana: Oh, we're starting to play with n8n. That would be a nice bonus, not a must.
+[01:40] Sam: Okay. Language-wise?
+[01:42] Dana: English has to be fluent, they'll be on calls with our account managers every day. Oh, and this is interesting, we just signed two dental groups in Dubai. So if they speak Arabic, that's a big plus. Not required, but a big plus.
+[02:00] Sam: Love that. Hours?
+[02:03] Dana: We're Eastern time. I need at least four hours of overlap, so like 9 to 1 Eastern, every weekday. The rest they can do whenever.
+[02:12] Sam: Full time?
+[02:14] Dana: Full time, 40 hours. Long term. Contractor is fine.
+[02:19] Sam: Budget?
+[02:21] Dana: We were thinking fifteen to twenty-two dollars an hour depending on experience. Maybe a bit more for someone amazing.
+[02:30] Sam: Anything else on the must-have side? Funnels, design?
+[02:35] Dana: They should be able to build a decent funnel page in GHL, yeah, but we have a designer for the pretty stuff. Copywriting not needed. ActiveCampaign, we used to use it, we're off it now, so no.
+[02:47] Sam: And start date?
+[02:49] Dana: Yesterday, ha. Within two to three weeks ideally.
+[02:55] Sam: Who would they report to?
+[02:57] Dana: To me for now. And they'd work with Marcus, he's our current GHL guy.
+[03:04] Sam: Perfect. I'll send you a job description to confirm, then we'll come back with a shortlist.
+[03:09] Dana: Sounds great. Send the JD to dana@brightpathgrowth.example. Thanks Sam.
+[03:12] Sam: Thanks Dana, talk soon.

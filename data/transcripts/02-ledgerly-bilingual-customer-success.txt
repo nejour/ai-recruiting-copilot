@@ -1,0 +1,32 @@
+LEDGERLY / staffing call - notes + transcript
+date: 2026-11-20   duration 24:10
+participants: Priya Shah (Head of CX, Ledgerly), Sam (recruiter)
+
+Sam: thanks for jumping on Priya
+Priya: of course. ok so quick context. ledgerly is invoicing + payments software for small businesses. we're in austin. we just launched in mexico and colombia and our support team is all english only so... yeah. problem.
+Sam: so you need spanish speakers
+Priya: we need a customer success manager who is fully fluent in spanish. not "I took spanish in school". fluent, they'll be doing onboarding calls in spanish and english.
+Sam: got it. what does the day look like
+Priya: so they'd own about 80 accounts in latam. onboarding calls, check-ins, renewals, catching churn early. and when it's busy they jump into the ticket queue
+Sam: what's the ticket tool
+Priya: zendesk. they need to know zendesk, I don't want to train someone on the basics. we tried hubspot service hub before and moved off it
+Sam: so hubspot not needed
+Priya: hubspot is a nice to have actually because sales still uses hubspot crm, and CS has to look up deals there. but zendesk is the must.
+Sam: experience level?
+Priya: at least two years in customer success or account management at a SaaS company. B2B saas ideally. not call-center support, actual CS with renewals.
+Sam: any industry preference, fintech?
+Priya: fintech or payments would be lovely but I won't reject someone for it
+Sam: hours
+Priya: central time, 9 to 5 central. they need full overlap because customers in mexico city are basically same time zone
+Sam: so latam based would be ideal
+Priya: honestly yes, colombia, mexico, argentina, wherever, as long as they can do central hours.
+Sam: budget
+Priya: 1,800 to 2,400 a month. full time.
+Sam: english level
+Priya: fluent english too obviously. internal team is english.
+Sam: anything you DON'T want
+Priya: no one who's only done outbound sales. and I don't care about salesforce, we don't use it.
+Sam: great. Start?
+Priya: january 5 would be perfect
+Sam: I'll write the JD and send it over for your ok before we share it anywhere.
+Priya: perfect, send to priya.shah@ledgerly.example

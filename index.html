@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recruiting Copilot</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%232459d6%22/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/public-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: "Public Sans"; font-weight: 400; font-display: swap; src: url("/fonts/public-sans-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Public Sans"; font-weight: 500 600; font-display: swap; src: url("/fonts/public-sans-latin-600-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Public Sans"; font-weight: 700; font-display: swap; src: url("/fonts/public-sans-latin-700-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Public Sans"; font-weight: 800; font-display: swap; src: url("/fonts/public-sans-latin-800-normal.woff2") format("woff2"); }
+  :root {
+    color-scheme: light;
+    --page: #f3f5f8; --surface: #fff; --ink: #14213a; --ink-2: #4f5b6d; --muted: #7d8696; --grid: #e3e7ee; --border: #dde2ea; --track: #edf0f4;
+    --brand: #2459d6; --brand-bg: #e8eefc;
+    --good: #0b7a3b; --good-bg: #e3f4ea; --warn: #8a5a00; --warn-bg: #fff4dc; --bad: #b42318; --bad-bg: #fdecea; --info-bg: #eef1f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { color-scheme: dark; --page: #0f1522; --surface: #182132; --ink: #eef2f8; --ink-2: #b8c1cf; --muted: #8a94a5; --grid: #263043; --border: #273248; --track: #222c3e;
+      --brand: #6d9cff; --brand-bg: #1c2a48; --good: #4cc685; --good-bg: #133222; --warn: #f0c060; --warn-bg: #2e2715; --bad: #f28b82; --bad-bg: #3a1c1a; --info-bg: #1d2638; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.55 "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; }
+  :focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+  a { color: var(--brand); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+  header.top { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 5; }
+  .bar { display: flex; align-items: center; gap: 18px; min-height: 60px; flex-wrap: wrap; }
+  .logo { font-weight: 800; font-size: 18px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; }
+  .logo i { width: 26px; height: 26px; border-radius: 7px; background: var(--brand); display: inline-grid; place-items: center; color: #fff; font-style: normal; font-size: 14px; }
+  nav { display: flex; gap: 2px; flex-wrap: wrap; }
+  nav a { text-decoration: none; color: var(--ink-2); font-weight: 600; font-size: 14px; padding: 8px 12px; border-radius: 7px; }
+  nav a[aria-current="page"] { background: var(--brand-bg); color: var(--brand); }
+  .status { margin-left: auto; font-size: 13px; color: var(--ink-2); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 99px; font-size: 12.5px; font-weight: 600; background: var(--info-bg); color: var(--ink-2); }
+  .pill.good { background: var(--good-bg); color: var(--good); } .pill.warn { background: var(--warn-bg); color: var(--warn); } .pill.bad { background: var(--bad-bg); color: var(--bad); }
+  main { padding: 26px 0 70px; display: grid; gap: 18px; }
+  h1 { font-size: clamp(24px, 3.4vw, 32px); letter-spacing: -0.02em; margin: 0; line-height: 1.15; }
+  .lede { color: var(--ink-2); margin: 6px 0 0; max-width: 72ch; }
+  .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .tile { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; text-decoration: none; color: inherit; }
+  .tile b { display: block; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+  .tile span { color: var(--ink-2); font-size: 13.5px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; min-width: 0; }
+  .card h2 { font-size: 19px; margin: 0; letter-spacing: -0.01em; }
+  .card .sub { color: var(--ink-2); font-size: 14px; margin: 4px 0 0; }
+  .role-head { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+  .meta-line { font-size: 13.5px; color: var(--ink-2); margin-top: 10px; }
+  .meta-line b { color: var(--ink); font-weight: 600; }
+  .warnbox { background: var(--warn-bg); border-radius: 8px; padding: 9px 12px; font-size: 13.5px; margin-top: 10px; }
+  details.jd { margin-top: 12px; border-top: 1px solid var(--grid); padding-top: 10px; }
+  details.jd summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--brand); }
+  .jd-body { font-size: 14px; margin-top: 8px; max-width: 80ch; }
+  .jd-body h4 { margin: 12px 0 4px; font-size: 14px; }
+  .jd-body ul { margin: 0; padding-left: 20px; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 14px; }
+  .tbl th { text-align: left; font-size: 12.5px; color: var(--ink-2); font-weight: 600; padding: 6px 10px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+  .tbl td { padding: 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+  .tbl tr:last-child td { border-bottom: 0; }
+  .rank { color: var(--muted); font-weight: 700; width: 28px; }
+  .who { font-weight: 700; white-space: nowrap; }
+  .score { width: 112px; }
+  .score b { font-size: 16px; } .score small { color: var(--ink-2); }
+  .meter { height: 6px; background: var(--track); border-radius: 4px; overflow: hidden; margin-top: 4px; }
+  .meter i { display: block; height: 100%; background: var(--good); border-radius: 4px; }
+  .meter.close i { background: var(--warn); }
+  .why { font-size: 13.5px; } .why div + div { color: var(--ink-2); }
+  .cv { font-size: 12.5px; color: var(--ink-2); margin-top: 4px; }
+  .tag { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 1px 7px; border-radius: 99px; white-space: nowrap; }
+  .tag.strong { background: var(--good-bg); color: var(--good); } .tag.close { background: var(--warn-bg); color: var(--warn); }
+  .state { font-size: 13px; white-space: nowrap; }
+  .empty { color: var(--ink-2); background: var(--info-bg); border-radius: 8px; padding: 12px 14px; font-size: 14px; margin-top: 12px; }
+  .board { display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 12px; }
+  .col { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px; min-height: 120px; border-top: 4px solid var(--brand); }
+  .col.manual { border-top-color: var(--muted); }
+  .col.closed { border-top-color: var(--track); }
+  .col h3 { margin: 0; font-size: 13.5px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .col h3 span { flex: none; background: var(--track); border-radius: 99px; padding: 0 8px; font-size: 12.5px; }
+  .col .by { font-size: 11.5px; color: var(--muted); margin: 2px 0 10px; }
+  .mini { border: 1px solid var(--grid); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; font-size: 13px; }
+  .mini b { display: block; font-size: 13.5px; }
+  .mini span { color: var(--ink-2); }
+  .score-big { display: flex; align-items: baseline; gap: 10px; }
+  .score-big b { font-size: 56px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .score-big span { font-size: 20px; color: var(--ink-2); font-weight: 700; }
+  .ok { color: var(--good); font-weight: 700; white-space: nowrap; } .no { color: var(--bad); font-weight: 700; white-space: nowrap; }
+  .names { font-size: 13.5px; }
+  .names .x { color: var(--bad); text-decoration: line-through; }
+  button, .btn { font: inherit; font-weight: 600; font-size: 14px; border-radius: 8px; padding: 9px 14px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); cursor: pointer; }
+  button.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+  button:disabled { opacity: .55; cursor: wait; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  input[type=text], input[type=password], textarea { font: inherit; font-size: 14px; border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; background: var(--surface); color: var(--ink); width: 100%; }
+  textarea { min-height: 220px; resize: vertical; }
+  .drop { border: 2px dashed var(--border); border-radius: 12px; padding: 26px; text-align: center; color: var(--ink-2); }
+  .drop.over { border-color: var(--brand); background: var(--brand-bg); }
+  .log { font-size: 13.5px; margin-top: 12px; display: grid; gap: 4px; }
+  .list { display: grid; gap: 8px; margin-top: 12px; }
+  .item { display: grid; grid-template-columns: 120px 1fr; gap: 10px; font-size: 14px; border-bottom: 1px solid var(--grid); padding-bottom: 8px; }
+  .item:last-child { border-bottom: 0; }
+  .banner { background: var(--warn-bg); border-radius: 10px; padding: 10px 14px; font-size: 14px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .help { font-size: 13.5px; color: var(--ink-2); }
+  .help li { margin-bottom: 4px; }
+  .result { margin-top: 12px; }
+  .sr { position: absolute; left: -9999px; }
+  @media (max-width: 820px) { header.top { position: static; } .tiles { grid-template-columns: repeat(2, 1fr); } .two { grid-template-columns: 1fr; } .tbl .hide-s { display: none; } .item { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <div class="logo"><i>RC</i> Recruiting Copilot</div>
+  <nav aria-label="Pages">
+    <a href="#roles">Roles &amp; shortlists</a><a href="#pipeline">Pipeline</a><a href="#test">Test (10 questions)</a><a href="#cvs">CV bank</a><a href="#add">Add a role</a>
+  </nav>
+  <div class="status" id="status"></div>
+</div></header>
+<div class="wrap"><main id="app" aria-live="polite"><p>Loading…</p></main></div>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const fmtDate = (d) => d ? new Date(d).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+const STAGES = ["Outreach Approved", "Contacted", "Replied", "Interviewing", "Submitted to Client", "Placed", "Closed - No Response", "Closed - Not a Fit"];
+const MANUAL = new Set(["Interviewing", "Submitted to Client", "Placed", "Closed - Not a Fit"]);
+let DATA = null, PASS = "";
+try { PASS = sessionStorage.getItem("rc-pass") || ""; } catch (e) {}
+
+async function load() {
+  if (window.__PORTAL__) { DATA = window.__PORTAL__; render(); return; } // static preview snapshot
+  try {
+    const r = await fetch("/api/portal", { cache: "no-store" });
+    DATA = await r.json();
+    if (!DATA.ok) throw new Error(DATA.error || "Could not load");
+  } catch (e) {
+    $("#app").innerHTML = `<div class="card"><h2>The portal can't load its data</h2><p class="sub">${esc(e.message)}</p></div>`;
+    return;
+  }
+  render();
+}
+
+function passcode() {
+  if (PASS) return PASS;
+  const p = prompt(DATA.demo ? 'Recruiter passcode (in the demo it is "demo")' : "Recruiter passcode");
+  if (p) { PASS = p; try { sessionStorage.setItem("rc-pass", p); } catch (e) {} }
+  return PASS;
+}
+async function post(url, body) {
+  if (window.__PORTAL__) return { ok: false, error: "This is a preview snapshot: asking, uploading and running the test work on the live portal (or with npm run demo)." };
+  const pc = passcode();
+  if (!pc) return { ok: false, error: "A recruiter passcode is needed for this." };
+  const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...body, passcode: pc }) });
+  const j = await r.json().catch(() => ({ ok: false, error: "HTTP " + r.status }));
+  if (r.status === 401) { PASS = ""; try { sessionStorage.removeItem("rc-pass"); } catch (e) {} }
+  return j;
+}
+
+function statusBar() {
+  const s = DATA.status || {};
+  const sent = s.sender_last_run ? (Date.now() - new Date(s.sender_last_run) < 10 * 60000) : false;
+  $("#status").innerHTML = [
+    s.test_mode ? `<span class="pill warn" title="Every email goes to the test inbox, not to real candidates or clients">Test mode: emails go to you</span>` : `<span class="pill good">Live: emails go to candidates</span>`,
+    `<span class="pill ${sent ? "good" : "bad"}" title="Email sender last ran ${esc(fmtDate(s.sender_last_run))}">${sent ? "Automation running" : "Sender not running"}</span>`,
+    s.emails_failed ? `<span class="pill bad">${s.emails_failed} email(s) failed</span>` : "",
+    s.alerts_24h ? `<span class="pill warn">${s.alerts_24h} alert(s) today</span>` : "",
+  ].join("");
+}
+
+function render() {
+  statusBar();
+  const page = (location.hash || "#roles").slice(1);
+  document.querySelectorAll("nav a").forEach((a) => a.setAttribute("aria-current", a.getAttribute("href") === "#" + page ? "page" : "false"));
+  const pages = { roles, pipeline, test, cvs, add };
+  $("#app").innerHTML = (window.__PORTAL__ ? `<div class="banner">Preview snapshot of the demo: made-up data built by the same code as the live system. Buttons that change things work on the live portal.</div>`
+    : DATA.demo ? `<div class="banner">This is the <b>demo</b>: made-up data built by the same code as the live system. The passcode is <b>demo</b>.</div>` : "") + (pages[page] || roles)();
+  if (page === "test") bindTest();
+  if (page === "cvs") bindUpload();
+  if (page === "add") bindAdd();
+}
+window.addEventListener("hashchange", render);
+
+// ---------------------------------------------------------------- roles & shortlists
+function roles() {
+  const rs = DATA.roles || [];
+  const open = rs.filter((r) => r.status === "open").length, waiting = rs.filter((r) => r.status === "jd_pending").length;
+  const inPipe = (DATA.pipeline || []).length, t = DATA.last_test;
+  return `<div><h1>Open roles and their shortlists</h1><p class="lede">Every role starts from the client's call notes. A recruiter approves the job description and each candidate in Slack: nothing reaches a client or a candidate before that click.</p></div>
+  <div class="tiles">
+    <a class="tile" href="#roles"><b>${open}</b><span>open roles</span></a>
+    <a class="tile" href="#roles"><b>${waiting}</b><span>JD${waiting === 1 ? "" : "s"} waiting for approval</span></a>
+    <a class="tile" href="#pipeline"><b>${inPipe}</b><span>candidates in the pipeline</span></a>
+    <a class="tile" href="#test"><b>${t ? `${t.score}/${t.total}` : "—"}</b><span>bot test score</span></a>
+  </div>
+  ${rs.length ? rs.map(roleCard).join("") : `<div class="card"><h2>No roles yet</h2><p class="sub">Add one from a client call on the <a href="#add">Add a role</a> page.</p></div>`}`;
+}
+
+function roleCard(r) {
+  const chip = r.status === "jd_pending" ? `<span class="pill warn">Waiting for approval in Slack</span>`
+    : r.status === "open" ? `<span class="pill good">Open · approved by ${esc(r.approved_by)} · ${esc(fmtDate(r.approved_at))}</span>` : `<span class="pill">${esc(r.status)}</span>`;
+  const jd = r.jd || {};
+  const li = (a) => `<ul>${(a || []).map((x) => `<li>${esc(typeof x === "string" ? x : x.text)}</li>`).join("")}</ul>`;
+  const strong = (r.shortlist || []).filter((s) => s.label === "strong").length;
+  let list;
+  if (r.status === "jd_pending") list = `<div class="empty">The shortlist appears as soon as a recruiter clicks <b>Approve</b> on this JD in Slack.</div>`;
+  else if (!(r.shortlist || []).length) list = `<div class="empty"><b>No good match in the CV bank.</b> The bot doesn't suggest anyone who misses a must-have.</div>`;
+  else list = `<table class="tbl"><thead><tr><th>#</th><th>Candidate</th><th>Score</th><th>Why (from the CV)</th><th class="hide-s">Status</th></tr></thead><tbody>
+    ${r.shortlist.map((s) => `<tr>
+      <td class="rank">${s.rank}</td>
+      <td class="who">${esc(s.name)}<div><span class="tag ${esc(s.label)}">${s.label === "strong" ? "strong match" : "close match"}</span></div></td>
+      <td class="score"><b>${s.score}</b><small>/100</small><div class="meter ${s.label === "close" ? "close" : ""}"><i style="width:${Math.max(2, s.score)}%"></i></div></td>
+      <td class="why"><div>${esc(s.reason1)}</div><div>${esc(s.reason2)}</div><div class="cv">📄 ${cvLink(s.cv)}</div></td>
+      <td class="state hide-s">${s.status === "approved" ? `✅ Outreach approved<br><span class="help">${esc(s.stage || "")}</span>` : s.status === "skipped" ? "⏭️ Skipped" : "⏳ Waiting for a click in Slack"}</td>
+    </tr>`).join("")}</tbody></table>
+    ${strong < (r.shortlist || []).length ? `<p class="help">Only ${strong} strong match${strong === 1 ? "" : "es"}: the others are <b>close matches</b>, short on one must-have (shown in their reason).</p>` : ""}`;
+  return `<section class="card">
+    <div class="role-head"><div><h2>${esc(r.title)}</h2><p class="sub">${esc(r.client)} · from <b>${esc(r.transcript_file)}</b></p></div>${chip}</div>
+    <div class="meta-line"><b>Searching for:</b> ${esc(r.understood || "—")}</div>
+    ${(r.warnings || []).length ? `<div class="warnbox">⚠️ ${r.warnings.map(esc).join("<br>⚠️ ")}</div>` : ""}
+    <details class="jd"><summary>Job description</summary><div class="jd-body"><p>${esc(jd.summary)}</p>
+      <h4>What you'll do</h4>${li(jd.responsibilities)}<h4>Must have</h4>${li(jd.must_haves)}${(jd.nice_to_haves || []).length ? `<h4>Nice to have</h4>${li(jd.nice_to_haves)}` : ""}
+      <p><b>Hours:</b> ${esc(jd.hours)}<br><b>Pay:</b> ${esc(jd.pay)}${jd.start_date ? `<br><b>Start:</b> ${esc(jd.start_date)}` : ""}</p>
+      ${(jd.not_required || []).length ? `<p class="help">Client said not to screen for: ${esc(jd.not_required.join(", "))}</p>` : ""}</div></details>
+    ${list}</section>`;
+}
+
+function cvLink(label) {
+  const file = String(label || "").split(" (")[0].split(" · ")[0];
+  return (DATA.repo_cvs || []).includes(file) ? `<a href="/data/cvs/${encodeURIComponent(file)}" target="_blank" rel="noopener">${esc(label)}</a>` : esc(label);
+}
+
+// ---------------------------------------------------------------- pipeline
+function pipeline() {
+  const by = {};
+  for (const p of DATA.pipeline || []) (by[p.stage] ||= []).push(p);
+  const waiting = DATA.waiting_approval || [];
+  const col = (name, list, sub, cls = "", by = "") => `<div class="col ${cls}"><h3>${esc(name)} <span>${list.length}</span></h3><div class="by">${by}</div>${list.map((p) => `<div class="mini"><b>${esc(p.name)}</b><span>${esc(p.role)}</span>${sub(p)}</div>`).join("") || `<p class="help">Nobody</p>`}</div>`;
+  return `<div><h1>Candidates per pipeline stage</h1><p class="lede">The GoHighLevel pipeline <b>AA-Candidate Pipeline</b>. The automation moves candidates up to <b>Replied</b> and to <b>Closed - No Response</b>. Recruiters move the rest in GoHighLevel, and the watchdog copies those moves here every 15 minutes.</p></div>
+  <div class="board">
+    ${col("Shortlisted", waiting.map((w) => ({ name: w.name, role: w.role, score: w.score })), (p) => `<span> · ${p.score}/100</span>`, "", "waiting for a click in Slack")}
+    ${STAGES.map((s) => col(s, by[s] || [], (p) => `<div class="help">since ${esc(fmtDate(p.since))}</div>`, MANUAL.has(s) ? "manual" : s.startsWith("Closed") ? "closed" : "", MANUAL.has(s) ? "moved by a recruiter in GHL" : "moved by the automation")).join("")}
+  </div>`;
+}
+
+// ---------------------------------------------------------------- test page
+function test() {
+  const t = DATA.last_test;
+  const det = t ? t.details : [];
+  const rows = (DATA.test_questions || []).map((q) => {
+    const d = det.find((x) => x.n === q.n);
+    const right = q.no_match ? "<i>No good match (nobody)</i>" : q.expected.map(esc).join(", ");
+    let bot = "<span class='help'>not run yet</span>", mark = "";
+    if (d) {
+      bot = d.no_match && !d.got.length ? (d.pass ? "<i>Said: no good match</i>" : "<i>Said: no good match</i>")
+        : d.got.map((n) => d.extra.includes(n) ? `<span class="x">${esc(n)}</span>` : esc(n)).join(", ") + (d.missing.length ? `<br><span class="no">missed: ${d.missing.map(esc).join(", ")}</span>` : "");
+      if (!d.got.length && !q.no_match) bot = `<i>${esc(d.message || "no answer")}</i>`;
+      if (!d.got.length && q.no_match) bot = `<i>${esc(d.message || "no good match")}</i>`;
+      mark = d.pass ? `<span class="ok">✓ right</span>` : `<span class="no">✗ wrong</span>`;
+    }
+    return `<tr><td class="rank">${q.n}</td><td><b>${esc(q.question)}</b><div class="help">${esc(q.why)}</div>${d && d.understood ? `<div class="help">Bot looked for: ${esc(d.understood)}</div>` : ""}</td><td class="names">${right}</td><td class="names">${bot}</td><td>${mark}</td></tr>`;
+  }).join("");
+  return `<div class="two">
+    <section class="card"><h2>Bot score</h2><p class="sub">10 questions I wrote, with right answers taken from the data the CVs were made from (not from the bot).</p>
+      <div class="score-big" style="margin-top:14px"><b>${t ? t.score : "—"}</b><span>/ ${t ? t.total : 10}</span></div>
+      <p class="help">${t ? `Last run ${esc(fmtDate(t.run_at))}${det[0] && det[0].how ? ` · understood by: ${esc(det[0].how)}` : ""}` : "Not run yet."}</p>
+      <div class="row"><button class="primary" id="run-test">Run the test now</button><span class="help" id="run-note">Asks the live bot all 10 questions (about 30 seconds).</span></div>
+    </section>
+    <section class="card"><h2>Ask your own question</h2><p class="sub">The same bot as <code>/aa-ask</code> in Slack.</p>
+      <div class="row" style="margin-top:12px"><input type="text" id="q" placeholder="e.g. who has 3+ years of GHL and speaks Arabic?"><button id="ask">Ask</button></div>
+      <div id="answer" class="result"></div></section>
+  </div>
+  <section class="card"><h2>The 10 questions</h2><p class="sub">${esc(DATA.test_rule || "")}</p>
+    <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>#</th><th>Question</th><th>Right answer</th><th>Bot's answer</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+}
+
+function answerHtml(a) {
+  if (!a.ok) return `<div class="warnbox">${esc(a.error || "Something went wrong")}</div>`;
+  return `<p class="help">Looked for: ${esc(a.understood || "—")} · ${esc(a.how || "")}</p><p><b>${esc(a.message)}</b></p>
+   ${a.matches.length ? `<table class="tbl">${a.matches.map((m, i) => `<tr><td class="rank">${i + 1}</td><td class="who">${esc(m.name)}</td><td class="score"><b>${m.score}</b><small>/100</small></td><td class="why"><div>${esc(m.reason1)}</div><div>${esc(m.reason2)}</div><div class="cv">📄 ${cvLink(m.cv)}</div></td></tr>`).join("")}</table>` : ""}
+   ${(a.close || []).length ? `<p class="help">Close, but not a match: ${a.close.map((c) => `${esc(c.name)} (${esc(c.reason2.split(" · ")[0])})`).join("; ")}</p>` : ""}
+   ${a.unreadable ? `<p class="help">⚠️ ${a.unreadable} CV file(s) couldn't be read and are not searched.</p>` : ""}`;
+}
+
+function bindTest() {
+  $("#ask").onclick = async () => {
+    const q = $("#q").value.trim(); if (!q) return;
+    $("#ask").disabled = true; $("#answer").innerHTML = "<p class='help'>Searching…</p>";
+    $("#answer").innerHTML = answerHtml(await post("/api/ask", { question: q }));
+    $("#ask").disabled = false;
+  };
+  $("#q").onkeydown = (e) => { if (e.key === "Enter") $("#ask").click(); };
+  $("#run-test").onclick = async () => {
+    $("#run-test").disabled = true; $("#run-note").textContent = "Asking the bot the 10 questions…";
+    const r = await post("/api/test-run", {});
+    if (!r.ok) { $("#run-note").textContent = r.error; $("#run-test").disabled = false; return; }
+    DATA.last_test = { run_at: r.run_at, score: r.score, total: r.total, details: r.details };
+    render();
+  };
+}
+
+// ---------------------------------------------------------------- CV bank
+function cvs() {
+  const b = DATA.cv_bank || {}, o = b.by_outcome || {};
+  const flagged = DATA.flagged_files || [];
+  const bad = flagged.filter((f) => ["unreadable", "failed", "received"].includes(f.outcome));
+  const handled = flagged.filter((f) => !["unreadable", "failed", "received"].includes(f.outcome));
+  const label = { duplicate: "👯 Duplicate", updated: "🔄 Updated CV", older_version: "🗂️ Older CV", new: "🔍 Read from a scan", unreadable: "⚠️ Unreadable", failed: "🚨 Failed", received: "⏳ Stuck" };
+  return `<div><h1>CV bank</h1><p class="lede">Every CV is read, checked against its own text and made searchable. An updated CV replaces the old one. Nothing is skipped silently: anything the bot couldn't read is listed here and was posted in Slack.</p></div>
+  <div class="tiles">
+    <div class="tile"><b>${b.people || 0}</b><span>people searchable</span></div>
+    <div class="tile"><b>${b.files || 0}</b><span>files received</span></div>
+    <div class="tile"><b>${(o.duplicate || 0) + (o.updated || 0) + (o.older_version || 0)}</b><span>duplicates and updates handled</span></div>
+    <div class="tile"><b style="color:${bad.length ? "var(--bad)" : "inherit"}">${bad.length}</b><span>need your attention</span></div>
+  </div>
+  <div class="two">
+    <section class="card"><h2>Needs your attention</h2><p class="sub">These files are <b>not</b> in search.</p>
+      <div class="list">${bad.map((f) => `<div class="item"><span>${label[f.outcome] || esc(f.outcome)}</span><span><b>${esc(f.file)}</b><br><span class="help">${esc(f.note)}</span></span></div>`).join("") || `<p class="help">Nothing. Every file was read.</p>`}</div></section>
+    <section class="card"><h2>Upload CVs</h2><p class="sub">PDF or Word (scans and photos are read by OCR). One at a time, a few seconds each.</p>
+      <div class="drop" id="drop" tabindex="0">Drop CV files here, or <label style="color:var(--brand);cursor:pointer;font-weight:600">choose files<input type="file" id="files" class="sr" multiple accept=".pdf,.docx,.doc,.png,.jpg,.jpeg"></label></div>
+      <div class="log" id="uplog"></div></section>
+  </div>
+  <section class="card"><h2>Handled automatically</h2><p class="sub">Duplicates kept once, updated CVs replacing old ones, older CVs kept aside, scans read by OCR.</p>
+    <div class="list">${handled.map((f) => `<div class="item"><span>${f.outcome === "new" ? label.new : label[f.outcome] || esc(f.outcome)}</span><span><b>${esc(f.file)}</b><br><span class="help">${esc(f.outcome === "new" ? "Scanned image: the AI read it by OCR. Check the details." : f.note)}</span></span></div>`).join("") || `<p class="help">Nothing yet.</p>`}</div></section>`;
+}
+
+function bindUpload() {
+  const drop = $("#drop");
+  const go = async (files) => {
+    for (const f of files) {
+      const line = document.createElement("div"); line.textContent = `⏳ ${f.name}…`; $("#uplog").prepend(line);
+      const b64 = await new Promise((res) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1]); r.readAsDataURL(f); });
+      const a = await post("/api/upload-cv", { file_name: f.name, data_b64: b64 });
+      const icon = { new: "🆕", updated: "🔄", duplicate: "👯", older_version: "🗂️", unreadable: "⚠️", failed: "🚨" }[a.outcome] || (a.ok ? "✅" : "❌");
+      line.textContent = `${icon} ${f.name}: ${a.person ? a.person + " · " : ""}${a.note || a.error || a.outcome}`;
+    }
+    load();
+  };
+  $("#files").onchange = (e) => go([...e.target.files]);
+  drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("over"); };
+  drop.ondragleave = () => drop.classList.remove("over");
+  drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove("over"); go([...e.dataTransfer.files]); };
+}
+
+// ---------------------------------------------------------------- add a role
+function add() {
+  return `<div><h1>Add a role from a client call</h1><p class="lede">Paste the call transcript. The AI writes the job description, every requirement must quote the client, and it goes to Slack for approval. Nothing is sent to the client until a recruiter clicks <b>Approve</b>.</p></div>
+  <section class="card">
+    <div class="row" style="margin-bottom:10px"><span class="help">Or use a sample call:</span>${(DATA.samples || []).map((s) => `<button data-sample="${esc(s)}">${esc(s.replace(/^\d+-|\.txt$/g, "").replace(/-/g, " "))}</button>`).join("")}</div>
+    <input type="text" id="fname" placeholder="Name of these notes, e.g. Acme intro call 12 Dec" style="margin-bottom:10px">
+    <textarea id="notes" placeholder="Paste the whole call transcript here…"></textarea>
+    <div class="row" style="margin-top:10px"><button class="primary" id="send">Write the JD and send it to Slack</button><span class="help" id="sendnote"></span></div>
+    <div id="roleres" class="result"></div>
+  </section>`;
+}
+function bindAdd() {
+  const send = async (body) => {
+    $("#send").disabled = true; $("#sendnote").textContent = "Writing the job description (about 20 seconds)…";
+    const r = await post("/api/add-role", body);
+    $("#send").disabled = false; $("#sendnote").textContent = "";
+    $("#roleres").innerHTML = !r.ok ? `<div class="warnbox">${esc(r.error)}</div>` : r.duplicate
+      ? `<div class="empty">These notes were already turned into <b>${esc(r.title)}</b> (${esc(r.status)}). Nothing new was created.</div>`
+      : `<div class="empty">✅ <b>${esc(r.title)}</b> for ${esc(r.client)} is waiting for approval in Slack.<br>Searching for: ${esc(r.searches_for)}${(r.warnings || []).length ? `<br>⚠️ ${r.warnings.map(esc).join("<br>⚠️ ")}` : ""}</div>`;
+    if (r.ok) load();
+  };
+  $("#send").onclick = () => send({ file_name: $("#fname").value || "pasted call notes", transcript: $("#notes").value });
+  document.querySelectorAll("[data-sample]").forEach((b) => (b.onclick = () => send({ sample: b.dataset.sample })));
+}
+
+load();
+</script>
+</body>
+</html>

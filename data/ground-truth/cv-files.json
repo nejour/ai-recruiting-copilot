@@ -1,0 +1,4689 @@
+[
+ {
+  "file": "Adel, Mona - CV.pdf",
+  "person": "Mona Adel",
+  "note": "",
+  "ideal": {
+   "full_name": "Mona Adel",
+   "email": "mona.adel@gmail.com",
+   "phone": "+20 955 270 699",
+   "linkedin": "linkedin.com/in/mona-adel-967",
+   "city": "Cairo",
+   "country": "Egypt",
+   "headline": "PPC Specialist",
+   "cv_date": "2025-09",
+   "jobs": [
+    {
+     "title": "PPC Specialist",
+     "company": "Pixel & Funnel",
+     "start": "2023-12",
+     "end": "present",
+     "skills": [
+      "Facebook Ads",
+      "Looker Studio"
+     ],
+     "evidence": "PPC Specialist\nManaged Facebook Ads budgets of $8k/month\nBuilt Looker Studio reports for clients"
+    }
+   ],
+   "skills_listed": [
+    "Facebook Ads",
+    "Looker Studio",
+    "Copywriting",
+    "Shopify"
+   ],
+   "languages": [
+    {
+     "name": "Arabic",
+     "level": "native speaker"
+    },
+    {
+     "name": "English",
+     "level": "Fluent"
+    }
+   ],
+   "education": "B.A. English Literature",
+   "availability": "1 month notice",
+   "rate_usd_per_hour": 35
+  }
+ },
+ {
+  "file": "Ali Raza CV.pdf",
+  "person": "Ali Raza",
+  "note": "old CV (May 2024): 2 years React",
+  "ideal": {
+   "full_name": "Ali Raza",
+   "email": "ali.raza@yahoo.com",
+   "phone": "+92 890 209 423",
+   "linkedin": "linkedin.com/in/ali-raza-931",
+   "city": "Karachi",
+   "country": "Pakistan",
+   "headline": "Junior Web Developer",
+   "cv_date": "2024-05",
+   "jobs": [
+    {
+     "title": "Junior Web Developer",
+     "company": "Kodex Software",
+     "start": "2022-05",
+     "end": "present",
+     "skills": [
+      "ReactJS",
+      "PHP"
+     ],
+     "evidence": "Junior Web Developer\nBuilt ReactJS components and dashboards used by 8k users\nMaintained PHP applications"
+    },
+    {
+     "title": "Intern",
+     "company": "Greenline Tech",
+     "start": "2021-09",
+     "end": "2022-04",
+     "skills": [
+      "PHP",
+      "Laravel"
+     ],
+     "evidence": "Intern\nMaintained PHP applications\nBuilt Laravel back ends"
+    }
+   ],
+   "skills_listed": [
+    "ReactJS",
+    "PHP",
+    "Laravel",
+    "Postgres",
+    "Django"
+   ],
+   "languages": [
+    {
+     "name": "Urdu",
+     "level": "Native"
+    },
+    {
+     "name": "English",
+     "level": "Good"
+    }
+   ],
+   "education": "B.Sc. Computer Science",
+   "availability": "2 weeks notice",
+   "rate_usd_per_hour": 12
+  }
+ },
+ {
+  "file": "Ali-Raza-Resume.docx",
+  "person": "Ali Raza",
+  "note": "updated CV (Oct 2026): replaces the old one",
+  "ideal": {
+   "full_name": "Ali Raza",
+   "email": "ali.raza@yahoo.com",
+   "phone": "+92 890 209 423",
+   "linkedin": "linkedin.com/in/ali-raza-931",
+   "city": "Karachi",
+   "country": "Pakistan",
+   "headline": "Full-Stack Developer",
+   "cv_date": "2026-10",
+   "jobs": [
+    {
+     "title": "Full-Stack Developer",
+     "company": "Finlo",
+     "start": "2024-06",
+     "end": "present",
+     "skills": [
+      "React",
+      "Node.js",
+      "TypeScript",
+      "Postgres"
+     ],
+     "evidence": "Full-Stack Developer\nBuilt React components and dashboards used by 6k users\nWrote Node.js / Express REST APIs\nMoved the codebase to TypeScript\nDesigned Postgres schemas and tuned slow queries"
+    },
+    {
+     "title": "Junior Web Developer",
+     "company": "Kodex Software",
+     "start": "2022-05",
+     "end": "2024-05",
+     "skills": [
+      "React",
+      "PHP"
+     ],
+     "evidence": "Junior Web Developer\nRewrote a legacy jQuery front end in React with hooks\nMaintained PHP applications"
+    },
+    {
+     "title": "Intern",
+     "company": "Greenline Tech",
+     "start": "2021-09",
+     "end": "2022-04",
+     "skills": [
+      "PHP",
+      "Laravel"
+     ],
+     "evidence": "Intern\nMaintained PHP applications\nBuilt Laravel back ends"
+    }
+   ],
+   "skills_listed": [
+    "React",
+    "Node.js",
+    "TypeScript",
+    "Postgres",
+    "PHP",
+    "Laravel",
+    "Django"
+   ],
+   "languages": [
+    {
+     "name": "Urdu",
+     "level": "Native"
+    },
+    {
+     "name": "English",
+     "level": "Good"
+    }
+   ],
+   "education": "B.Sc. Computer Science",
+   "availability": "2 weeks notice",
+   "rate_usd_per_hour": 12
+  }
+ },
+ {
+  "file": "Ana_Lima_CV.pdf",
+  "person": "Ana Lima",
+  "note": "",
+  "ideal": {
+   "full_name": "Ana Lima",
+   "email": "ana.lima@outlook.com",
+   "phone": "+55 752 734 338",
+   "linkedin": "linkedin.com/in/ana-lima-901",
+   "city": "Belo Horizonte",
+   "country": "Brazil",
+   "headline": "Paid Media Buyer",
+   "cv_date": "2026-02",
+   "jobs": [
+    {
+     "title": "Paid Media Buyer",
+     "company": "Brandwave",
+     "start": "2024-04",
+     "end": "present",
+     "skills": [
+      "Meta Ads",
+      "Google Analytics"
+     ],
+     "evidence": "Paid Media Buyer\nManaged Meta Ads budgets of $17k/month\nSet up Google Analytics (GA4) conversion tracking"
+    },
+    {
+     "title": "Digital Marketing Specialist",
+     "company": "Clickmint",
+     "start": "2022-07",
+     "end": "2024-04",
+     "skills": [
+      "Meta Ads",
+      "TikTok Ads"
+     ],
+     "evidence": "Digital Marketing Specialist\nManaged Meta Ads budgets of $26k/month\nLaunched TikTok Ads campaigns for e-commerce brands"
+    },
+    {
+     "title": "Digital Marketing Specialist",
+     "company": "ScaleCart",
+     "start": "2021-12",
+     "end": "2022-07",
+     "skills": [
+      "LinkedIn Ads",
+      "Google Analytics"
+     ],
+     "evidence": "Digital Marketing Specialist\nRan LinkedIn Ads lead-gen campaigns for B2B\nSet up Google Analytics (GA4) conversion tracking"
+    }
+   ],
+   "skills_listed": [
+    "Meta Ads",
+    "Google Analytics",
+    "TikTok Ads",
+    "LinkedIn Ads",
+    "Copywriting",
+    "Looker Studio"
+   ],
+   "languages": [
+    {
+     "name": "Portuguese",
+     "level": "Mother tongue"
+    },
+    {
+     "name": "English",
+     "level": "Fluent"
+    }
+   ],
+   "education": "B.A. English Literature",
+   "availability": "1 month notice",
+   "rate_usd_per_hour": 15
+  }
+ },
+ {
+  "file": "CV - Andrea Castillo.pdf",
+  "person": "Andrea Castillo",
+  "note": "",
+  "ideal": {
+   "full_name": "Andrea Castillo",
+   "email": "andrea.castillo@yahoo.com",
+   "phone": "+51 913 907 744",
+   "linkedin": "linkedin.com/in/andrea-castillo-989",
+   "city": "Lima",
+   "country": "Peru",
+   "headline": "Onboarding Specialist",
+   "cv_date": "2026-09",
+   "jobs": [
+    {
+     "title": "Onboarding Specialist",
+     "company": "RouteIQ",
+     "start": "2026-04",
+     "end": "present",
+     "skills": [
+      "Customer Success",
+      "Jira",
+      "Account management"
+     ],
+     "evidence": "Onboarding Specialist\nRan customer success QBRs and renewal calls with US customers\nEscalated bugs to engineering in Jira\nAccount management: grew upsell revenue on assigned accounts"
+    },
+    {
+     "title": "Customer Support Specialist",
+     "company": "CloudKitchen POS",
+     "start": "2024-08",
+     "end": "2026-04",
+     "skills": [
+      "Customer Success",
+      "Salesforce",
+      "Onboarding"
+     ],
+     "evidence": "Customer Support Specialist\nCustomer success for a book of 28 SaaS accounts; cut churn by 18%\nKept Salesforce accounts, cases and reports up to date\nOnboarded new customers with kickoff calls and training"
+    },
+    {
+     "title": "Customer Support Specialist",
+     "company": "Tasklane",
+     "start": "2024-05",
+     "end": "2024-08",
+     "skills": [
+      "Customer Success",
+      "Freshdesk",
+      "Account management",
+      "Salesforce"
+     ],
+     "evidence": "Customer Support Specialist\nCustomer success for a book of 11 SaaS accounts; cut churn by 18%\nManaged the Freshdesk queue and SLAs\nAccount management: grew upsell revenue on assigned accounts\nKept Salesforce accounts, cases and reports up to date"
+    },
+    {
+     "title": "Customer Success Manager",
+     "company": "Medibook",
+     "start": "2023-10",
+     "end": "2024-05",
+     "skills": [
+      "Customer Success",
+      "Onboarding"
+     ],
+     "evidence": "Customer Success Manager\nRan customer success QBRs and renewal calls with US customers\nOnboarded new customers with kickoff calls and training"
+    }
+   ],
+   "skills_listed": [
+    "Customer Success",
+    "Jira",
+    "Account management",
+    "Salesforce",
+    "Onboarding",
+    "Freshdesk",
+    "Gainsight",
+    "Intercom"
+   ],
+   "languages": [
+    {
+     "name": "Spanish",
+     "level": "Native"
+    },
+    {
+     "name": "English",
+     "level": "C2"
+    }
+   ],
+   "education": "B.Sc. Marketing",
+   "availability": "2 weeks notice",
+   "rate_usd_per_hour": 30
+  }
+ },
+ {
+  "file": "CV - Bilal Ahmed.pdf",
+  "person": "Bilal Ahmed",
+  "note": "",
+  "ideal": {
+   "full_name": "Bilal Ahmed",
+   "email": "bilal.ahmed@hotmail.com",
+   "phone": "+92 316 285 448",
+   "linkedin": "linkedin.com/in/bilal-ahmed-226",
+   "city": "Islamabad",
+   "country": "Pakistan",
+   "headline": "Performance Marketer",
+   "cv_date": "2026-05",
+   "jobs": [
+    {
+     "title": "Performance Marketer",
+     "company": "Clickmint",
+     "start": "2023-09",
+     "end": "present",
+     "skills": [
+      "Google Ads",
+      "TikTok Ads",
+      "Meta Ads"
+     ],
+     "evidence": "Performance Marketer\nManaged Google Ads for local service businesses\nLaunched TikTok Ads campaigns for e-commerce brands\nRan creative tests on Meta Ads and cut CPL by 30%"
+    },
+    {
+     "title": "Performance Marketer",
+     "company": "ScaleCart",
+     "start": "2019-07",
+     "end": "2023-09",
+     "skills": [
+      "Shopify",
+      "Google Ads",
+      "LinkedIn Ads"
+     ],
+     "evidence": "Performance Marketer\nWorked with Shopify stores and product feeds\nManaged Google Ads for local service businesses\nRan LinkedIn Ads lead-gen campaigns for B2B"
+    }
+   ],
+   "skills_listed": [
+    "Google Ads",
+    "TikTok Ads",
+    "Meta Ads",
+    "Shopify",
+    "LinkedIn Ads",
+    "Google Analytics"
+   ],
+   "languages": [
+    {
+     "name": "Urdu",
+     "level": "Native"
+    },
+    {
+     "name": "English",
+     "level": "Fluent"
+    }
+   ],
+   "education": "Diploma in Accounting",
+   "availability": "2 weeks notice",
+   "rate_usd_per_hour": 12
+  }
+ },
+ {
+  "file": "CV - Lina Saad.pdf",
+  "person": "Lina Saad",
+  "note": "",
+  "ideal": {
+   "full_name": "Lina Saad",
+   "email": "lina.saad62@proton.me",
+   "phone": "+962 482 829 782",
+   "linkedin": "linkedin.com/in/lina-saad-337",
+   "city": "Amman",
+   "country": "Jordan",
+   "headline": "Virtual Assistant (Marketing)",
+   "cv_date": "2026-06",
+   "jobs": [
+    {
+     "title": "Virtual Assistant (Marketing)",
+     "company": "Nimbus Ops",
+     "start": "2021-06",
+     "end": "present",
+     "skills": [
+      "GHL",
+      "WordPress",
+      "Twilio",
+      "Email marketing",
+      "Zapier"
+     ],
+     "evidence": "Virtual Assistant (Marketing)\nSet up GHL workflows, calendars and SMS follow-ups\nBuilt and maintained WordPress landing pages\nConfigured Twilio numbers and SMS campaigns\nRan newsletters and drip campaigns (open rate 38%)\nConnected forms, CRMs and Slack with Zapier (40+ zaps)"
+    },
+    {
+     "title": "Virtual Assistant (Marketing)",
+     "company": "BrightReach Marketing",
+     "start": "2020-10",
+     "end": "2021-06",
+     "skills": [
+      "GHL",
+      "Make",
+      "Zapier"
+     ],
+     "evidence": "Virtual Assistant (Marketing)\nMoved agency clients into GHL sub-accounts and snapshots\nAutomated lead routing and reporting with Make scenarios\nConnected forms, CRMs and Slack with Zapier (40+ zaps)"
+    },
+    {
+     "title": "CRM & Funnel Builder",
+     "company": "SalesPilot Studio",
+     "start": "2023-01",
+     "end": "2023-10",
+     "skills": [
+      "GHL",
+      "Webhooks",
+      "Zapier"
+     ],
+     "evidence": "CRM & Funnel Builder\nBuilt 27 sales funnels and pipelines in GHL for US clients\nIntegrated tools with REST APIs and webhooks\nConnected forms, CRMs and Slack with Zapier (40+ zaps)"
+    },
+    {
+     "title": "CRM & Funnel Builder",
+     "company": "Nimbus Ops",
+     "start": "2022-05",
+     "end": "2023-01",
+     "skills": [
+      "GHL",
+      "ClickFunnels",
+      "Webhooks",
+      "Email marketing"
+     ],
+     "evidence": "CRM & Funnel Builder\nMoved agency clients into GHL sub-accounts and snapshots\nDesigned ClickFunnels pages and upsell flows\nIntegrated tools with REST APIs and webhooks\nRan newsletters and drip campaigns (open rate 38%)"
+    }
+   ],
+   "skills_listed": [
+    "GHL",
+    "WordPress",
+    "Twilio",
+    "Email marketing",
+    "Zapier",
+    "Make",
+    "Webhooks",
+    "ClickFunnels",
+    "ActiveCampaign"
+   ],
+   "languages": [
+    {
+     "name": "Arabic",
+     "level": "Mother tongue"
+    },
+    {
+     "name": "English",
+     "level": "C1"
+    }
+   ],
+   "education": "B.A. Communication",
+   "availability": "2 weeks notice",
+   "rate_usd_per_hour": 35
+  }
+ },
+ {
+  "file": "CV - Noura Saleh.pdf",
+  "person": "Noura Saleh",
+  "note": "",
+  "ideal": {
+   "full_name": "Noura Saleh",
+   "email": "noura.saleh@outlook.com",
+   "phone": "+962 594 659 577",
+   "linkedin": "linkedin.com/in/noura-saleh-817",
+   "city": "Zarqa",
+   "country": "Jordan",
+   "headline": "Executive Assistant",
+   "cv_date": "2025-07",
+   "jobs": [
+    {
+     "title": "Executive Assistant",
+     "company": "Kensington Advisors",
+     "start": "2024-03",
+     "end": "present",
+     "skills": [
+      "Executive Assistant",
+      "Bookkeeping",
+      "Clio",
+      "Microsoft Office"
+     ],
+     "evidence": "Executive Assistant\nWorked as Executive Assistant to the CEO and two directors\nHandled bookkeeping and month-end close\nManaged matters, time entries and billing in Clio\nPrepared reports in Excel and Word"
+    },
+    {
+     "title": "Bookkeeper",
+     "company": "Brightside Dental",
+     "start": "2021-12",
+     "end": "2024-03",
+     "skills": [
+      "Executive Assistant",
+      "Data entry",
+      "Salesforce",
+      "Xero"
+     ],
+     "evidence": "Bookkeeper\nSupported the managing partner as Executive Assistant: inbox, travel and calendar\nAccurate data entry into the CRM\nKept Salesforce accounts, cases and reports up to date\nManaged invoices and reconciliations in Xero"
+    },
+    {
+     "title": "Office Manager",
+     "company": "Carter & Wells LLP",
+     "start": "2020-02",
+     "end": "2021-12",
+     "skills": [
+      "Executive Assistant",
+      "Clio",
+      "Calendar management",
+      "Salesforce"
+     ],
+     "evidence": "Office Manager\nSupported the managing partner as Executive Assistant: inbox, travel and calendar\nManaged matters, time entries and billing in Clio\nManaged calendars across three time zones\nKept Salesforce accounts, cases and reports up to date"
+    },
+    {
+     "title": "Office Manager",
+     "company": "Summit Legal PC",
+     "start": "2017-05",
+     "end": "2020-02",
+     "skills": [
+      "Executive Assistant",
+      "Salesforce",
+      "Bookkeeping"
+     ],
+     "evidence": "Office Manager\nSupported the managing partner as Executive Assistant: inbox, travel and calendar\nKept Salesforce accounts, cases and reports up to date\nHandled bookkeeping and month-end close"
+    }
+   ],
+   "skills_listed": [
+    "Executive Assistant",
+    "Bookkeeping",
+    "Clio",
+    "Microsoft Office",
+    "Data entry",
+    "Salesforce",
+    "Xero",
+    "Calendar management",
+    "Google Workspace"
+   ],
+   "languages": [
+    {
+     "name": "Arabic",
+     "level": "Mother tongue"
+    },
+    {
+     "name": "English",
+     "level": "Good"
+    }
+   ],
+   "education": "B.Com. Commerce",
+   "availability": "1 month notice",
+   "rate_usd_per_hour": 35
+  }
+ },
+ {
+  "file": "CV - Omar Haddad (1).pdf",
+  "person": "Omar Haddad",
+  "note": "duplicate: byte-identical copy",
+  "ideal": {
+   "full_name": "Omar Haddad",
+   "email": "omar.haddad45@hotmail.com",
+   "phone": "+961 827 639 623",
+   "linkedin": "linkedin.com/in/omar-haddad-678",
+   "city": "Beirut",
+   "country": "Lebanon",
+   "headline": "Automation Engineer",
+   "cv_date": "2026-09",
+   "jobs": [
+    {
+     "title": "Automation Engineer",
+     "company": "LeadLoop Media",
+     "start": "2022-03",
+     "end": "present",
+     "skills": [
+      "HighLevel",
+      "Zapier",
+      "Twilio",
+      "WordPress"
+     ],
+     "evidence": "Automation Engineer\nBuilt 42 sales funnels and pipelines in HighLevel for US clients\nConnected forms, CRMs and Slack with Zapier (40+ zaps)\nConfigured Twilio numbers and SMS campaigns\nBuilt and maintained WordPress landing pages"
+    },
+    {
+     "title": "CRM & Funnel Builder",
+     "company": "Pinnacle Growth Partners",
+     "start": "2021-07",
+     "end": "2022-03",
+     "skills": [
+      "HighLevel",
+      "ClickFunnels",
+      "Twilio"
+     ],
+     "evidence": "CRM & Funnel Builder\nMoved agency clients into HighLevel sub-accounts and snapshots\nDesigned ClickFunnels pages and upsell flows\nConfigured Twilio numbers and SMS campaigns"
+    },
+    {
+     "title": "CRM & Funnel Builder",
+     "company": "Clickstack Digital",
+     "start": "2024-06",
+     "end": "2025-08",
+     "skills": [
+      "HighLevel",
+      "Webhooks",
+      "Email marketing",
+      "Zapier"
+     ],
+     "evidence": "CRM & Funnel Builder\nBuilt 44 sales funnels and pipelines in HighLevel for US clients\nIntegrated tools with REST APIs and webhooks\nRan newsletters and drip campaigns (open rate 38%)\nConnected forms, CRMs and Slack with Zapier (40+ zaps)"
+    },
+    {
+     "title": "Marketing Automation Specialist",
+     "company": "Nimbus Ops",
+     "start": "2023-07",
+     "end": "2024-06",
+     "skills": [
+      "HighLevel",
+      "ActiveCampaign",
+      "Twilio"
+     ],
+     "evidence": "Marketing Automation Specialist\nBuilt 30 sales funnels and pipelines in HighLevel for US clients\nWrote and automated ActiveCampaign email sequences\nConfigured Twilio numbers and SMS campaigns"
+    }
+   ],
+   "skills_listed": [
+    "HighLevel",
+    "Zapier",
+    "Twilio",
+    "WordPress",
+    "ClickFunnels",
+    "Webhooks",
+    "Email marketing",
+    "ActiveCampaign",
+    "Make",
+    "HubSpot"
+   ],
+   "languages": [
+    {
+     "name": "Arabic",
+     "level": "Native"
+    },
+    {
+     "name": "French",
+     "level": "Fluent"
+    },
+    {
+     "name": "English",
+     "level": "C2"
+    }
+   ],
+   "education": "B.Com. Commerce",
+   "availability": "Immediately",
+   "rate_usd_per_hour": 15
+  }
+ },
+ {
+  "file": "CV - Priya Nair.docx",
+  "person": "Priya Nair",
+  "note": "",
+  "ideal": {
+   "full_name": "Priya Nair",
+   "email": "priya.nair@gmail.com",
+   "phone": "+91 751 337 960",
+   "linkedin": "linkedin.com/in/priya-nair-885",
+   "city": "Kochi",
+   "country": "India",
+   "headline": "Bookkeeper",
+   "cv_date": "2026-04",
+   "jobs": [
+    {
+     "title": "Bookkeeper",
+     "company": "Blue Harbor CPA",
+     "start": "2022-12",
+     "end": "present",
+     "skills": [
+      "QuickBooks Online",
+      "Bookkeeping"
+     ],
+     "evidence": "Bookkeeper\nKept the books in QuickBooks Online (invoicing, bills, bank feeds)\nHandled bookkeeping and month-end close"
+    },
+    {
+     "title": "Executive Assistant",
+     "company": "Meridian Consulting",
+     "start": "2021-12",
+     "end": "2022-12",
+     "skills": [
+      "Executive Assistant",
+      "Calendar management"
+     ],
+     "evidence": "Executive Assistant\nSupported the managing partner as Executive Assistant: inbox, travel and calendar\nManaged calendars across three time zones"
+    }
+   ],
+   "skills_listed": [
+    "QuickBooks Online",
+    "Bookkeeping",
+    "Executive Assistant",
+    "Calendar management",
+    "Data entry"
+   ],
+   "languages": [
+    {
+     "name": "Hindi",
+     "level": "Mother tongue"
+    },
+    {
+     "name": "Malayalam",
+     "level": "Mother tongue"
+    },
+    {
+     "name": "English",
+     "level": "Good"
+    }
+   ],
+   "education": "B.A. English Literature",
+   "availability": "Immediately",
+   "rate_usd_per_hour": 10
+  }
+ },
+ {
+  "file": "CamilaTorres_Resume_2026.pdf",
+  "person": "Camila Torres",
+  "note": "",
+  "ideal": {
+   "full_name": "Camila Torres",
+   "email": "camila.torres@yahoo.com",
+   "phone": "+54 765 932 326",
+   "linkedin": "linkedin.com/in/camila-torres-844",
+   "city": "Córdoba",
+   "country": "Argentina",
+   "headline": "Onboarding Specialist",
+   "cv_date": "2026-07",
+   "jobs": [
+    {
+     "title": "Onboarding Specialist",
+     "company": "RouteIQ",
+     "start": "2025-10",
+     "end": "present",
+     "skills": [
+      "Customer Success",
+      "Salesforce",
+      "HubSpot"
+     ],
+     "evidence": "Onboarding Specialist\nRan customer success QBRs and renewal calls with US customers\nKept Salesforce accounts, cases and reports up to date\nManaged HubSpot pipelines, tickets and reports"
+    },
+    {
+     "title": "Onboarding Specialist",
+     "company": "RouteIQ",
+     "start": "2025-07",
+     "end": "2025-10",
+     "skills": [
+      "Customer Success",
+      "Salesforce"
+     ],
+     "evidence": "Onboarding Specialist\nCustomer success for a book of 5 SaaS accounts; cut churn by 18%\nKept Salesforce accounts, cases and reports up to date"
+    },
+    {
+     "title": "Customer Success Manager",
+     "company": "Medibook",
+     "start": "2023-07",
+     "end": "2025-07",
+     "skills": [
+      "Customer Success",
+      "Intercom",
+      "Account management",
+      "Gainsight",
+      "HubSpot"
+     ],
+     "evidence": "Customer Success Manager\nCustomer success for a book of 17 SaaS accounts; cut churn by 18%\nAnswered live chat and built Intercom bots\nAccount management: grew upsell revenue on assigned accounts\nTracked health scores in Gainsight\nManaged HubSpot pipelines, tickets and reports"
+    },
+    {
+     "title": "Customer Support Specialist",
+     "company": "CloudKitchen POS",
+     "start": "2022-09",
+     "end": "2023-07",
+     "skills": [
+      "Customer Success",
+      "Salesforce",
+      "Intercom"
+     ],
+     "evidence": "Customer Support Specialist\nCustomer success for a book of 60 SaaS accounts; cut churn by 18%\nKept Salesforce accounts, cases and reports up to date\nAnswered live chat and built Intercom bots"
+    }
+   ],
+   "skills_listed": [
+    "Customer Success",
+    "Salesforce",
+    "HubSpot",
+    "Intercom",
+    "Account management",
+    "Gainsight",
+    "Jira",
+    "Onboarding"
+   ],
+   "languages": [
+    {
+     "name": "Spanish",
+     "level": "Mother tongue"
+    },
+    {
+     "name": "English",
+     "level": "Professional working proficiency"
+    }
+   ],
+   "education": "B.Com. Commerce",
+   "availability": "Immediately",
+   "rate_usd_per_hour": 15
+  }
+ },
+ {
+  "file": "Carlos_Mendoza_CV.pdf",
+  "person": "Carlos Mendoza",
+  "note": "",
+  "ideal": {
+   "full_name": "Carlos Mendoza",
+   "email": "carlos.mendoza42@outlook.com",
+   "phone": "+52 552 414 229",
+   "linkedin": "linkedin.com/in/carlos-mendoza-399",
+   "city": "Guadalajara",
+   "country": "Mexico",
+   "headline": "CRM & Funnel Builder",
+   "cv_date": "2026-08",
+   "jobs": [
+    {
+     "title": "CRM & Funnel Builder",
+     "company": "Pinnacle Growth Partners",
+     "start": "2022-08",
+     "end": "present",
+     "skills": [
+      "Go High Level",
+      "ClickFunnels",
+      "Make.com (Integromat)",
+      "ActiveCampaign",
+      "Email marketing"
+     ],
+     "evidence": "CRM & Funnel Builder\nMoved agency clients into Go High Level sub-accounts and snapshots\nDesigned ClickFunnels pages and upsell flows\nAutomated lead routing and reporting with Make.com (Integromat) scenarios\nWrote and automated ActiveCampaign email sequences\nRan newsletters and drip campaigns (open rate 38%)"
+    },
+    {
+     "title": "GoHighLevel Specialist",
+     "company": "FunnelForge Agency",
+     "start": "2021-12",
+     "end": "2022-08",
+     "skills": [
+      "Go High Level",
+      "ClickFunnels",
+      "Make.com (Integromat)"
+     ],
+     "evidence": "GoHighLevel Specialist\nBuilt 23 sales funnels and pipelines in Go High Level for US clients\nDesigned ClickFunnels pages and upsell flows\nAutomated lead routing and reporting with Make.com (Integromat) scenarios"
+    },
+    {
+     "title": "CRM & Funnel Builder",
+     "company": "Clickstack Digital",
+     "start": "2019-03",
+     "end": "2024-02",
+     "skills": [
+      "Go High Level",
+      "Webhooks"
+     ],
+     "evidence": "CRM & Funnel Builder\nBuilt 14 sales funnels and pipelines in Go High Level for US clients\nIntegrated tools with REST APIs and webhooks"
+    }
+   ],
+   "skills_listed": [
+    "Go High Level",
+    "ClickFunnels",
+    "Make.com (Integromat)",
+    "ActiveCampaign",
+    "Email marketing",
+    "Webhooks",
+    "Twilio"
+   ],
+   "languages": [
+    {
+     "name": "Spanish",
+     "level": "Native"
+    },
+    {
+     "name": "English",
+     "level": "C1"
+    }
+   ],
+   "education": "B.Sc. Computer Science",
+   "availability": "2 weeks notice",
+   "rate_usd_per_hour": 25
+  }
+ },
+ {
+  "file": "ChloéNader_Resume_2026.pdf",
+  "person": "Chloé Abi Nader",
+  "note": "",
+  "ideal": {
+   "full_name": "Chloé Abi Nader",
+   "email": "chloe.nader47@gmail.com",
+   "phone": "+961 835 936 957",
+   "linkedin": "linkedin.com/in/chloe-nader-304",
+   "city": "Beirut",
+   "country": "Lebanon",
+   "headline": "Customer Success Manager",
+   "cv_date": "2025-02",
+   "jobs": [
+    {
+     "title": "Customer Success Manager",
+     "company": "Shipwise",
+     "start": "2024-08",
+     "end": "present",
+     "skills": [
+      "Customer Success",
+      "Account management",
+      "Gainsight",
+      "Zendesk"
+     ],
+     "evidence": "Customer Success Manager\nRan customer success QBRs and renewal calls with US customers\nAccount management: grew upsell revenue on assigned accounts\nTracked health scores in Gainsight\nBuilt Zendesk macros and help-centre articles"
+    },
+    {
+     "title": "Customer Support Specialist",
+     "company": "Medibook",
+     "start": "2023-01",
+     "end": "2024-08",
+     "skills": [
+      "Customer Success",
+      "Account management",
+      "Intercom"
+     ],
+     "evidence": "Customer Support Specialist\nCustomer success for a book of 51 SaaS accounts; cut churn by 18%\nAccount management: grew upsell revenue on assigned accounts\nAnswered live chat and built Intercom bots"
+    },
+    {
+     "title": "Account Manager",
+     "company": "Ledgerly",
+     "start": "2022-03",
+     "end": "2023-01",
+     "skills": [
+      "Customer Success",
+      "Zendesk",
+      "Salesforce"
+     ],
+     "evidence": "Account Manager\nCustomer success for a book of 10 SaaS accounts; cut churn by 18%\nBuilt Zendesk macros and help-centre articles\nKept Salesforce accounts, cases and reports up to date"
+    }
+   ],
+   "skills_listed": [
+    "Customer Success",
+    "Account management",
+    "Gainsight",
+    "Zendesk",
+    "Intercom",
+    "Salesforce",
+    "Onboarding",
+    "Jira"
+   ],
+   "languages": [
+    {
+     "name": "Arabic",
+     "level": "native speaker"
+    },
+    {
+     "name": "French",
+     "level": "Full professional proficiency"
+    },
+    {
+     "name": "English",
+     "level": "B2"
+    }
+   ],
+   "education": "B.Sc. Marketing",
+   "availability": "1 month notice",
+   "rate_usd_per_hour": 30
+  }
+ },
+ {
+  "file": "DinaBarakat_Resume_2026.pdf",
+  "person": "Dina Barakat",
+  "note": "",
+  "ideal": {
+   "full_name": "Dina Barakat",
+   "email": "dina.barakat@yahoo.com",
+   "phone": "+962 817 170 319",
+   "linkedin": "linkedin.com/in/dina-barakat-725",
+   "city": "Irbid",
+   "country": "Jordan",
+   "headline": "Frontend Developer",
+   "cv_date": "2026-03",
+   "jobs": [
+    {
+     "title": "Frontend Developer",
+     "company": "Northwind Apps",
+     "start": "2024-11",
+     "end": "present",
+     "skills": [
+      "Python",
+      "Django"
+     ],
+     "evidence": "Frontend Developer\nWrote Python scripts and data pipelines\nBuilt Django back ends and admin tools"
+    },
+    {
+     "title": "Junior Web Developer",
+     "company": "Kodex Software",
+     "start": "2023-05",
+     "end": "2024-11",
+     "skills": [
+      "Docker",
+      "React.js",
+      "Laravel"
+     ],
+     "evidence": "Junior Web Developer\nContainerised apps with Docker\nRewrote a legacy jQuery front end in React.js with hooks\nBuilt Laravel back ends"
+    },
+    {
+     "title": "Junior Web Developer",
+     "company": "Finlo",
+     "start": "2021-12",
+     "end": "2023-05",
+     "skills": [
+      "Python",
+      "GraphQL"
+     ],
+     "evidence": "Junior Web Developer\nWrote Python scripts and data pipelines\nBuilt a GraphQL API layer"
+    },
+    {
+     "title": "Frontend Developer",
+     "company": "Greenline Tech",
+     "start": "2020-05",
+     "end": "2021-12",
+     "skills": [
+      "Python",
+      "GraphQL"
+     ],
+     "evidence": "Frontend Developer\nWrote Python scripts and data pipelines\nBuilt a GraphQL API layer"
+    }
+   ],
+   "skills_listed": [
+    "Python",
+    "Django",
+    "Docker",
+    "React.js",
+    "Laravel",
+    "GraphQL",
+    "AWS",
+    "MongoDB"
+   ],
+   "languages": [
+    {
+     "name": "Arabic",
+     "level": "native speaker"
+    },
+    {
+     "name": "English",
+     "level": "Fluent"
+    }
+   ],
+   "education": "B.Com. Commerce",
+   "availability": "2 weeks notice",
+   "rate_usd_per_hour": 25
+  }
+ },
+ {
+  "file": "Fatima_Benali_CV.docx",
+  "person": "Fatima Zahra Benali",
+  "note": "",
+  "ideal": {
+   "full_name": "Fatima Zahra Benali",
+   "email": "fatima.benali@hotmail.com",
+   "phone": "+212 759 916 431",
+   "linkedin": "linkedin.com/in/fatima-benali-180",
+   "city": "Casablanca",
+   "country": "Morocco",
+   "headline": "Virtual Assistant",
+   "cv_date": "2026-10",
+   "jobs": [
+    {
+     "title": "Virtual Assistant",
+     "company": "Summit Legal PC",
+     "start": "2026-01",
+     "end": "present",
+     "skills": [
+      "Executive Assistant",
+      "Data entry",
+      "Salesforce"
+     ],
+     "evidence": "Virtual Assistant\nWorked as Executive Assistant to the CEO and two directors\nAccurate data entry into the CRM\nKept Salesforce accounts, cases and reports up to date"
+    },
+    {
+     "title": "Executive Assistant",
+     "company": "Carter & Wells LLP",
+     "start": "2018-05",
+     "end": "2026-01",
+     "skills": [
+      "Executive Assistant",
+      "Clio",
+      "Bookkeeping",
+      "Salesforce"
+     ],
+     "evidence": "Executive Assistant\nWorked as Executive Assistant to the CEO and two directors\nManaged matters, time entries and billing in Clio\nHandled bookkeeping and month-end close\nKept Salesforce accounts, cases and reports up to date"
+    },
+    {
+     "title": "Office Manager",
+     "company": "Kensington Advisors",
+     "start": "2017-12",
+     "end": "2018-05",
+     "skills": [
+      "Executive Assistant",
+      "Calendar management",
+      "Clio",
+      "Salesforce"
+     ],
+     "evidence": "Office Manager\nSupported the managing partner as Executive Assistant: inbox, travel and calendar\nManaged calendars across three time zones\nManaged matters, time entries and billing in Clio\nKept Salesforce accounts, cases and reports up to date"
+    },
+    {
+     "title": "Office Manager",
+     "company": "Oakridge Ventures",
+     "start": "2016-12",
+     "end": "2017-12",
+     "skills": [
+      "Executive Assistant",
+      "Xero",
+      "Salesforce",
+      "Data entry"
+     ],
+     "evidence": "Office Manager\nSupported the managing partner as Executive Assistant: inbox, travel and calendar\nManaged invoices and reconciliations in Xero\nKept Salesforce accounts, cases and reports up to date\nAccurate data entry into the CRM"
+    }
+   ],
+   "skills_listed": [
+    "Executive Assistant",
+    "Data entry",
+    "Salesforce",
+    "Clio",
+    "Bookkeeping",
+    "Calendar management",
+    "Xero",
+    "Google Workspace",
+    "Microsoft Office"
+   ],
+   "languages": [
+    {
+     "name": "Arabic",
+     "level": "native speaker"
+    },
+    {
+     "name": "French",
+     "level": "Fluent"
+    },
+    {
+     "name": "English",
+     "level": "Full professional proficiency"
+    }
+   ],
+   "education": "B.A. Communication",
+   "availability": "Immediately",
+   "rate_usd_per_hour": 25
+  }
+ },
+ {
+  "file": "Gabriela_Morales_CV.pdf",
+  "person": "Gabriela Morales",
+  "note": "",
+  "ideal": {
+   "full_name": "Gabriela Morales",
+   "email": "gabriela.morales@gmail.com",
+   "phone": "+52 976 801 679",
+   "linkedin": "linkedin.com/in/gabriela-morales-423",
+   "city": "Mérida",
+   "country": "Mexico",
+   "headline": "Office Manager",
+   "cv_date": "2026-02",
+   "jobs": [
+    {
+     "title": "Office Manager",
+     "company": "Kensington Advisors",
+     "start": "2023-08",
+     "end": "present",
+     "skills": [
+      "Executive Assistant",
+      "Clio",
+      "Microsoft Office",
+      "Data entry",
+      "Bookkeeping",
+      "QBO"
+     ],
+     "evidence": "Office Manager\nSupported the managing partner as Executive Assistant: inbox, travel and calendar\nManaged matters, time entries and billing in Clio\nPrepared reports in Excel and Word\nAccurate data entry into the CRM\nHandled bookkeeping and month-end close\nReconciled accounts and prepared payroll in QBO"
+    },
+    {
+     "title": "Virtual Assistant",
+     "company": "Carter & Wells LLP",
+     "start": "2023-02",
+     "end": "2023-08",
+     "skills": [
+      "Executive Assistant",
+      "QBO",
+      "Xero",
+      "Bookkeeping",
+      "Data entry"
+     ],
+     "evidence": "Virtual Assistant\nSupported the managing partner as Executive Assistant: inbox, travel and calendar\nKept the books in QBO (invoicing, bills, bank feeds)\nManaged invoices and reconciliations in Xero\nHandled bookkeeping and month-end close\nAccurate data entry into the CRM"
+    },
+    {
+     "title": "Administrative Assistant",
+     "company": "Summit Legal PC",
+     "start": "2023-08",
+     "end": "2024-02",
+     "skills": [
+      "Executive Assistant",
+      "Salesforce"
+     ],
+     "evidence": "Administrative Assistant\nSupported the managing partner as Executive Assistant: inbox, travel and calendar\nKept Salesforce accounts, cases and reports up to date"
+    }
+   ],
+   "skills_listed": [
+    "Executive Assistant",
+    "Clio",
+    "Microsoft Office",
+    "Data entry",
+    "Bookkeeping",
+    "QBO",
+    "Xero",
+    "Salesforce",
+    "Google Workspace",
+    "Calendar management"
+   ],
+   "languages": [
+    {
+     "name": "Spanish",
+     "level": "Native"
+    },
+    {
+     "name": "English",
+     "level": "C2"
+    }
+   ],
+   "education": "B.Com. Commerce",
+   "availability": "Immediately",
+   "rate_usd_per_hour": 20
+  }
+ },
+ {
+  "file": "Hassan_Jaber_CV.docx",
+  "person": "Hassan Jaber",
+  "note": "",
+  "ideal": {
+   "full_name": "Hassan Jaber",
+   "email": "hassan.jaber@yahoo.com",
+   "phone": "+961 136 424 965",
+   "linkedin": "linkedin.com/in/hassan-jaber-564",
+   "city": "Saida",
+   "country": "Lebanon",
+   "headline": "PPC Specialist",
+   "cv_date": "2026-04",
+   "jobs": [
+    {
+     "title": "PPC Specialist",
+     "company": "Clickmint",
+     "start": "2022-12",
+     "end": "present",
+     "skills": [
+      "Copywriting",
+      "TikTok Ads",
+      "Google Ads",
+      "Meta Ads"
+     ],
+     "evidence": "PPC Specialist\nWrote ad copy and landing page headlines\nLaunched TikTok Ads campaigns for e-commerce brands\nManaged Google Ads for local service businesses\nRan creative tests on Meta Ads and cut CPL by 30%"
+    },
+    {
+     "title": "Digital Marketing Specialist",
+     "company": "Pixel & Funnel",
+     "start": "2022-06",
+     "end": "2022-12",
+     "skills": [
+      "Looker Studio",
+      "LinkedIn Ads",
+      "Google Analytics",
+      "Google Ads"
+     ],
+     "evidence": "Digital Marketing Specialist\nBuilt Looker Studio reports for clients\nRan LinkedIn Ads lead-gen campaigns for B2B\nSet up Google Analytics (GA4) conversion tracking\nRan Google Ads search and Performance Max campaigns"
+    },
+    {
+     "title": "Digital Marketing Specialist",
+     "company": "Clickmint",
+     "start": "2024-10",
+     "end": "2024-11",
+     "skills": [
+      "Shopify",
+      "Meta Ads",
+      "TikTok Ads"
+     ],
+     "evidence": "Digital Marketing Specialist\nWorked with Shopify stores and product feeds\nManaged Meta Ads budgets of $34k/month\nLaunched TikTok Ads campaigns for e-commerce brands"
+    },
+    {
+     "title": "Paid Media Buyer",
+     "company": "Pixel & Funnel",
+     "start": "2023-07",
+     "end": "2024-10",
+     "skills": [
+      "Meta Ads",
+      "Looker Studio",
+      "Copywriting"
+     ],
+     "evidence": "Paid Media Buyer\nManaged Meta Ads budgets of $52k/month\nBuilt Looker Studio reports for clients\nWrote ad copy and landing page headlines"
+    }
+   ],
+   "skills_listed": [
+    "Copywriting",
+    "TikTok Ads",
+    "Google Ads",
+    "Meta Ads",
+    "Looker Studio",
+    "LinkedIn Ads",
+    "Google Analytics",
+    "Shopify"
+   ],
+   "languages": [
+    {
+     "name": "Arabic",
+     "level": "Mother tongue"
+    },
+    {
+     "name": "French",
+     "level": "C2"
+    },
+    {
+     "name": "English",
+     "level": "Conversational"
+    }
+   ],
+   "education": "B.A. Business Administration",
+   "availability": "Immediately",
+   "rate_usd_per_hour": 10
+  }
+ },
+ {
+  "file": "Hira Qureshi - Automation Engineer.pdf",
+  "person": "Hira Qureshi",
+  "note": "updated CV (Nov 2026): adds n8n",
+  "ideal": {
+   "full_name": "Hira Qureshi",
+   "email": "hira.qureshi17@hotmail.com",
+   "phone": "+92 489 231 607",
+   "linkedin": "linkedin.com/in/hira-qureshi-304",
+   "city": "Lahore",
+   "country": "Pakistan",
+   "headline": "Automation Engineer",
+   "cv_date": "2026-11",
+   "jobs": [
+    {
+     "title": "Automation Engineer",
+     "company": "Nimbus Ops",
+     "start": "2025-07",
+     "end": "present",
+     "skills": [
+      "n8n",
+      "Go High Level",
+      "Webhooks"
+     ],
+     "evidence": "Automation Engineer\nBuilt n8n workflows for lead intake, enrichment and Slack alerts\nSet up Go High Level workflows, calendars and SMS follow-ups\nIntegrated tools with REST APIs and webhooks"
+    },
+    {
+     "title": "CRM & Funnel Builder",
+     "company": "FunnelForge Agency",
+     "start": "2022-10",
+     "end": "2025-06",
+     "skills": [
+      "Go High Level",
+      "Make",
+      "ActiveCampaign"
+     ],
+     "evidence": "CRM & Funnel Builder\nBuilt 46 sales funnels and pipelines in Go High Level for US clients\nAutomated lead routing and reporting with Make scenarios\nWrote and automated ActiveCampaign email sequences"
+    },
+    {
+     "title": "GoHighLevel Specialist",
+     "company": "SalesPilot Studio",
+     "start": "2022-03",
+     "end": "2022-10",
+     "skills": [
+      "Go High Level",
+      "ActiveCampaign"
+     ],
+     "evidence": "GoHighLevel Specialist\nSet up Go High Level workflows, calendars and SMS follow-ups\nWrote and automated ActiveCampaign email sequences"
+    },
+    {
+     "title": "GoHighLevel Specialist",
+     "company": "LeadLoop Media",
+     "start": "2018-08",
+     "end": "2022-03",
+     "skills": [
+      "Go High Level",
+      "ClickFunnels",
+      "ActiveCampaign"
+     ],
+     "evidence": "GoHighLevel Specialist\nSet up Go High Level workflows, calendars and SMS follow-ups\nDesigned ClickFunnels pages and upsell flows\nWrote and automated ActiveCampaign email sequences"
+    }
+   ],
+   "skills_listed": [
+    "n8n",
+    "Go High Level",
+    "Webhooks",
+    "Make",
+    "ActiveCampaign",
+    "ClickFunnels",
+    "Email marketing",
+    "WordPress"
+   ],
+   "languages": [
+    {
+     "name": "Urdu",
+     "level": "Mother tongue"
+    },
+    {
+     "name": "English",
+     "level": "Full professional proficiency"
+    }
+   ],
+   "education": "B.Sc. Marketing",
+   "availability": "Immediately",
+   "rate_usd_per_hour": 25
+  }
+ },
+ {
+  "file": "Hira_Qureshi_CV.docx",
+  "person": "Hira Qureshi",
+  "note": "old CV (Mar 2025): must NOT replace the newer one",
+  "ideal": {
+   "full_name": "Hira Qureshi",
+   "email": "hira.qureshi17@hotmail.com",
+   "phone": "+92 489 231 607",
+   "linkedin": "linkedin.com/in/hira-qureshi-304",
+   "city": "Lahore",
+   "country": "Pakistan",
+   "headline": "CRM & Funnel Builder",
+   "cv_date": "2025-03",
+   "jobs": [
+    {
+     "title": "CRM & Funnel Builder",
+     "company": "FunnelForge Agency",
+     "start": "2022-10",
+     "end": "present",
+     "skills": [
+      "GoHighLevel",
+      "Make.com (Integromat)",
+      "ActiveCampaign"
+     ],
+     "evidence": "CRM & Funnel Builder\nSet up GoHighLevel workflows, calendars and SMS follow-ups\nAutomated lead routing and reporting with Make.com (Integromat) scenarios\nWrote and automated ActiveCampaign email sequences"
+    },
+    {
+     "title": "GoHighLevel Specialist",
+     "company": "SalesPilot Studio",
+     "start": "2022-03",
+     "end": "2022-10",
+     "skills": [
+      "GoHighLevel",
+      "ActiveCampaign"
+     ],
+     "evidence": "GoHighLevel Specialist\nBuilt 43 sales funnels and pipelines in GoHighLevel for US clients\nWrote and automated ActiveCampaign email sequences"
+    },
+    {
+     "title": "GoHighLevel Specialist",
+     "company": "LeadLoop Media",
+     "start": "2018-08",
+     "end": "2022-03",
+     "skills": [
+      "GoHighLevel",
+      "ClickFunnels",
+      "ActiveCampaign"
+     ],
+     "evidence": "GoHighLevel Specialist\nMoved agency clients into GoHighLevel sub-accounts and snapshots\nDesigned ClickFunnels pages and upsell flows\nWrote and automated ActiveCampaign email sequences"
+    }
+   ],
+   "skills_listed": [
+    "GoHighLevel",
+    "Make.com (Integromat)",
+    "ActiveCampaign",
+    "ClickFunnels",
+    "Email marketing",
+    "WordPress"
+   ],
+   "languages": [
+    {
+     "name": "Urdu",
+     "level": "Native"
+    },
+    {
+     "name": "English",
+     "level": "C1"
+    }
+   ],
+   "education": "B.Sc. Marketing",
+   "availability": "Immediately",
+   "rate_usd_per_hour": 25
+  }
+ },
+ {
+  "file": "Joy Bautista - scanned CV.pdf",
+  "person": "Joy Bautista",
+  "note": "scanned: image only, no text layer",
+  "ideal": {
+   "full_name": "Joy Bautista",
+   "email": "joy.bautista63@proton.me",
+   "phone": "+63 942 542 799",
+   "linkedin": "linkedin.com/in/joy-bautista-772",
+   "city": "Davao City",
+   "country": "Philippines",
+   "headline": "GoHighLevel Specialist",
+   "cv_date": "2026-04",
+   "jobs": [
+    {
+     "title": "GoHighLevel Specialist",
+     "company": "FunnelForge Agency",
+     "start": "2022-08",
+     "end": "present",
+     "skills": [
+      "HighLevel",
+      "ActiveCampaign",
+      "Kajabi",
+      "HubSpot",
+      "Email marketing"
+     ],
+     "evidence": "GoHighLevel Specialist\nBuilt 27 sales funnels and pipelines in HighLevel for US clients\nWrote and automated ActiveCampaign email sequences\nSet up Kajabi courses, memberships and checkout pages for coaches\nManaged HubSpot pipelines, tickets and reports\nRan newsletters and drip campaigns (open rate 38%)"
+    },
+    {
+     "title": "Automation Engineer",
+     "company": "FunnelForge Agency",
+     "start": "2018-10",
+     "end": "2022-08",
+     "skills": [
+      "HighLevel",
+      "Email marketing"
+     ],
+     "evidence": "Automation Engineer\nSet up HighLevel workflows, calendars and SMS follow-ups\nRan newsletters and drip campaigns (open rate 38%)"
+    },
+    {
+     "title": "CRM & Funnel Builder",
+     "company": "Clickstack Digital",
+     "start": "2016-06",
+     "end": "2018-10",
+     "skills": [
+      "Twilio",
+      "Email marketing"
+     ],
+     "evidence": "CRM & Funnel Builder\nConfigured Twilio numbers and SMS campaigns\nRan newsletters and drip campaigns (open rate 38%)"
+    }
+   ],
+   "skills_listed": [
+    "HighLevel",
+    "ActiveCampaign",
+    "Kajabi",
+    "HubSpot",
+    "Email marketing",
+    "Twilio",
+    "Make",
+    "WordPress"
+   ],
+   "languages": [
+    {
+     "name": "Tagalog",
+     "level": "Native"
+    },
+    {
+     "name": "English",
+     "level": "C1"
+    }
+   ],
+   "education": "B.A. Communication",
+   "availability": "2 weeks notice",
+   "rate_usd_per_hour": 18
+  }
+ },
+ {
+  "file": "Kevin_Otieno_CV.pdf",
+  "person": "Kevin Otieno",
+  "note": "",
+  "ideal": {
+   "full_name": "Kevin Otieno",
+   "email": "kevin.otieno59@proton.me",
+   "phone": "+254 950 289 346",
+   "linkedin": "linkedin.com/in/kevin-otieno-843",
+   "city": "Nairobi",
+   "country": "Kenya",
+   "headline": "CRM & Funnel Builder",
+   "cv_date": "",
+   "jobs": [
+    {
+     "title": "CRM & Funnel Builder",
+     "company": "Pinnacle Growth Partners",
+     "start": "2024-02",
+     "end": "present",
+     "skills": [
+      "GHL",
+      "Webhooks",
+      "Zapier"
+     ],
+     "evidence": "CRM & Funnel Builder\nMoved agency clients into GHL sub-accounts and snapshots\nIntegrated tools with REST APIs and webhooks\nConnected forms, CRMs and Slack with Zapier (40+ zaps)"
+    },
+    {
+     "title": "GoHighLevel Specialist",
+     "company": "SalesPilot Studio",
+     "start": "2023-01",
+     "end": "2024-02",
+     "skills": [
+      "GHL",
+      "WordPress",
+      "Make"
+     ],
+     "evidence": "GoHighLevel Specialist\nBuilt 12 sales funnels and pipelines in GHL for US clients\nBuilt and maintained WordPress landing pages\nAutomated lead routing and reporting with Make scenarios"
+    },
+    {
+     "title": "Automation Engineer",
+     "company": "BrightReach Marketing",
+     "start": "2022-09",
+     "end": "2023-01",
+     "skills": [
+      "GHL",
+      "Zapier",
+      "Email marketing"
+     ],
+     "evidence": "Automation Engineer\nMoved agency clients into GHL sub-accounts and snapshots\nConnected forms, CRMs and Slack with Zapier (40+ zaps)\nRan newsletters and drip campaigns (open rate 38%)"
+    },
+    {
+     "title": "Marketing Automation Specialist",
+     "company": "Nimbus Ops",
+     "start": "2021-07",
+     "end": "2022-09",
+     "skills": [
+      "GHL",
+      "Webhooks",
+      "ActiveCampaign"
+     ],
+     "evidence": "Marketing Automation Specialist\nSet up GHL workflows, calendars and SMS follow-ups\nIntegrated tools with REST APIs and webhooks\nWrote and automated ActiveCampaign email sequences"
+    }
+   ],
+   "skills_listed": [
+    "GHL",
+    "Webhooks",
+    "Zapier",
+    "WordPress",
+    "Make",
+    "Email marketing",
+    "ActiveCampaign",
+    "HubSpot"
+   ],
+   "languages": [
+    {
+     "name": "Swahili",
+     "level": "Mother tongue"
+    },
+    {
+     "name": "English",
+     "level": "Full professional proficiency"
+    }
+   ],
+   "education": "B.Sc. Computer Science",
+   "availability": "1 month notice",
+   "rate_usd_per_hour": 20
+  }
+ },
+ {
+  "file": "Kofi_Mensah_CV.docx",
+  "person": "Kofi Mensah",
+  "note": "",
+  "ideal": {
+   "full_name": "Kofi Mensah",
+   "email": "",
+   "phone": "+233 292 484 708",
+   "linkedin": "linkedin.com/in/kofi-mensah-995",
+   "city": "Accra",
+   "country": "Ghana",
+   "headline": "Support Team Lead",
+   "cv_date": "2026-07",
+   "jobs": [
+    {
+     "title": "Support Team Lead",
+     "company": "Ledgerly",
+     "start": "2025-10",
+     "end": "present",
+     "skills": [
+      "Customer Success",
+      "Jira",
+      "Gainsight"
+     ],
+     "evidence": "Support Team Lead\nRan customer success QBRs and renewal calls with US customers\nEscalated bugs to engineering in Jira\nTracked health scores in Gainsight"
+    },
+    {
+     "title": "Account Manager",
+     "company": "Shipwise",
+     "start": "2025-08",
+     "end": "2025-10",
+     "skills": [
+      "Customer Success",
+      "Salesforce",
+      "Onboarding"
+     ],
+     "evidence": "Account Manager\nRan customer success QBRs and renewal calls with US customers\nKept Salesforce accounts, cases and reports up to date\nOnboarded new customers with kickoff calls and training"
+    },
+    {
+     "title": "Customer Support Specialist",
+     "company": "CloudKitchen POS",
+     "start": "2023-04",
+     "end": "2025-08",
+     "skills": [
+      "Customer Success",
+      "Zendesk",
+      "Account management",
+      "Gainsight"
+     ],
+     "evidence": "Customer Support Specialist\nRan customer success QBRs and renewal calls with US customers\nHandled 60+ Zendesk tickets a day with 96% CSAT\nAccount management: grew upsell revenue on assigned accounts\nTracked health scores in Gainsight"
+    },
+    {
+     "title": "Onboarding Specialist",
+     "company": "CloudKitchen POS",
+     "start": "2021-01",
+     "end": "2023-04",
+     "skills": [
+      "Customer Success",
+      "Salesforce",
+      "Intercom",
+      "Jira"
+     ],
+     "evidence": "Onboarding Specialist\nCustomer success for a book of 44 SaaS accounts; cut churn by 18%\nKept Salesforce accounts, cases and reports up to date\nAnswered live chat and built Intercom bots\nEscalated bugs to engineering in Jira"
+    }
+   ],
+   "skills_listed": [
+    "Customer Success",
+    "Jira",
+    "Gainsight",
+    "Salesforce",
+    "Onboarding",
+    "Zendesk",
+    "Account management",
+    "Intercom",
+    "Freshdesk",
+    "HubSpot"
+   ],
+   "languages": [
+    {
+     "name": "Twi",
+     "level": "Native"
+    },
+    {
+     "name": "English",
+     "level": "Mother tongue"
+    }
+   ],
+   "education": "B.A. Business Administration",
+   "availability": "Immediately",
+   "rate_usd_per_hour": 15
+  }
+ },
+ {
+  "file": "Layla_Hamdan_CV.docx",
+  "person": "Layla Hamdan",
+  "note": "",
+  "ideal": {
+   "full_name": "Layla Hamdan",
+   "email": "layla.hamdan@yahoo.com",
+   "phone": "+961 545 856 483",
+   "linkedin": "linkedin.com/in/layla-hamdan-720",
+   "city": "Zahle",
+   "country": "Lebanon",
+   "headline": "Virtual Assistant",
+   "cv_date": "2026-06",
+   "jobs": [
+    {
+     "title": "Virtual Assistant",
+     "company": "Hollis Realty Group",
+     "start": "2023-12",
+     "end": "present",
+     "skills": [
+      "executive assistant",
+      "QuickBooks Online",
+      "Clio"
+     ],
+     "evidence": "Virtual Assistant\nWorked as executive assistant to the CEO and two directors\nKept the books in QuickBooks Online (invoicing, bills, bank feeds)\nManaged matters, time entries and billing in Clio"
+    },
+    {
+     "title": "Bookkeeper",
+     "company": "Meridian Consulting",
+     "start": "2020-12",
+     "end": "2023-12",
+     "skills": [
+      "executive assistant",
+      "Clio",
+      "Microsoft Office",
+      "Google Workspace"
+     ],
+     "evidence": "Bookkeeper\nSupported the managing partner as executive assistant: inbox, travel and calendar\nManaged matters, time entries and billing in Clio\nPrepared reports in Excel and Word\nOrganised shared drives and docs in Google Workspace"
+    },
+    {
+     "title": "Administrative Assistant",
+     "company": "Oakridge Ventures",
+     "start": "2019-04",
+     "end": "2020-12",
+     "skills": [
+      "executive assistant",
+      "QuickBooks Online"
+     ],
+     "evidence": "Administrative Assistant\nWorked as executive assistant to the CEO and two directors\nReconciled accounts and prepared payroll in QuickBooks Online"
+    }
+   ],
+   "skills_listed": [
+    "executive assistant",
+    "QuickBooks Online",
+    "Clio",
+    "Microsoft Office",
+    "Google Workspace",
+    "Calendar management",
+    "Data entry"
+   ],
+   "languages": [
+    {
+     "name": "Arabic",
+     "level": "Native"
+    },
+    {
+     "name": "French",
+     "level": "C1"
+    },
+    {
+     "name": "English",
+     "level": "Good"
+    }
+   ],
+   "education": "Diploma in Accounting",
+   "availability": "Immediately",
+   "rate_usd_per_hour": 20
+  }
+ },
+ {
+  "file": "Lucía_Ramírez_CV.pdf",
+  "person": "Lucía Ramírez",
+  "note": "",
+  "ideal": {
+   "full_name": "Lucía Ramírez",
+   "email": "lucia.ramirez91@gmail.com",
+   "phone": "+52 924 678 799",
+   "linkedin": "linkedin.com/in/lucia-ramirez-638",
+   "city": "Monterrey",
+   "country": "Mexico",
+   "headline": "Customer Success Manager",
+   "cv_date": "2026-05",
+   "jobs": [
+    {
+     "title": "Customer Success Manager",
+     "company": "Helpora",
+     "start": "2024-05",
+     "end": "present",
+     "skills": [
+      "Customer Success",
+      "Salesforce",
+      "Freshdesk",
+      "Jira",
+      "Gainsight",
+      "Zendesk"
+     ],
+     "evidence": "Customer Success Manager\nRan customer success QBRs and renewal calls with US customers\nKept Salesforce accounts, cases and reports up to date\nManaged the Freshdesk queue and SLAs\nEscalated bugs to engineering in Jira\nTracked health scores in Gainsight\nBuilt Zendesk macros and help-centre articles"
+    },
+    {
+     "title": "Support Team Lead",
+     "company": "Helpora",
+     "start": "2022-08",
+     "end": "2024-05",
+     "skills": [
+      "Customer Success",
+      "Gainsight",
+      "Account management",
+      "Onboarding"
+     ],
+     "evidence": "Support Team Lead\nCustomer success for a book of 41 SaaS accounts; cut churn by 18%\nTracked health scores in Gainsight\nAccount management: grew upsell revenue on assigned accounts\nOnboarded new customers with kickoff calls and training"
+    },
+    {
+     "title": "Customer Success Manager",
+     "company": "RouteIQ",
+     "start": "2018-04",
+     "end": "2022-08",
+     "skills": [
+      "Customer Success",
+      "Account management",
+      "Zendesk"
+     ],
+     "evidence": "Customer Success Manager\nCustomer success for a book of 42 SaaS accounts; cut churn by 18%\nAccount management: grew upsell revenue on assigned accounts\nHandled 60+ Zendesk tickets a day with 96% CSAT"
+    },
+    {
+     "title": "Customer Success Manager",
+     "company": "Ledgerly",
+     "start": "2016-12",
+     "end": "2018-04",
+     "skills": [
+      "Customer Success",
+      "Onboarding",
+      "Freshdesk",
+      "Salesforce",
+      "Account management"
+     ],
+     "evidence": "Customer Success Manager\nCustomer success for a book of 21 SaaS accounts; cut churn by 18%\nOnboarded new customers with kickoff calls and training\nManaged the Freshdesk queue and SLAs\nKept Salesforce accounts, cases and reports up to date\nAccount management: grew upsell revenue on assigned accounts"
+    }
+   ],
+   "skills_listed": [
+    "Customer Success",
+    "Salesforce",
+    "Freshdesk",
+    "Jira",
+    "Gainsight",
+    "Zendesk",
+    "Account management",
+    "Onboarding",
+    "Intercom",
+    "HubSpot"
+   ],
+   "languages": [
+    {
+     "name": "Spanish",
+     "level": "Native"
+    },
+    {
+     "name": "English",
+     "level": "B2"
+    }
+   ],
+   "education": "B.Com. Commerce",
+   "availability": "Immediately",
+   "rate_usd_per_hour": 25
+  }
+ },
+ {
+  "file": "Malik, Zainab - CV.pdf",
+  "person": "Zainab Malik",
+  "note": "",
+  "ideal": {
+   "full_name": "Zainab Malik",
+   "email": "zainab.malik69@outlook.com",
+   "phone": "+92 380 734 450",
+   "linkedin": "linkedin.com/in/zainab-malik-269",
+   "city": "Faisalabad",
+   "country": "Pakistan",
+   "headline": "Executive Assistant",
+   "cv_date": "2025-10",
+   "jobs": [
+    {
+     "title": "Executive Assistant",
+     "company": "Carter & Wells LLP",
+     "start": "2024-06",
+     "end": "present",
+     "skills": [
+      "Executive Assistant",
+      "Salesforce",
+      "Calendar management"
+     ],
+     "evidence": "Executive Assistant\nSupported the managing partner as Executive Assistant: inbox, travel and calendar\nKept Salesforce accounts, cases and reports up to date\nManaged calendars across three time zones"
+    },
+    {
+     "title": "Office Manager",
+     "company": "Oakridge Ventures",
+     "start": "2023-02",
+     "end": "2024-06",
+     "skills": [
+      "Executive Assistant",
+      "Xero"
+     ],
+     "evidence": "Office Manager\nWorked as Executive Assistant to the CEO and two directors\nManaged invoices and reconciliations in Xero"
+    }
+   ],
+   "skills_listed": [
+    "Executive Assistant",
+    "Salesforce",
+    "Calendar management",
+    "Xero",
+    "Clio",
+    "Google Workspace"
+   ],
+   "languages": [
+    {
+     "name": "Urdu",
+     "level": "native speaker"
+    },
+    {
+     "name": "English",
+     "level": "C1"
+    }
+   ],
+   "education": "B.Sc. Computer Science",
+   "availability": "Immediately",
+   "rate_usd_per_hour": 8
+  }
+ },
+ {
+  "file": "Mariana S - Paid Media.docx",
+  "person": "Mariana Silva",
+  "note": "duplicate: different email, same phone",
+  "ideal": {
+   "full_name": "Mariana Silva",
+   "email": "mari.silva.ads@gmail.com",
+   "phone": "+55 732 368 196",
+   "linkedin": "linkedin.com/in/mariana-silva-567",
+   "city": "Rio de Janeiro",
+   "country": "Brazil",
+   "headline": "PPC Specialist",
+   "cv_date": "2025-07",
+   "jobs": [
+    {
+     "title": "PPC Specialist",
+     "company": "Pixel & Funnel",
+     "start": "2022-01",
+     "end": "present",
+     "skills": [
+      "Facebook & Instagram Ads",
+      "Looker Studio",
+      "Shopify",
+      "LinkedIn Ads",
+      "Google Ads"
+     ],
+     "evidence": "PPC Specialist\nManaged Facebook & Instagram Ads budgets of $34k/month\nBuilt Looker Studio reports for clients\nWorked with Shopify stores and product feeds\nRan LinkedIn Ads lead-gen campaigns for B2B\nManaged Google Ads for local service businesses"
+    },
+    {
+     "title": "Paid Media Buyer",
+     "company": "Brandwave",
+     "start": "2019-08",
+     "end": "2022-01",
+     "skills": [
+      "Copywriting",
+      "Facebook & Instagram Ads"
+     ],
+     "evidence": "Paid Media Buyer\nWrote ad copy and landing page headlines\nRan creative tests on Facebook & Instagram Ads and cut CPL by 30%"
+    },
+    {
+     "title": "PPC Specialist",
+     "company": "ScaleCart",
+     "start": "2016-05",
+     "end": "2019-08",
+     "skills": [
+      "TikTok Ads",
+      "Copywriting",
+      "Looker Studio"
+     ],
+     "evidence": "PPC Specialist\nLaunched TikTok Ads campaigns for e-commerce brands\nWrote ad copy and landing page headlines\nBuilt Looker Studio reports for clients"
+    }
+   ],
+   "skills_listed": [
+    "Facebook & Instagram Ads",
+    "Looker Studio",
+    "Shopify",
+    "LinkedIn Ads",
+    "Google Ads",
+    "Copywriting",
+    "TikTok Ads",
+    "Google Analytics"
+   ],
+   "languages": [
+    {
+     "name": "Portuguese",
+     "level": "Native"
+    },
+    {
+     "name": "English",
+     "level": "B2"
+    }
+   ],
+   "education": "Diploma in Accounting",
+   "availability": "1 month notice",
+   "rate_usd_per_hour": 30
+  }
+ },
+ {
+  "file": "Mariana_Silva_CV.pdf",
+  "person": "Mariana Silva",
+  "note": "duplicate: also sent with another email",
+  "ideal": {
+   "full_name": "Mariana Silva",
+   "email": "mariana.silva@yahoo.com",
+   "phone": "+55 732 368 196",
+   "linkedin": "linkedin.com/in/mariana-silva-567",
+   "city": "Rio de Janeiro",
+   "country": "Brazil",
+   "headline": "PPC Specialist",
+   "cv_date": "2025-07",
+   "jobs": [
+    {
+     "title": "PPC Specialist",
+     "company": "Pixel & Funnel",
+     "start": "2022-01",
+     "end": "present",
+     "skills": [
+      "Meta Ads",
+      "Looker Studio",
+      "Shopify",
+      "LinkedIn Ads",
+      "Google AdWords"
+     ],
+     "evidence": "PPC Specialist\nManaged Meta Ads budgets of $46k/month\nBuilt Looker Studio reports for clients\nWorked with Shopify stores and product feeds\nRan LinkedIn Ads lead-gen campaigns for B2B\nRan Google AdWords search and Performance Max campaigns"
+    },
+    {
+     "title": "Paid Media Buyer",
+     "company": "Brandwave",
+     "start": "2019-08",
+     "end": "2022-01",
+     "skills": [
+      "Copywriting",
+      "Meta Ads"
+     ],
+     "evidence": "Paid Media Buyer\nWrote ad copy and landing page headlines\nManaged Meta Ads budgets of $59k/month"
+    },
+    {
+     "title": "PPC Specialist",
+     "company": "ScaleCart",
+     "start": "2016-05",
+     "end": "2019-08",
+     "skills": [
+      "TikTok Ads",
+      "Copywriting",
+      "Looker Studio"
+     ],
+     "evidence": "PPC Specialist\nLaunched TikTok Ads campaigns for e-commerce brands\nWrote ad copy and landing page headlines\nBuilt Looker Studio reports for clients"
+    }
+   ],
+   "skills_listed": [
+    "Meta Ads",
+    "Looker Studio",
+    "Shopify",
+    "LinkedIn Ads",
+    "Google AdWords",
+    "Copywriting",
+    "TikTok Ads",
+    "Google Analytics"
+   ],
+   "languages": [
+    {
+     "name": "Portuguese",
+     "level": "Native"
+    },
+    {
+     "name": "English",
+     "level": "Professional working proficiency"
+    }
+   ],
+   "education": "Diploma in Accounting",
+   "availability": "1 month notice",
+   "rate_usd_per_hour": 30
+  }
+ },
+ {
+  "file": "MateoFernández_Resume_2026.pdf",
+  "person": "Mateo Fernández",
+  "note": "",
+  "ideal": {
+   "full_name": "Mateo Fernández",
+   "email": "mateo.fernandez@gmail.com",
+   "phone": "+54 676 721 465",
+   "linkedin": "linkedin.com/in/mateo-fernandez-724",
+   "city": "Buenos Aires",
+   "country": "Argentina",
+   "headline": "Onboarding Specialist",
+   "cv_date": "2026-01",
+   "jobs": [
+    {
+     "title": "Onboarding Specialist",
+     "company": "Tasklane",
+     "start": "2019-12",
+     "end": "present",
+     "skills": [
+      "Customer Success",
+      "HubSpot",
+      "Intercom"
+     ],
+     "evidence": "Onboarding Specialist\nCustomer success for a book of 34 SaaS accounts; cut churn by 18%\nManaged HubSpot pipelines, tickets and reports\nAnswered live chat and built Intercom bots"
+    },
+    {
+     "title": "Account Manager",
+     "company": "CloudKitchen POS",
+     "start": "2018-11",
+     "end": "2019-12",
+     "skills": [
+      "Customer Success",
+      "Onboarding",
+      "Jira"
+     ],
+     "evidence": "Account Manager\nRan customer success QBRs and renewal calls with US customers\nOnboarded new customers with kickoff calls and training\nEscalated bugs to engineering in Jira"
+    }
+   ],
+   "skills_listed": [
+    "Customer Success",
+    "HubSpot",
+    "Intercom",
+    "Onboarding",
+    "Jira",
+    "Gainsight",
+    "Freshdesk"
+   ],
+   "languages": [
+    {
+     "name": "Spanish",
+     "level": "Mother tongue"
+    },
+    {
+     "name": "English",
+     "level": "Professional working proficiency"
+    }
+   ],
+   "education": "B.A. English Literature",
+   "availability": "1 month notice",
+   "rate_usd_per_hour": 25
+  }
+ },
+ {
+  "file": "MiguelSantos_Resume_2026.pdf",
+  "person": "Miguel Santos",
+  "note": "",
+  "ideal": {
+   "full_name": "Miguel Santos",
+   "email": "miguel.santos@outlook.com",
+   "phone": "+63 906 367 225",
+   "linkedin": "linkedin.com/in/miguel-santos-925",
+   "city": "Quezon City",
+   "country": "Philippines",
+   "headline": "Junior Web Developer",
+   "cv_date": "2026-02",
+   "jobs": [
+    {
+     "title": "Junior Web Developer",
+     "company": "Bytebridge Labs",
+     "start": "2024-07",
+     "end": "present",
+     "skills": [
+      "MongoDB",
+      "Django",
+      "PHP"
+     ],
+     "evidence": "Junior Web Developer\nModelled data in MongoDB\nBuilt Django back ends and admin tools\nMaintained PHP applications"
+    },
+    {
+     "title": "Junior Web Developer",
+     "company": "Stackfold",
+     "start": "2023-04",
+     "end": "2024-07",
+     "skills": [
+      "Django",
+      "AWS",
+      "PostgreSQL"
+     ],
+     "evidence": "Junior Web Developer\nBuilt Django back ends and admin tools\nDeployed services on AWS (Lambda, S3, RDS)\nDesigned PostgreSQL schemas and tuned slow queries"
+    },
+    {
+     "title": "Junior Web Developer",
+     "company": "Greenline Tech",
+     "start": "2022-08",
+     "end": "2023-04",
+     "skills": [
+      "React",
+      "Django",
+      "TypeScript",
+      "MongoDB"
+     ],
+     "evidence": "Junior Web Developer\nRewrote a legacy jQuery front end in React with hooks\nBuilt Django back ends and admin tools\nMoved the codebase to TypeScript\nModelled data in MongoDB"
+    },
+    {
+     "title": "Full-Stack Developer",
+     "company": "Bytebridge Labs",
+     "start": "2020-12",
+     "end": "2022-08",
+     "skills": [
+      "Next.js",
+      "PostgreSQL",
+      "GraphQL"
+     ],
+     "evidence": "Full-Stack Developer\nShipped a Next.js marketing site and customer portal\nDesigned PostgreSQL schemas and tuned slow queries\nBuilt a GraphQL API layer"
+    }
+   ],
+   "skills_listed": [
+    "MongoDB",
+    "Django",
+    "PHP",
+    "AWS",
+    "PostgreSQL",
+    "React",
+    "TypeScript",
+    "Next.js",
+    "GraphQL",
+    "Laravel",
+    "Python"
+   ],
+   "languages": [
+    {
+     "name": "Tagalog",
+     "level": "Mother tongue"
+    },
+    {
+     "name": "English",
+     "level": "Good"
+    }
+   ],
+   "education": "Diploma in Accounting",
+   "availability": "Immediately",
+   "rate_usd_per_hour": 18
+  }
+ },
+ {
+  "file": "Nassar, Karim - CV.pdf",
+  "person": "Karim Nassar",
+  "note": "",
+  "ideal": {
+   "full_name": "Karim Nassar",
+   "email": "karim.nassar95@proton.me",
+   "phone": "+961 697 178 358",
+   "linkedin": "linkedin.com/in/karim-nassar-344",
+   "city": "Beirut",
+   "country": "Lebanon",
+   "headline": "Junior Web Developer",
+   "cv_date": "2026-01",
+   "jobs": [
+    {
+     "title": "Junior Web Developer",
+     "company": "Stackfold",
+     "start": "2023-07",
+     "end": "present",
+     "skills": [
+      "ReactJS",
+      "AWS",
+      "Python",
+      "Node.js"
+     ],
+     "evidence": "Junior Web Developer\nRewrote a legacy jQuery front end in ReactJS with hooks\nDeployed services on AWS (Lambda, S3, RDS)\nWrote Python scripts and data pipelines\nWrote Node.js / Express REST APIs"
+    },
+    {
+     "title": "Frontend Developer",
+     "company": "Stackfold",
+     "start": "2016-05",
+     "end": "2023-07",
+     "skills": [
+      "Vue.js",
+      "PostgreSQL",
+      "Laravel"
+     ],
+     "evidence": "Frontend Developer\nBuilt Vue.js single-page apps\nDesigned PostgreSQL schemas and tuned slow queries\nBuilt Laravel back ends"
+    }
+   ],
+   "skills_listed": [
+    "ReactJS",
+    "AWS",
+    "Python",
+    "Node.js",
+    "Vue.js",
+    "PostgreSQL",
+    "Laravel",
+    "TypeScript",
+    "Django"
+   ],
+   "languages": [
+    {
+     "name": "Arabic",
+     "level": "Native"
+    },
+    {
+     "name": "French",
+     "level": "Full professional proficiency"
+    },
+    {
+     "name": "English",
+     "level": "Full professional proficiency"
+    }
+   ],
+   "education": "B.A. English Literature",
+   "availability": "1 month notice",
+   "rate_usd_per_hour": 20
+  }
+ },
+ {
+  "file": "Omar_Haddad_CV.pdf",
+  "person": "Omar Haddad",
+  "note": "duplicate: same file uploaded twice",
+  "ideal": {
+   "full_name": "Omar Haddad",
+   "email": "omar.haddad45@hotmail.com",
+   "phone": "+961 827 639 623",
+   "linkedin": "linkedin.com/in/omar-haddad-678",
+   "city": "Beirut",
+   "country": "Lebanon",
+   "headline": "Automation Engineer",
+   "cv_date": "2026-09",
+   "jobs": [
+    {
+     "title": "Automation Engineer",
+     "company": "LeadLoop Media",
+     "start": "2022-03",
+     "end": "present",
+     "skills": [
+      "HighLevel",
+      "Zapier",
+      "Twilio",
+      "WordPress"
+     ],
+     "evidence": "Automation Engineer\nBuilt 42 sales funnels and pipelines in HighLevel for US clients\nConnected forms, CRMs and Slack with Zapier (40+ zaps)\nConfigured Twilio numbers and SMS campaigns\nBuilt and maintained WordPress landing pages"
+    },
+    {
+     "title": "CRM & Funnel Builder",
+     "company": "Pinnacle Growth Partners",
+     "start": "2021-07",
+     "end": "2022-03",
+     "skills": [
+      "HighLevel",
+      "ClickFunnels",
+      "Twilio"
+     ],
+     "evidence": "CRM & Funnel Builder\nMoved agency clients into HighLevel sub-accounts and snapshots\nDesigned ClickFunnels pages and upsell flows\nConfigured Twilio numbers and SMS campaigns"
+    },
+    {
+     "title": "CRM & Funnel Builder",
+     "company": "Clickstack Digital",
+     "start": "2024-06",
+     "end": "2025-08",
+     "skills": [
+      "HighLevel",
+      "Webhooks",
+      "Email marketing",
+      "Zapier"
+     ],
+     "evidence": "CRM & Funnel Builder\nBuilt 44 sales funnels and pipelines in HighLevel for US clients\nIntegrated tools with REST APIs and webhooks\nRan newsletters and drip campaigns (open rate 38%)\nConnected forms, CRMs and Slack with Zapier (40+ zaps)"
+    },
+    {
+     "title": "Marketing Automation Specialist",
+     "company": "Nimbus Ops",
+     "start": "2023-07",
+     "end": "2024-06",
+     "skills": [
+      "HighLevel",
+      "ActiveCampaign",
+      "Twilio"
+     ],
+     "evidence": "Marketing Automation Specialist\nBuilt 30 sales funnels and pipelines in HighLevel for US clients\nWrote and automated ActiveCampaign email sequences\nConfigured Twilio numbers and SMS campaigns"
+    }
+   ],
+   "skills_listed": [
+    "HighLevel",
+    "Zapier",
+    "Twilio",
+    "WordPress",
+    "ClickFunnels",
+    "Webhooks",
+    "Email marketing",
+    "ActiveCampaign",
+    "Make",
+    "HubSpot"
+   ],
+   "languages": [
+    {
+     "name": "Arabic",
+     "level": "Native"
+    },
+    {
+     "name": "French",
+     "level": "Fluent"
+    },
+    {
+     "name": "English",
+     "level": "C2"
+    }
+   ],
+   "education": "B.Com. Commerce",
+   "availability": "Immediately",
+   "rate_usd_per_hour": 15
+  }
+ },
+ {
+  "file": "PatriciaGomes_Resume_2026.pdf",
+  "person": "Patricia Gomes",
+  "note": "",
+  "ideal": {
+   "full_name": "Patricia Gomes",
+   "email": "patricia.gomes@gmail.com",
+   "phone": "+55 660 476 964",
+   "linkedin": "linkedin.com/in/patricia-gomes-106",
+   "city": "Curitiba",
+   "country": "Brazil",
+   "headline": "Account Manager",
+   "cv_date": "2025-08",
+   "jobs": [
+    {
+     "title": "Account Manager",
+     "company": "Payflow",
+     "start": "2020-12",
+     "end": "present",
+     "skills": [
+      "Customer Success",
+      "Jira"
+     ],
+     "evidence": "Account Manager\nRan customer success QBRs and renewal calls with US customers\nEscalated bugs to engineering in Jira"
+    },
+    {
+     "title": "Support Team Lead",
+     "company": "Ledgerly",
+     "start": "2020-01",
+     "end": "2020-12",
+     "skills": [
+      "Customer Success",
+      "Account management",
+      "Intercom",
+      "Jira"
+     ],
+     "evidence": "Support Team Lead\nCustomer success for a book of 13 SaaS accounts; cut churn by 18%\nAccount management: grew upsell revenue on assigned accounts\nAnswered live chat and built Intercom bots\nEscalated bugs to engineering in Jira"
+    },
+    {
+     "title": "Onboarding Specialist",
+     "company": "Ledgerly",
+     "start": "2019-07",
+     "end": "2020-01",
+     "skills": [
+      "Customer Success",
+      "HubSpot",
+      "Account management"
+     ],
+     "evidence": "Onboarding Specialist\nCustomer success for a book of 32 SaaS accounts; cut churn by 18%\nManaged HubSpot pipelines, tickets and reports\nAccount management: grew upsell revenue on assigned accounts"
+    }
+   ],
+   "skills_listed": [
+    "Customer Success",
+    "Jira",
+    "Account management",
+    "Intercom",
+    "HubSpot",
+    "Zendesk",
+    "Freshdesk"
+   ],
+   "languages": [
+    {
+     "name": "Portuguese",
+     "level": "Mother tongue"
+    },
+    {
+     "name": "English",
+     "level": "C2"
+    }
+   ],
+   "education": "B.Com. Commerce",
+   "availability": "1 month notice",
+   "rate_usd_per_hour": 25
+  }
+ },
+ {
+  "file": "RaniaKhoury_Resume_2026.docx",
+  "person": "Rania Khoury",
+  "note": "",
+  "ideal": {
+   "full_name": "Rania Khoury",
+   "email": "rania.khoury@proton.me",
+   "phone": "+961 668 181 575",
+   "linkedin": "linkedin.com/in/rania-khoury-654",
+   "city": "Jounieh",
+   "country": "Lebanon",
+   "headline": "Marketing Automation Specialist",
+   "cv_date": "2025-05",
+   "jobs": [
+    {
+     "title": "Marketing Automation Specialist",
+     "company": "AutomateHQ",
+     "start": "2023-05",
+     "end": "present",
+     "skills": [
+      "Go High Level",
+      "HubSpot",
+      "Email marketing"
+     ],
+     "evidence": "Marketing Automation Specialist\nSet up Go High Level workflows, calendars and SMS follow-ups\nManaged HubSpot pipelines, tickets and reports\nRan newsletters and drip campaigns (open rate 38%)"
+    },
+    {
+     "title": "Automation Engineer",
+     "company": "AutomateHQ",
+     "start": "2022-07",
+     "end": "2023-05",
+     "skills": [
+      "HubSpot"
+     ],
+     "evidence": "Automation Engineer\nManaged HubSpot pipelines, tickets and reports"
+    },
+    {
+     "title": "Virtual Assistant (Marketing)",
+     "company": "LeadLoop Media",
+     "start": "2021-02",
+     "end": "2023-10",
+     "skills": [
+      "Zapier",
+      "Email marketing"
+     ],
+     "evidence": "Virtual Assistant (Marketing)\nConnected forms, CRMs and Slack with Zapier (40+ zaps)\nRan newsletters and drip campaigns (open rate 38%)"
+    },
+    {
+     "title": "Marketing Automation Specialist",
+     "company": "Clickstack Digital",
+     "start": "2017-04",
+     "end": "2021-02",
+     "skills": [
+      "Email marketing",
+      "WordPress",
+      "ActiveCampaign",
+      "Twilio"
+     ],
+     "evidence": "Marketing Automation Specialist\nRan newsletters and drip campaigns (open rate 38%)\nBuilt and maintained WordPress landing pages\nWrote and automated ActiveCampaign email sequences\nConfigured Twilio numbers and SMS campaigns"
+    }
+   ],
+   "skills_listed": [
+    "Go High Level",
+    "HubSpot",
+    "Email marketing",
+    "Zapier",
+    "WordPress",
+    "ActiveCampaign",
+    "Twilio",
+    "Make.com (Integromat)",
+    "ClickFunnels"
+   ],
+   "languages": [
+    {
+     "name": "Arabic",
+     "level": "Mother tongue"
+    },
+    {
+     "name": "French",
+     "level": "C1"
+    },
+    {
+     "name": "English",
+     "level": "B2"
+    }
+   ],
+   "education": "B.A. Business Administration",
+   "availability": "1 month notice",
+   "rate_usd_per_hour": 25
+  }
+ },
+ {
+  "file": "Resume - Amina Yusuf.pdf",
+  "person": "Amina Yusuf",
+  "note": "",
+  "ideal": {
+   "full_name": "Amina Yusuf",
+   "email": "amina.yusuf@gmail.com",
+   "phone": "+254 170 612 733",
+   "linkedin": "linkedin.com/in/amina-yusuf-308",
+   "city": "Kisumu",
+   "country": "Kenya",
+   "headline": "Administrative Assistant",
+   "cv_date": "",
+   "jobs": [
+    {
+     "title": "Administrative Assistant",
+     "company": "Hollis Realty Group",
+     "start": "2022-04",
+     "end": "present",
+     "skills": [
+      "executive assistant",
+      "Data entry",
+      "Clio",
+      "Google Workspace"
+     ],
+     "evidence": "Administrative Assistant\nWorked as executive assistant to the CEO and two directors\nAccurate data entry into the CRM\nManaged matters, time entries and billing in Clio\nOrganised shared drives and docs in Google Workspace"
+    },
+    {
+     "title": "Office Manager",
+     "company": "Blue Harbor CPA",
+     "start": "2021-02",
+     "end": "2022-04",
+     "skills": [
+      "executive assistant",
+      "Clio",
+      "Calendar management"
+     ],
+     "evidence": "Office Manager\nWorked as executive assistant to the CEO and two directors\nManaged matters, time entries and billing in Clio\nManaged calendars across three time zones"
+    }
+   ],
+   "skills_listed": [
+    "executive assistant",
+    "Data entry",
+    "Clio",
+    "Google Workspace",
+    "Calendar management",
+    "Microsoft Office"
+   ],
+   "languages": [
+    {
+     "name": "Swahili",
+     "level": "Native"
+    },
+    {
+     "name": "English",
+     "level": "C2"
+    }
+   ],
+   "education": "B.Com. Commerce",
+   "availability": "1 month notice",
+   "rate_usd_per_hour": 20
+  }
+ },
+ {
+  "file": "Resume - Diego Herrera.docx",
+  "person": "Diego Herrera",
+  "note": "",
+  "ideal": {
+   "full_name": "Diego Herrera",
+   "email": "diego.herrera@gmail.com",
+   "phone": "+57 182 898 346",
+   "linkedin": "linkedin.com/in/diego-herrera-633",
+   "city": "Bogotá",
+   "country": "Colombia",
+   "headline": "Support Team Lead",
+   "cv_date": "2026-01",
+   "jobs": [
+    {
+     "title": "Support Team Lead",
+     "company": "Helpora",
+     "start": "2025-01",
+     "end": "present",
+     "skills": [
+      "Customer Success",
+      "HubSpot",
+      "Onboarding",
+      "Salesforce",
+      "Freshdesk"
+     ],
+     "evidence": "Support Team Lead\nRan customer success QBRs and renewal calls with US customers\nManaged HubSpot pipelines, tickets and reports\nOnboarded new customers with kickoff calls and training\nKept Salesforce accounts, cases and reports up to date\nManaged the Freshdesk queue and SLAs"
+    },
+    {
+     "title": "Customer Success Manager",
+     "company": "RouteIQ",
+     "start": "2023-09",
+     "end": "2025-01",
+     "skills": [
+      "Customer Success",
+      "HubSpot"
+     ],
+     "evidence": "Customer Success Manager\nCustomer success for a book of 21 SaaS accounts; cut churn by 18%\nManaged HubSpot pipelines, tickets and reports"
+    },
+    {
+     "title": "Account Manager",
+     "company": "Helpora",
+     "start": "2021-05",
+     "end": "2023-09",
+     "skills": [
+      "Customer Success",
+      "HubSpot",
+      "Jira"
+     ],
+     "evidence": "Account Manager\nCustomer success for a book of 19 SaaS accounts; cut churn by 18%\nManaged HubSpot pipelines, tickets and reports\nEscalated bugs to engineering in Jira"
+    }
+   ],
+   "skills_listed": [
+    "Customer Success",
+    "HubSpot",
+    "Onboarding",
+    "Salesforce",
+    "Freshdesk",
+    "Jira",
+    "Intercom",
+    "Account management"
+   ],
+   "languages": [
+    {
+     "name": "Spanish",
+     "level": "Mother tongue"
+    },
+    {
+     "name": "English",
+     "level": "C2"
+    }
+   ],
+   "education": "Diploma in Accounting",
+   "availability": "Immediately",
+   "rate_usd_per_hour": 30
+  }
+ },
+ {
+  "file": "Resume - Elena Popescu.pdf",
+  "person": "Elena Popescu",
+  "note": "",
+  "ideal": {
+   "full_name": "Elena Popescu",
+   "email": "elena.popescu58@proton.me",
+   "phone": "+40 662 919 829",
+   "linkedin": "linkedin.com/in/elena-popescu-559",
+   "city": "Cluj-Napoca",
+   "country": "Romania",
+   "headline": "Virtual Assistant",
+   "cv_date": "2026-05",
+   "jobs": [
+    {
+     "title": "Virtual Assistant",
+     "company": "Kensington Advisors",
+     "start": "2024",
+     "end": "present",
+     "skills": [
+      "executive assistant",
+      "Calendar management",
+      "Microsoft Office"
+     ],
+     "evidence": "Virtual Assistant\nSupported the managing partner as executive assistant: inbox, travel and calendar\nManaged calendars across three time zones\nPrepared reports in Excel and Word"
+    },
+    {
+     "title": "Bookkeeper",
+     "company": "Summit Legal PC",
+     "start": "2023",
+     "end": "2024",
+     "skills": [
+      "executive assistant",
+      "Calendar management",
+      "Bookkeeping"
+     ],
+     "evidence": "Bookkeeper\nWorked as executive assistant to the CEO and two directors\nManaged calendars across three time zones\nHandled bookkeeping and month-end close"
+    },
+    {
+     "title": "Executive Assistant",
+     "company": "Meridian Consulting",
+     "start": "2022",
+     "end": "2023",
+     "skills": [
+      "executive assistant",
+      "Data entry"
+     ],
+     "evidence": "Executive Assistant\nWorked as executive assistant to the CEO and two directors\nAccurate data entry into the CRM"
+    }
+   ],
+   "skills_listed": [
+    "executive assistant",
+    "Calendar management",
+    "Microsoft Office",
+    "Bookkeeping",
+    "Data entry",
+    "Salesforce",
+    "Xero"
+   ],
+   "languages": [
+    {
+     "name": "Romanian",
+     "level": "Native"
+    },
+    {
+     "name": "English",
+     "level": "Good"
+    }
+   ],
+   "education": "B.A. Business Administration",
+   "availability": "1 month notice",
+   "rate_usd_per_hour": 20
+  }
+ },
+ {
+  "file": "Resume - Grace Mwangi.pdf",
+  "person": "Grace Mwangi",
+  "note": "",
+  "ideal": {
+   "full_name": "Grace Mwangi",
+   "email": "grace.mwangi@outlook.com",
+   "phone": "+254 909 369 365",
+   "linkedin": "linkedin.com/in/grace-mwangi-548",
+   "city": "Mombasa",
+   "country": "Kenya",
+   "headline": "Onboarding Specialist",
+   "cv_date": "2026-06",
+   "jobs": [
+    {
+     "title": "Onboarding Specialist",
+     "company": "Payflow",
+     "start": "2025-08",
+     "end": "present",
+     "skills": [
+      "Customer Success",
+      "Intercom",
+      "Salesforce",
+      "Zendesk"
+     ],
+     "evidence": "Onboarding Specialist\nRan customer success QBRs and renewal calls with US customers\nAnswered live chat and built Intercom bots\nKept Salesforce accounts, cases and reports up to date\nBuilt Zendesk macros and help-centre articles"
+    },
+    {
+     "title": "Customer Support Specialist",
+     "company": "Ledgerly",
+     "start": "2020-03",
+     "end": "2025-08",
+     "skills": [
+      "Customer Success",
+      "Onboarding",
+      "HubSpot",
+      "Freshdesk"
+     ],
+     "evidence": "Customer Support Specialist\nCustomer success for a book of 52 SaaS accounts; cut churn by 18%\nOnboarded new customers with kickoff calls and training\nManaged HubSpot pipelines, tickets and reports\nManaged the Freshdesk queue and SLAs"
+    }
+   ],
+   "skills_listed": [
+    "Customer Success",
+    "Intercom",
+    "Salesforce",
+    "Zendesk",
+    "Onboarding",
+    "HubSpot",
+    "Freshdesk",
+    "Account management",
+    "Gainsight"
+   ],
+   "languages": [
+    {
+     "name": "Swahili",
+     "level": "native speaker"
+    },
+    {
+     "name": "English",
+     "level": "Conversational"
+    }
+   ],
+   "education": "B.A. English Literature",
+   "availability": "Immediately",
+   "rate_usd_per_hour": 15
+  }
+ },
+ {
+  "file": "Resume - Isabel Navarro.pdf",
+  "person": "Isabel Navarro",
+  "note": "",
+  "ideal": {
+   "full_name": "Isabel Navarro",
+   "email": "isabel.navarro10@yahoo.com",
+   "phone": "+57 223 885 863",
+   "linkedin": "linkedin.com/in/isabel-navarro-729",
+   "city": "Barranquilla",
+   "country": "Colombia",
+   "headline": "Executive Assistant",
+   "cv_date": "2025-03",
+   "jobs": [
+    {
+     "title": "Executive Assistant",
+     "company": "Oakridge Ventures",
+     "start": "2022-11",
+     "end": "present",
+     "skills": [
+      "Executive Assistant",
+      "Clio",
+      "Calendar management"
+     ],
+     "evidence": "Executive Assistant\nWorked as Executive Assistant to the CEO and two directors\nManaged matters, time entries and billing in Clio\nManaged calendars across three time zones"
+    },
+    {
+     "title": "Office Manager",
+     "company": "Blue Harbor CPA",
+     "start": "2021-03",
+     "end": "2022-11",
+     "skills": [
+      "Executive Assistant",
+      "Bookkeeping"
+     ],
+     "evidence": "Office Manager\nSupported the managing partner as Executive Assistant: inbox, travel and calendar\nHandled bookkeeping and month-end close"
+    }
+   ],
+   "skills_listed": [
+    "Executive Assistant",
+    "Clio",
+    "Calendar management",
+    "Bookkeeping",
+    "Xero",
+    "Google Workspace"
+   ],
+   "languages": [
+    {
+     "name": "Spanish",
+     "level": "native speaker"
+    },
+    {
+     "name": "English",
+     "level": "C1"
+    }
+   ],
+   "education": "B.Com. Commerce",
+   "availability": "Immediately",
+   "rate_usd_per_hour": 18
+  }
+ },
+ {
+  "file": "Resume - Juan Ortiz.pdf",
+  "person": "Juan Pablo Ortiz",
+  "note": "",
+  "ideal": {
+   "full_name": "Juan Pablo Ortiz",
+   "email": "juan.ortiz@hotmail.com",
+   "phone": "+57 554 984 967",
+   "linkedin": "linkedin.com/in/juan-ortiz-615",
+   "city": "Cali",
+   "country": "Colombia",
+   "headline": "Backend Developer",
+   "cv_date": "2025-07",
+   "jobs": [
+    {
+     "title": "Backend Developer",
+     "company": "Bytebridge Labs",
+     "start": "2025-02",
+     "end": "present",
+     "skills": [
+      "Next.js",
+      "MongoDB",
+      "AWS",
+      "Vue.js"
+     ],
+     "evidence": "Backend Developer\nShipped a Next.js marketing site and customer portal\nModelled data in MongoDB\nDeployed services on AWS (Lambda, S3, RDS)\nBuilt Vue.js single-page apps"
+    },
+    {
+     "title": "Backend Developer",
+     "company": "Orbital Devs",
+     "start": "2022-12",
+     "end": "2025-02",
+     "skills": [
+      "Django",
+      "MongoDB",
+      "Laravel"
+     ],
+     "evidence": "Backend Developer\nBuilt Django back ends and admin tools\nModelled data in MongoDB\nBuilt Laravel back ends"
+    },
+    {
+     "title": "Backend Developer",
+     "company": "Orbital Devs",
+     "start": "2020-11",
+     "end": "2022-12",
+     "skills": [
+      "Vue.js",
+      "React"
+     ],
+     "evidence": "Backend Developer\nBuilt Vue.js single-page apps\nBuilt React components and dashboards used by 18k users"
+    }
+   ],
+   "skills_listed": [
+    "Next.js",
+    "MongoDB",
+    "AWS",
+    "Vue.js",
+    "Django",
+    "Laravel",
+    "React",
+    "GraphQL",
+    "Postgres"
+   ],
+   "languages": [
+    {
+     "name": "Spanish",
+     "level": "native speaker"
+    },
+    {
+     "name": "English",
+     "level": "C2"
+    }
+   ],
+   "education": "B.A. Communication",
+   "availability": "Immediately",
+   "rate_usd_per_hour": 12
+  }
+ },
+ {
+  "file": "Resume - Nicole Garcia.docx",
+  "person": "Nicole Garcia",
+  "note": "",
+  "ideal": {
+   "full_name": "Nicole Garcia",
+   "email": "nicole.garcia@hotmail.com",
+   "phone": "+63 592 517 731",
+   "linkedin": "linkedin.com/in/nicole-garcia-453",
+   "city": "Makati",
+   "country": "Philippines",
+   "headline": "Digital Marketing Specialist",
+   "cv_date": "2026-05",
+   "jobs": [
+    {
+     "title": "Digital Marketing Specialist",
+     "company": "Pixel & Funnel",
+     "start": "2023-01",
+     "end": "present",
+     "skills": [
+      "Copywriting",
+      "Google Analytics",
+      "Google AdWords",
+      "Facebook Ads"
+     ],
+     "evidence": "Digital Marketing Specialist\nWrote ad copy and landing page headlines\nSet up Google Analytics (GA4) conversion tracking\nRan Google AdWords search and Performance Max campaigns\nManaged Facebook Ads budgets of $23k/month"
+    },
+    {
+     "title": "Digital Marketing Specialist",
+     "company": "Brandwave",
+     "start": "2022-07",
+     "end": "2023-01",
+     "skills": [
+      "Copywriting",
+      "Shopify",
+      "LinkedIn Ads",
+      "Looker Studio"
+     ],
+     "evidence": "Digital Marketing Specialist\nWrote ad copy and landing page headlines\nWorked with Shopify stores and product feeds\nRan LinkedIn Ads lead-gen campaigns for B2B\nBuilt Looker Studio reports for clients"
+    },
+    {
+     "title": "PPC Specialist",
+     "company": "GrowthGrid",
+     "start": "2017-02",
+     "end": "2023-02",
+     "skills": [
+      "Facebook Ads",
+      "Google AdWords"
+     ],
+     "evidence": "PPC Specialist\nManaged Facebook Ads budgets of $17k/month\nManaged Google AdWords for local service businesses"
+    }
+   ],
+   "skills_listed": [
+    "Copywriting",
+    "Google Analytics",
+    "Google AdWords",
+    "Facebook Ads",
+    "Shopify",
+    "LinkedIn Ads",
+    "Looker Studio",
+    "TikTok Ads"
+   ],
+   "languages": [
+    {
+     "name": "Tagalog",
+     "level": "native speaker"
+    },
+    {
+     "name": "English",
+     "level": "Professional working proficiency"
+    }
+   ],
+   "education": "B.Sc. Marketing",
+   "availability": "1 month notice",
+   "rate_usd_per_hour": 12
+  }
+ },
+ {
+  "file": "Resume - Paolo Reyes.docx",
+  "person": "Paolo Reyes",
+  "note": "",
+  "ideal": {
+   "full_name": "Paolo Reyes",
+   "email": "paolo.reyes45@outlook.com",
+   "phone": "+63 171 469 772",
+   "linkedin": "linkedin.com/in/paolo-reyes-630",
+   "city": "Manila",
+   "country": "Philippines",
+   "headline": "Onboarding Specialist",
+   "cv_date": "2026-09",
+   "jobs": [
+    {
+     "title": "Onboarding Specialist",
+     "company": "CloudKitchen POS",
+     "start": "2023-09",
+     "end": "present",
+     "skills": [
+      "Customer Success",
+      "Account management",
+      "HubSpot",
+      "Zendesk"
+     ],
+     "evidence": "Onboarding Specialist\nRan customer success QBRs and renewal calls with US customers\nAccount management: grew upsell revenue on assigned accounts\nManaged HubSpot pipelines, tickets and reports\nBuilt Zendesk macros and help-centre articles"
+    },
+    {
+     "title": "Customer Success Manager",
+     "company": "Helpora",
+     "start": "2022-03",
+     "end": "2023-09",
+     "skills": [
+      "Customer Success",
+      "Zendesk",
+      "Jira",
+      "Gainsight"
+     ],
+     "evidence": "Customer Success Manager\nCustomer success for a book of 28 SaaS accounts; cut churn by 18%\nBuilt Zendesk macros and help-centre articles\nEscalated bugs to engineering in Jira\nTracked health scores in Gainsight"
+    },
+    {
+     "title": "Account Manager",
+     "company": "RouteIQ",
+     "start": "2019-02",
+     "end": "2022-03",
+     "skills": [
+      "Customer Success",
+      "Jira",
+      "Salesforce",
+      "Freshdesk",
+      "Onboarding"
+     ],
+     "evidence": "Account Manager\nCustomer success for a book of 31 SaaS accounts; cut churn by 18%\nEscalated bugs to engineering in Jira\nKept Salesforce accounts, cases and reports up to date\nManaged the Freshdesk queue and SLAs\nOnboarded new customers with kickoff calls and training"
+    }
+   ],
+   "skills_listed": [
+    "Customer Success",
+    "Account management",
+    "HubSpot",
+    "Zendesk",
+    "Jira",
+    "Gainsight",
+    "Salesforce",
+    "Freshdesk",
+    "Onboarding",
+    "Intercom"
+   ],
+   "languages": [
+    {
+     "name": "Tagalog",
+     "level": "native speaker"
+    },
+    {
+     "name": "English",
+     "level": "Good"
+    },
+    {
+     "name": "Spanish",
+     "level": "Basic"
+    }
+   ],
+   "education": "Diploma in Accounting",
+   "availability": "2 weeks notice",
+   "rate_usd_per_hour": 25
+  }
+ },
+ {
+  "file": "Resume - Piotr Nowak.docx",
+  "person": "Piotr Nowak",
+  "note": "",
+  "ideal": {
+   "full_name": "Piotr Nowak",
+   "email": "piotr.nowak@hotmail.com",
+   "phone": "+48 290 392 174",
+   "linkedin": "linkedin.com/in/piotr-nowak-920",
+   "city": "Kraków",
+   "country": "Poland",
+   "headline": "Frontend Developer",
+   "cv_date": "2025-10",
+   "jobs": [
+    {
+     "title": "Frontend Developer",
+     "company": "Greenline Tech",
+     "start": "2021-02",
+     "end": "present",
+     "skills": [
+      "Python",
+      "Laravel",
+      "Next.js",
+      "React.js",
+      "Node.js"
+     ],
+     "evidence": "Frontend Developer\nWrote Python scripts and data pipelines\nBuilt Laravel back ends\nShipped a Next.js marketing site and customer portal\nRewrote a legacy jQuery front end in React.js with hooks\nWrote Node.js / Express REST APIs"
+    },
+    {
+     "title": "Full-Stack Developer",
+     "company": "Orbital Devs",
+     "start": "2020-08",
+     "end": "2021-02",
+     "skills": [
+      "Node.js",
+      "AWS"
+     ],
+     "evidence": "Full-Stack Developer\nWrote Node.js / Express REST APIs\nDeployed services on AWS (Lambda, S3, RDS)"
+    },
+    {
+     "title": "Frontend Developer",
+     "company": "Bytebridge Labs",
+     "start": "2022-08",
+     "end": "2023-07",
+     "skills": [
+      "Laravel",
+      "Docker",
+      "MongoDB",
+      "TypeScript"
+     ],
+     "evidence": "Frontend Developer\nBuilt Laravel back ends\nContainerised apps with Docker\nModelled data in MongoDB\nMoved the codebase to TypeScript"
+    },
+    {
+     "title": "Full-Stack Developer",
+     "company": "Kodex Software",
+     "start": "2019-06",
+     "end": "2022-08",
+     "skills": [
+      "Next.js",
+      "Python"
+     ],
+     "evidence": "Full-Stack Developer\nShipped a Next.js marketing site and customer portal\nWrote Python scripts and data pipelines"
+    }
+   ],
+   "skills_listed": [
+    "Python",
+    "Laravel",
+    "Next.js",
+    "React.js",
+    "Node.js",
+    "AWS",
+    "Docker",
+    "MongoDB",
+    "TypeScript",
+    "Vue.js"
+   ],
+   "languages": [
+    {
+     "name": "Polish",
+     "level": "native speaker"
+    },
+    {
+     "name": "English",
+     "level": "Full professional proficiency"
+    }
+   ],
+   "education": "B.Com. Commerce",
+   "availability": "2 weeks notice",
+   "rate_usd_per_hour": 18
+  }
+ },
+ {
+  "file": "Resume - Rafael Souza.pdf",
+  "person": "Rafael Souza",
+  "note": "",
+  "ideal": {
+   "full_name": "Rafael Souza",
+   "email": "rafael.souza78@gmail.com",
+   "phone": "+55 331 400 398",
+   "linkedin": "linkedin.com/in/rafael-souza-134",
+   "city": "São Paulo",
+   "country": "Brazil",
+   "headline": "Junior Web Developer",
+   "cv_date": "2026-05",
+   "jobs": [
+    {
+     "title": "Junior Web Developer",
+     "company": "Parcelpath",
+     "start": "2021-10",
+     "end": "present",
+     "skills": [
+      "GraphQL",
+      "Docker",
+      "Python"
+     ],
+     "evidence": "Junior Web Developer\nBuilt a GraphQL API layer\nContainerised apps with Docker\nWrote Python scripts and data pipelines"
+    },
+    {
+     "title": "Junior Web Developer",
+     "company": "Bytebridge Labs",
+     "start": "2019-09",
+     "end": "2021-10",
+     "skills": [
+      "GraphQL",
+      "Laravel",
+      "Django"
+     ],
+     "evidence": "Junior Web Developer\nBuilt a GraphQL API layer\nBuilt Laravel back ends\nBuilt Django back ends and admin tools"
+    },
+    {
+     "title": "Software Engineer",
+     "company": "Greenline Tech",
+     "start": "2019-01",
+     "end": "2019-09",
+     "skills": [
+      "Python",
+      "React",
+      "MongoDB",
+      "Laravel"
+     ],
+     "evidence": "Software Engineer\nWrote Python scripts and data pipelines\nBuilt React components and dashboards used by 52k users\nModelled data in MongoDB\nBuilt Laravel back ends"
+    },
+    {
+     "title": "Junior Web Developer",
+     "company": "Orbital Devs",
+     "start": "2017-10",
+     "end": "2019-01",
+     "skills": [
+      "Vue.js",
+      "PostgreSQL",
+      "Docker"
+     ],
+     "evidence": "Junior Web Developer\nBuilt Vue.js single-page apps\nDesigned PostgreSQL schemas and tuned slow queries\nContainerised apps with Docker"
+    }
+   ],
+   "skills_listed": [
+    "GraphQL",
+    "Docker",
+    "Python",
+    "Laravel",
+    "Django",
+    "React",
+    "MongoDB",
+    "Vue.js",
+    "PostgreSQL",
+    "Node.js",
+    "TypeScript"
+   ],
+   "languages": [
+    {
+     "name": "Portuguese",
+     "level": "Mother tongue"
+    },
+    {
+     "name": "English",
+     "level": "C1"
+    },
+    {
+     "name": "Spanish",
+     "level": "B2"
+    }
+   ],
+   "education": "B.A. Communication",
+   "availability": "1 month notice",
+   "rate_usd_per_hour": 15
+  }
+ },
+ {
+  "file": "Resume - Santiago López.docx",
+  "person": "Santiago López",
+  "note": "",
+  "ideal": {
+   "full_name": "Santiago López",
+   "email": "santiago.lópez53@yahoo.com",
+   "phone": "+54 517 629 537",
+   "linkedin": "linkedin.com/in/santiago-lópez-243",
+   "city": "Rosario",
+   "country": "Argentina",
+   "headline": "Frontend Developer",
+   "cv_date": "2026-11",
+   "jobs": [
+    {
+     "title": "Frontend Developer",
+     "company": "Northwind Apps",
+     "start": "2022-03",
+     "end": "present",
+     "skills": [
+      "Docker",
+      "ReactJS",
+      "Node JS"
+     ],
+     "evidence": "Frontend Developer\nContainerised apps with Docker\nBuilt ReactJS components and dashboards used by 19k users\nWrote Node JS / Express REST APIs"
+    },
+    {
+     "title": "Backend Developer",
+     "company": "Kodex Software",
+     "start": "2021-09",
+     "end": "2022-03",
+     "skills": [
+      "Node JS",
+      "MongoDB",
+      "ReactJS"
+     ],
+     "evidence": "Backend Developer\nWrote Node JS / Express REST APIs\nModelled data in MongoDB\nBuilt ReactJS components and dashboards used by 47k users"
+    },
+    {
+     "title": "Junior Web Developer",
+     "company": "Orbital Devs",
+     "start": "2023-06",
+     "end": "2024-06",
+     "skills": [
+      "PHP",
+      "ReactJS",
+      "Postgres",
+      "MongoDB"
+     ],
+     "evidence": "Junior Web Developer\nMaintained PHP applications\nRewrote a legacy jQuery front end in ReactJS with hooks\nDesigned Postgres schemas and tuned slow queries\nModelled data in MongoDB"
+    }
+   ],
+   "skills_listed": [
+    "Docker",
+    "ReactJS",
+    "Node JS",
+    "MongoDB",
+    "PHP",
+    "Postgres",
+    "Django",
+    "AWS"
+   ],
+   "languages": [
+    {
+     "name": "Spanish",
+     "level": "Native"
+    },
+    {
+     "name": "English",
+     "level": "Fluent"
+    }
+   ],
+   "education": "B.Sc. Computer Science",
+   "availability": "2 weeks notice",
+   "rate_usd_per_hour": 20
+  }
+ },
+ {
+  "file": "Resume - Sipho Dlamini.docx",
+  "person": "Sipho Dlamini",
+  "note": "",
+  "ideal": {
+   "full_name": "Sipho Dlamini",
+   "email": "sipho.dlamini@gmail.com",
+   "phone": "+27 343 847 367",
+   "linkedin": "linkedin.com/in/sipho-dlamini-600",
+   "city": "Johannesburg",
+   "country": "South Africa",
+   "headline": "Digital Marketing Specialist",
+   "cv_date": "",
+   "jobs": [
+    {
+     "title": "Digital Marketing Specialist",
+     "company": "GrowthGrid",
+     "start": "2025-05",
+     "end": "present",
+     "skills": [
+      "Copywriting",
+      "Facebook Ads",
+      "Looker Studio"
+     ],
+     "evidence": "Digital Marketing Specialist\nWrote ad copy and landing page headlines\nManaged Facebook Ads budgets of $9k/month\nBuilt Looker Studio reports for clients"
+    },
+    {
+     "title": "Social Media Ads Manager",
+     "company": "GrowthGrid",
+     "start": "2016-05",
+     "end": "2025-05",
+     "skills": [
+      "TikTok Ads",
+      "Shopify",
+      "Facebook Ads",
+      "Copywriting"
+     ],
+     "evidence": "Social Media Ads Manager\nLaunched TikTok Ads campaigns for e-commerce brands\nWorked with Shopify stores and product feeds\nManaged Facebook Ads budgets of $60k/month\nWrote ad copy and landing page headlines"
+    },
+    {
+     "title": "Performance Marketer",
+     "company": "ScaleCart",
+     "start": "2015-10",
+     "end": "2016-05",
+     "skills": [
+      "TikTok Ads",
+      "LinkedIn Ads",
+      "Google Analytics"
+     ],
+     "evidence": "Performance Marketer\nLaunched TikTok Ads campaigns for e-commerce brands\nRan LinkedIn Ads lead-gen campaigns for B2B\nSet up Google Analytics (GA4) conversion tracking"
+    }
+   ],
+   "skills_listed": [
+    "Copywriting",
+    "Facebook Ads",
+    "Looker Studio",
+    "TikTok Ads",
+    "Shopify",
+    "LinkedIn Ads",
+    "Google Analytics"
+   ],
+   "languages": [
+    {
+     "name": "Zulu",
+     "level": "Mother tongue"
+    },
+    {
+     "name": "English",
+     "level": "Conversational"
+    }
+   ],
+   "education": "Diploma in Accounting",
+   "availability": "1 month notice",
+   "rate_usd_per_hour": 12
+  }
+ },
+ {
+  "file": "Resume - Youssef El-Masri.docx",
+  "person": "Youssef El-Masri",
+  "note": "",
+  "ideal": {
+   "full_name": "Youssef El-Masri",
+   "email": "youssef.elmasri@gmail.com",
+   "phone": "+20 144 272 922",
+   "linkedin": "linkedin.com/in/youssef-elmasri-701",
+   "city": "Cairo",
+   "country": "Egypt",
+   "headline": "Virtual Assistant (Marketing)",
+   "cv_date": "2026-05",
+   "jobs": [
+    {
+     "title": "Virtual Assistant (Marketing)",
+     "company": "Pinnacle Growth Partners",
+     "start": "2023-03",
+     "end": "present",
+     "skills": [
+      "HighLevel",
+      "WordPress"
+     ],
+     "evidence": "Virtual Assistant (Marketing)\nMoved agency clients into HighLevel sub-accounts and snapshots\nBuilt and maintained WordPress landing pages"
+    },
+    {
+     "title": "Automation Engineer",
+     "company": "FunnelForge Agency",
+     "start": "2022-01",
+     "end": "2023-03",
+     "skills": [
+      "HighLevel",
+      "ActiveCampaign",
+      "Email marketing",
+      "ClickFunnels",
+      "Make.com (Integromat)"
+     ],
+     "evidence": "Automation Engineer\nSet up HighLevel workflows, calendars and SMS follow-ups\nWrote and automated ActiveCampaign email sequences\nRan newsletters and drip campaigns (open rate 38%)\nDesigned ClickFunnels pages and upsell flows\nAutomated lead routing and reporting with Make.com (Integromat) scenarios"
+    },
+    {
+     "title": "Virtual Assistant (Marketing)",
+     "company": "Nimbus Ops",
+     "start": "2019-05",
+     "end": "2022-01",
+     "skills": [
+      "HighLevel",
+      "Webhooks",
+      "Make.com (Integromat)"
+     ],
+     "evidence": "Virtual Assistant (Marketing)\nSet up HighLevel workflows, calendars and SMS follow-ups\nIntegrated tools with REST APIs and webhooks\nAutomated lead routing and reporting with Make.com (Integromat) scenarios"
+    }
+   ],
+   "skills_listed": [
+    "HighLevel",
+    "WordPress",
+    "ActiveCampaign",
+    "Email marketing",
+    "ClickFunnels",
+    "Make.com (Integromat)",
+    "Webhooks",
+    "Zapier",
+    "HubSpot"
+   ],
+   "languages": [
+    {
+     "name": "Arabic",
+     "level": "Native"
+    },
+    {
+     "name": "English",
+     "level": "Full professional proficiency"
+    }
+   ],
+   "education": "B.Com. Commerce",
+   "availability": "2 weeks notice",
+   "rate_usd_per_hour": 10
+  }
+ },
+ {
+  "file": "SaraMansour_Resume_2026.pdf",
+  "person": "Sara Mansour",
+  "note": "",
+  "ideal": {
+   "full_name": "Sara Mansour",
+   "email": "sara.mansour@hotmail.com",
+   "phone": "+20 517 832 780",
+   "linkedin": "linkedin.com/in/sara-mansour-487",
+   "city": "Alexandria",
+   "country": "Egypt",
+   "headline": "Marketing Automation Specialist",
+   "cv_date": "2026-09",
+   "jobs": [
+    {
+     "title": "Marketing Automation Specialist",
+     "company": "BrightReach Marketing",
+     "start": "2022-01",
+     "end": "present",
+     "skills": [
+      "Make",
+      "Webhooks",
+      "WordPress"
+     ],
+     "evidence": "Marketing Automation Specialist\nAutomated lead routing and reporting with Make scenarios\nIntegrated tools with REST APIs and webhooks\nBuilt and maintained WordPress landing pages"
+    },
+    {
+     "title": "Virtual Assistant (Marketing)",
+     "company": "Nimbus Ops",
+     "start": "2020-01",
+     "end": "2022-01",
+     "skills": [
+      "Webhooks",
+      "Email marketing"
+     ],
+     "evidence": "Virtual Assistant (Marketing)\nIntegrated tools with REST APIs and webhooks\nRan newsletters and drip campaigns (open rate 38%)"
+    }
+   ],
+   "skills_listed": [
+    "Make",
+    "Webhooks",
+    "WordPress",
+    "Email marketing",
+    "Zapier"
+   ],
+   "languages": [
+    {
+     "name": "Arabic",
+     "level": "native speaker"
+    },
+    {
+     "name": "English",
+     "level": "Full professional proficiency"
+    }
+   ],
+   "education": "B.A. Communication",
+   "availability": "1 month notice",
+   "rate_usd_per_hour": 25
+  }
+ },
+ {
+  "file": "Tawfik, Ahmed - CV.pdf",
+  "person": "Ahmed Tawfik",
+  "note": "",
+  "ideal": {
+   "full_name": "Ahmed Tawfik",
+   "email": "ahmed.tawfik@proton.me",
+   "phone": "+20 632 425 343",
+   "linkedin": "linkedin.com/in/ahmed-tawfik-875",
+   "city": "Giza",
+   "country": "Egypt",
+   "headline": "Account Manager",
+   "cv_date": "2026-10",
+   "jobs": [
+    {
+     "title": "Account Manager",
+     "company": "Tasklane",
+     "start": "2024-10",
+     "end": "present",
+     "skills": [
+      "Customer Success",
+      "Freshdesk",
+      "Account management",
+      "Intercom"
+     ],
+     "evidence": "Account Manager\nRan customer success QBRs and renewal calls with US customers\nManaged the Freshdesk queue and SLAs\nAccount management: grew upsell revenue on assigned accounts\nAnswered live chat and built Intercom bots"
+    },
+    {
+     "title": "Onboarding Specialist",
+     "company": "Payflow",
+     "start": "2024-07",
+     "end": "2024-10",
+     "skills": [
+      "Customer Success",
+      "Freshdesk"
+     ],
+     "evidence": "Onboarding Specialist\nRan customer success QBRs and renewal calls with US customers\nManaged the Freshdesk queue and SLAs"
+    },
+    {
+     "title": "Onboarding Specialist",
+     "company": "Payflow",
+     "start": "2020-10",
+     "end": "2024-07",
+     "skills": [
+      "Customer Success",
+      "HubSpot",
+      "Intercom"
+     ],
+     "evidence": "Onboarding Specialist\nRan customer success QBRs and renewal calls with US customers\nManaged HubSpot pipelines, tickets and reports\nAnswered live chat and built Intercom bots"
+    },
+    {
+     "title": "Customer Success Manager",
+     "company": "Shipwise",
+     "start": "2019-06",
+     "end": "2020-10",
+     "skills": [
+      "Customer Success",
+      "Freshdesk",
+      "Salesforce"
+     ],
+     "evidence": "Customer Success Manager\nCustomer success for a book of 3 SaaS accounts; cut churn by 18%\nManaged the Freshdesk queue and SLAs\nKept Salesforce accounts, cases and reports up to date"
+    }
+   ],
+   "skills_listed": [
+    "Customer Success",
+    "Freshdesk",
+    "Account management",
+    "Intercom",
+    "HubSpot",
+    "Salesforce",
+    "Jira",
+    "Onboarding"
+   ],
+   "languages": [
+    {
+     "name": "Arabic",
+     "level": "Mother tongue"
+    },
+    {
+     "name": "English",
+     "level": "Fluent"
+    }
+   ],
+   "education": "Diploma in Accounting",
+   "availability": "2 weeks notice",
+   "rate_usd_per_hour": 30
+  }
+ },
+ {
+  "file": "Thabo_Nkosi_CV.docx",
+  "person": "Thabo Nkosi",
+  "note": "",
+  "ideal": {
+   "full_name": "Thabo Nkosi",
+   "email": "thabo.nkosi28@proton.me",
+   "phone": "+27 707 142 359",
+   "linkedin": "linkedin.com/in/thabo-nkosi-371",
+   "city": "Cape Town",
+   "country": "South Africa",
+   "headline": "Backend Developer",
+   "cv_date": "2026-05",
+   "jobs": [
+    {
+     "title": "Backend Developer",
+     "company": "Bytebridge Labs",
+     "start": "2025",
+     "end": "present",
+     "skills": [
+      "MongoDB",
+      "Django",
+      "TypeScript"
+     ],
+     "evidence": "Backend Developer\nModelled data in MongoDB\nBuilt Django back ends and admin tools\nMoved the codebase to TypeScript"
+    },
+    {
+     "title": "Junior Web Developer",
+     "company": "Orbital Devs",
+     "start": "2025",
+     "end": "2025",
+     "skills": [
+      "AWS",
+      "Next.js"
+     ],
+     "evidence": "Junior Web Developer\nDeployed services on AWS (Lambda, S3, RDS)\nShipped a Next.js marketing site and customer portal"
+    },
+    {
+     "title": "Backend Developer",
+     "company": "Finlo",
+     "start": "2024",
+     "end": "2025",
+     "skills": [
+      "ReactJS",
+      "Vue.js",
+      "Docker"
+     ],
+     "evidence": "Backend Developer\nBuilt ReactJS components and dashboards used by 36k users\nBuilt Vue.js single-page apps\nContainerised apps with Docker"
+    },
+    {
+     "title": "Backend Developer",
+     "company": "Parcelpath",
+     "start": "2023",
+     "end": "2024",
+     "skills": [
+      "Python",
+      "Next.js"
+     ],
+     "evidence": "Backend Developer\nWrote Python scripts and data pipelines\nShipped a Next.js marketing site and customer portal"
+    }
+   ],
+   "skills_listed": [
+    "MongoDB",
+    "Django",
+    "TypeScript",
+    "AWS",
+    "Next.js",
+    "ReactJS",
+    "Vue.js",
+    "Docker",
+    "Python",
+    "PostgreSQL",
+    "GraphQL"
+   ],
+   "languages": [
+    {
+     "name": "Zulu",
+     "level": "Native"
+    },
+    {
+     "name": "English",
+     "level": "Mother tongue"
+    }
+   ],
+   "education": "B.A. English Literature",
+   "availability": "Immediately",
+   "rate_usd_per_hour": 8
+  }
+ },
+ {
+  "file": "Valentina Rojas - Resume.docx",
+  "person": "Valentina Rojas",
+  "note": "duplicate: same CV also sent as PDF",
+  "ideal": {
+   "full_name": "Valentina Rojas",
+   "email": "valentina.rojas@gmail.com",
+   "phone": "+57 741 914 871",
+   "linkedin": "linkedin.com/in/valentina-rojas-144",
+   "city": "Medellín",
+   "country": "Colombia",
+   "headline": "Customer Support Specialist",
+   "cv_date": "2025-05",
+   "jobs": [
+    {
+     "title": "Customer Support Specialist",
+     "company": "CloudKitchen POS",
+     "start": "2023-05",
+     "end": "present",
+     "skills": [
+      "Customer Success",
+      "Zendesk",
+      "Onboarding",
+      "Freshdesk",
+      "Gainsight"
+     ],
+     "evidence": "Customer Support Specialist\nCustomer success for a book of 56 SaaS accounts; cut churn by 18%\nHandled 60+ Zendesk tickets a day with 96% CSAT\nOnboarded new customers with kickoff calls and training\nManaged the Freshdesk queue and SLAs\nTracked health scores in Gainsight"
+    },
+    {
+     "title": "Customer Support Specialist",
+     "company": "Medibook",
+     "start": "2022-12",
+     "end": "2023-05",
+     "skills": [
+      "Customer Success",
+      "Intercom",
+      "HubSpot",
+      "Freshdesk"
+     ],
+     "evidence": "Customer Support Specialist\nRan customer success QBRs and renewal calls with US customers\nAnswered live chat and built Intercom bots\nManaged HubSpot pipelines, tickets and reports\nManaged the Freshdesk queue and SLAs"
+    },
+    {
+     "title": "Account Manager",
+     "company": "Tasklane",
+     "start": "2022-06",
+     "end": "2022-12",
+     "skills": [
+      "Customer Success",
+      "Jira",
+      "Gainsight"
+     ],
+     "evidence": "Account Manager\nCustomer success for a book of 9 SaaS accounts; cut churn by 18%\nEscalated bugs to engineering in Jira\nTracked health scores in Gainsight"
+    }
+   ],
+   "skills_listed": [
+    "Customer Success",
+    "Zendesk",
+    "Onboarding",
+    "Freshdesk",
+    "Gainsight",
+    "Intercom",
+    "HubSpot",
+    "Jira",
+    "Account management",
+    "Salesforce"
+   ],
+   "languages": [
+    {
+     "name": "Spanish",
+     "level": "Native"
+    },
+    {
+     "name": "English",
+     "level": "Professional working proficiency"
+    }
+   ],
+   "education": "B.Com. Commerce",
+   "availability": "2 weeks notice",
+   "rate_usd_per_hour": 20
+  }
+ },
+ {
+  "file": "Valentina_Rojas_CV.pdf",
+  "person": "Valentina Rojas",
+  "note": "duplicate: same CV also sent as Word",
+  "ideal": {
+   "full_name": "Valentina Rojas",
+   "email": "valentina.rojas@gmail.com",
+   "phone": "+57 741 914 871",
+   "linkedin": "linkedin.com/in/valentina-rojas-144",
+   "city": "Medellín",
+   "country": "Colombia",
+   "headline": "Customer Support Specialist",
+   "cv_date": "2025-05",
+   "jobs": [
+    {
+     "title": "Customer Support Specialist",
+     "company": "CloudKitchen POS",
+     "start": "2023-05",
+     "end": "present",
+     "skills": [
+      "Customer Success",
+      "Zendesk",
+      "Onboarding",
+      "Freshdesk",
+      "Gainsight"
+     ],
+     "evidence": "Customer Support Specialist\nRan customer success QBRs and renewal calls with US customers\nHandled 60+ Zendesk tickets a day with 96% CSAT\nOnboarded new customers with kickoff calls and training\nManaged the Freshdesk queue and SLAs\nTracked health scores in Gainsight"
+    },
+    {
+     "title": "Customer Support Specialist",
+     "company": "Medibook",
+     "start": "2022-12",
+     "end": "2023-05",
+     "skills": [
+      "Customer Success",
+      "Intercom",
+      "HubSpot",
+      "Freshdesk"
+     ],
+     "evidence": "Customer Support Specialist\nRan customer success QBRs and renewal calls with US customers\nAnswered live chat and built Intercom bots\nManaged HubSpot pipelines, tickets and reports\nManaged the Freshdesk queue and SLAs"
+    },
+    {
+     "title": "Account Manager",
+     "company": "Tasklane",
+     "start": "2022-06",
+     "end": "2022-12",
+     "skills": [
+      "Customer Success",
+      "Jira",
+      "Gainsight"
+     ],
+     "evidence": "Account Manager\nCustomer success for a book of 19 SaaS accounts; cut churn by 18%\nEscalated bugs to engineering in Jira\nTracked health scores in Gainsight"
+    }
+   ],
+   "skills_listed": [
+    "Customer Success",
+    "Zendesk",
+    "Onboarding",
+    "Freshdesk",
+    "Gainsight",
+    "Intercom",
+    "HubSpot",
+    "Jira",
+    "Account management",
+    "Salesforce"
+   ],
+   "languages": [
+    {
+     "name": "Spanish",
+     "level": "Mother tongue"
+    },
+    {
+     "name": "English",
+     "level": "Professional working proficiency"
+    }
+   ],
+   "education": "B.Com. Commerce",
+   "availability": "2 weeks notice",
+   "rate_usd_per_hour": 20
+  }
+ },
+ {
+  "file": "ValeriaCruz_Resume_2026.pdf",
+  "person": "Valeria Cruz",
+  "note": "",
+  "ideal": {
+   "full_name": "Valeria Cruz",
+   "email": "valeria.cruz@gmail.com",
+   "phone": "+52 883 125 837",
+   "linkedin": "linkedin.com/in/valeria-cruz-815",
+   "city": "Puebla",
+   "country": "Mexico",
+   "headline": "Performance Marketer",
+   "cv_date": "2026-10",
+   "jobs": [
+    {
+     "title": "Performance Marketer",
+     "company": "GrowthGrid",
+     "start": "2023-02",
+     "end": "present",
+     "skills": [
+      "Looker Studio",
+      "Google Analytics",
+      "TikTok Ads"
+     ],
+     "evidence": "Performance Marketer\nBuilt Looker Studio reports for clients\nSet up Google Analytics (GA4) conversion tracking\nLaunched TikTok Ads campaigns for e-commerce brands"
+    },
+    {
+     "title": "PPC Specialist",
+     "company": "Pixel & Funnel",
+     "start": "2019-04",
+     "end": "2023-02",
+     "skills": [
+      "TikTok Ads",
+      "Shopify",
+      "Google Analytics"
+     ],
+     "evidence": "PPC Specialist\nLaunched TikTok Ads campaigns for e-commerce brands\nWorked with Shopify stores and product feeds\nSet up Google Analytics (GA4) conversion tracking"
+    }
+   ],
+   "skills_listed": [
+    "Looker Studio",
+    "Google Analytics",
+    "TikTok Ads",
+    "Shopify",
+    "Meta Ads",
+    "Copywriting"
+   ],
+   "languages": [
+    {
+     "name": "Spanish",
+     "level": "Native"
+    },
+    {
+     "name": "English",
+     "level": "C1"
+    }
+   ],
+   "education": "B.Com. Commerce",
+   "availability": "2 weeks notice",
+   "rate_usd_per_hour": 35
+  }
+ },
+ {
+  "file": "Villanueva, Mark - CV.docx",
+  "person": "Mark Villanueva",
+  "note": "",
+  "ideal": {
+   "full_name": "Mark Villanueva",
+   "email": "mark.villanueva@hotmail.com",
+   "phone": "+63 893 773 747",
+   "linkedin": "linkedin.com/in/mark-villanueva-411",
+   "city": "Cebu City",
+   "country": "Philippines",
+   "headline": "Virtual Assistant (Marketing)",
+   "cv_date": "2026-02",
+   "jobs": [
+    {
+     "title": "Virtual Assistant (Marketing)",
+     "company": "BrightReach Marketing",
+     "start": "2020-02",
+     "end": "present",
+     "skills": [
+      "GHL",
+      "Email marketing"
+     ],
+     "evidence": "Virtual Assistant (Marketing)\nBuilt 21 sales funnels and pipelines in GHL for US clients\nRan newsletters and drip campaigns (open rate 38%)"
+    }
+   ],
+   "skills_listed": [
+    "GHL",
+    "Email marketing",
+    "WordPress"
+   ],
+   "languages": [
+    {
+     "name": "Tagalog",
+     "level": "Mother tongue"
+    },
+    {
+     "name": "English",
+     "level": "Native"
+    }
+   ],
+   "education": "B.A. Business Administration",
+   "availability": "2 weeks notice",
+   "rate_usd_per_hour": 10
+  }
+ },
+ {
+  "file": "Wiśniewska, Agnieszka - CV.pdf",
+  "person": "Agnieszka Wiśniewska",
+  "note": "",
+  "ideal": {
+   "full_name": "Agnieszka Wiśniewska",
+   "email": "agnieszka.wisniewska@yahoo.com",
+   "phone": "+48 213 905 505",
+   "linkedin": "linkedin.com/in/agnieszka-wisniewska-211",
+   "city": "Wrocław",
+   "country": "Poland",
+   "headline": "Full-Stack Developer",
+   "cv_date": "2026-11",
+   "jobs": [
+    {
+     "title": "Full-Stack Developer",
+     "company": "Orbital Devs",
+     "start": "2025-05",
+     "end": "present",
+     "skills": [
+      "ReactJS",
+      "Python"
+     ],
+     "evidence": "Full-Stack Developer\nBuilt ReactJS components and dashboards used by 53k users\nWrote Python scripts and data pipelines"
+    },
+    {
+     "title": "Backend Developer",
+     "company": "Stackfold",
+     "start": "2025-01",
+     "end": "2025-05",
+     "skills": [
+      "MongoDB",
+      "PostgreSQL",
+      "Laravel",
+      "ReactJS"
+     ],
+     "evidence": "Backend Developer\nModelled data in MongoDB\nDesigned PostgreSQL schemas and tuned slow queries\nBuilt Laravel back ends\nRewrote a legacy jQuery front end in ReactJS with hooks"
+    },
+    {
+     "title": "Backend Developer",
+     "company": "Bytebridge Labs",
+     "start": "2023-12",
+     "end": "2025-01",
+     "skills": [
+      "Laravel"
+     ],
+     "evidence": "Backend Developer\nBuilt Laravel back ends"
+    },
+    {
+     "title": "Frontend Developer",
+     "company": "Kodex Software",
+     "start": "2020-04",
+     "end": "2023-12",
+     "skills": [
+      "Python",
+      "Next.js",
+      "PostgreSQL"
+     ],
+     "evidence": "Frontend Developer\nWrote Python scripts and data pipelines\nShipped a Next.js marketing site and customer portal\nDesigned PostgreSQL schemas and tuned slow queries"
+    }
+   ],
+   "skills_listed": [
+    "ReactJS",
+    "Python",
+    "MongoDB",
+    "PostgreSQL",
+    "Laravel",
+    "Next.js",
+    "Django",
+    "PHP"
+   ],
+   "languages": [
+    {
+     "name": "Polish",
+     "level": "Native"
+    },
+    {
+     "name": "English",
+     "level": "C1"
+    }
+   ],
+   "education": "B.Com. Commerce",
+   "availability": "2 weeks notice",
+   "rate_usd_per_hour": 8
+  }
+ },
+ {
+  "file": "Zein, Rami - CV.pdf",
+  "person": "Rami Zein",
+  "note": "",
+  "ideal": {
+   "full_name": "Rami Zein",
+   "email": "rami.zein@proton.me",
+   "phone": "+962 517 992 977",
+   "linkedin": "linkedin.com/in/rami-zein-307",
+   "city": "Amman",
+   "country": "Jordan",
+   "headline": "Paid Media Buyer",
+   "cv_date": "2026-02",
+   "jobs": [
+    {
+     "title": "Paid Media Buyer",
+     "company": "Brandwave",
+     "start": "2023-12",
+     "end": "present",
+     "skills": [
+      "TikTok Ads",
+      "Shopify"
+     ],
+     "evidence": "Paid Media Buyer\nLaunched TikTok Ads campaigns for e-commerce brands\nWorked with Shopify stores and product feeds"
+    },
+    {
+     "title": "Social Media Ads Manager",
+     "company": "Pixel & Funnel",
+     "start": "2017-04",
+     "end": "2023-12",
+     "skills": [
+      "Copywriting",
+      "LinkedIn Ads",
+      "Looker Studio",
+      "Google Analytics"
+     ],
+     "evidence": "Social Media Ads Manager\nWrote ad copy and landing page headlines\nRan LinkedIn Ads lead-gen campaigns for B2B\nBuilt Looker Studio reports for clients\nSet up Google Analytics (GA4) conversion tracking"
+    }
+   ],
+   "skills_listed": [
+    "TikTok Ads",
+    "Shopify",
+    "Copywriting",
+    "LinkedIn Ads",
+    "Looker Studio",
+    "Google Analytics",
+    "Meta Ads"
+   ],
+   "languages": [
+    {
+     "name": "Arabic",
+     "level": "native speaker"
+    },
+    {
+     "name": "English",
+     "level": "C1"
+    }
+   ],
+   "education": "B.A. Business Administration",
+   "availability": "Immediately",
+   "rate_usd_per_hour": 8
+  }
+ },
+ {
+  "file": "arjun mehta cv final.docx",
+  "person": "Arjun Mehta",
+  "note": "",
+  "ideal": {
+   "full_name": "Arjun Mehta",
+   "email": "arjun.mehta@gmail.com",
+   "phone": "+91 650 522 590",
+   "linkedin": "linkedin.com/in/arjun-mehta-306",
+   "city": "Pune",
+   "country": "India",
+   "headline": "Frontend Developer",
+   "cv_date": "2025-07",
+   "jobs": [
+    {
+     "title": "Frontend Developer",
+     "company": "Northwind Apps",
+     "start": "2023-06",
+     "end": "present",
+     "skills": [
+      "Docker",
+      "Python",
+      "Django"
+     ],
+     "evidence": "Frontend Developer\nContainerised apps with Docker\nWrote Python scripts and data pipelines\nBuilt Django back ends and admin tools"
+    },
+    {
+     "title": "Software Engineer",
+     "company": "Greenline Tech",
+     "start": "2020-07",
+     "end": "2023-06",
+     "skills": [
+      "React.js",
+      "Django",
+      "PHP"
+     ],
+     "evidence": "Software Engineer\nBuilt React.js components and dashboards used by 42k users\nBuilt Django back ends and admin tools\nMaintained PHP applications"
+    },
+    {
+     "title": "Junior Web Developer",
+     "company": "Greenline Tech",
+     "start": "2018-06",
+     "end": "2020-07",
+     "skills": [
+      "Django"
+     ],
+     "evidence": "Junior Web Developer\nBuilt Django back ends and admin tools"
+    },
+    {
+     "title": "Junior Web Developer",
+     "company": "Stackfold",
+     "start": "2017-06",
+     "end": "2018-06",
+     "skills": [
+      "MongoDB",
+      "PostgreSQL",
+      "AWS"
+     ],
+     "evidence": "Junior Web Developer\nModelled data in MongoDB\nDesigned PostgreSQL schemas and tuned slow queries\nDeployed services on AWS (Lambda, S3, RDS)"
+    }
+   ],
+   "skills_listed": [
+    "Docker",
+    "Python",
+    "Django",
+    "React.js",
+    "PHP",
+    "MongoDB",
+    "PostgreSQL",
+    "AWS",
+    "Next.js",
+    "Laravel"
+   ],
+   "languages": [
+    {
+     "name": "Hindi",
+     "level": "Mother tongue"
+    },
+    {
+     "name": "Malayalam",
+     "level": "native speaker"
+    },
+    {
+     "name": "English",
+     "level": "Fluent"
+    }
+   ],
+   "education": "B.A. Communication",
+   "availability": "2 weeks notice",
+   "rate_usd_per_hour": 18
+  }
+ },
+ {
+  "file": "kristine lopez cv final.pdf",
+  "person": "Kristine Mae Lopez",
+  "note": "",
+  "ideal": {
+   "full_name": "Kristine Mae Lopez",
+   "email": "kristine.lopez@outlook.com",
+   "phone": "+63 188 747 934",
+   "linkedin": "linkedin.com/in/kristine-lopez-351",
+   "city": "Baguio",
+   "country": "Philippines",
+   "headline": "Bookkeeper",
+   "cv_date": "2025-08",
+   "jobs": [
+    {
+     "title": "Bookkeeper",
+     "company": "Hollis Realty Group",
+     "start": "2023-08",
+     "end": "present",
+     "skills": [
+      "executive assistant",
+      "Microsoft Office",
+      "Xero",
+      "Clio"
+     ],
+     "evidence": "Bookkeeper\nWorked as executive assistant to the CEO and two directors\nPrepared reports in Excel and Word\nManaged invoices and reconciliations in Xero\nManaged matters, time entries and billing in Clio"
+    },
+    {
+     "title": "Executive Assistant",
+     "company": "Oakridge Ventures",
+     "start": "2019-01",
+     "end": "2023-08",
+     "skills": [
+      "executive assistant",
+      "Bookkeeping",
+      "Salesforce",
+      "Microsoft Office",
+      "Clio"
+     ],
+     "evidence": "Executive Assistant\nSupported the managing partner as executive assistant: inbox, travel and calendar\nHandled bookkeeping and month-end close\nKept Salesforce accounts, cases and reports up to date\nPrepared reports in Excel and Word\nManaged matters, time entries and billing in Clio"
+    },
+    {
+     "title": "Virtual Assistant",
+     "company": "Meridian Consulting",
+     "start": "2015-09",
+     "end": "2019-01",
+     "skills": [
+      "executive assistant",
+      "Bookkeeping",
+      "Data entry",
+      "Google Workspace",
+      "Salesforce"
+     ],
+     "evidence": "Virtual Assistant\nSupported the managing partner as executive assistant: inbox, travel and calendar\nHandled bookkeeping and month-end close\nAccurate data entry into the CRM\nOrganised shared drives and docs in Google Workspace\nKept Salesforce accounts, cases and reports up to date"
+    }
+   ],
+   "skills_listed": [
+    "executive assistant",
+    "Microsoft Office",
+    "Xero",
+    "Clio",
+    "Bookkeeping",
+    "Salesforce",
+    "Data entry",
+    "Google Workspace",
+    "Calendar management"
+   ],
+   "languages": [
+    {
+     "name": "Tagalog",
+     "level": "Mother tongue"
+    },
+    {
+     "name": "English",
+     "level": "Conversational"
+    }
+   ],
+   "education": "B.A. Business Administration",
+   "availability": "Immediately",
+   "rate_usd_per_hour": 12
+  }
+ },
+ {
+  "file": "maricel cruz cv final.docx",
+  "person": "Maricel Dela Cruz",
+  "note": "",
+  "ideal": {
+   "full_name": "Maricel Dela Cruz",
+   "email": "maricel.cruz@outlook.com",
+   "phone": "+63 770 227 477",
+   "linkedin": "linkedin.com/in/maricel-cruz-349",
+   "city": "Iloilo City",
+   "country": "Philippines",
+   "headline": "Office Manager",
+   "cv_date": "2026-10",
+   "jobs": [
+    {
+     "title": "Office Manager",
+     "company": "Hollis Realty Group",
+     "start": "2022-06",
+     "end": "present",
+     "skills": [
+      "executive assistant",
+      "Xero",
+      "Bookkeeping",
+      "Quickbooks Online"
+     ],
+     "evidence": "Office Manager\nSupported the managing partner as executive assistant: inbox, travel and calendar\nManaged invoices and reconciliations in Xero\nHandled bookkeeping and month-end close\nReconciled accounts and prepared payroll in Quickbooks Online"
+    },
+    {
+     "title": "Office Manager",
+     "company": "Brightside Dental",
+     "start": "2022-01",
+     "end": "2022-06",
+     "skills": [
+      "executive assistant",
+      "Clio",
+      "Data entry"
+     ],
+     "evidence": "Office Manager\nWorked as executive assistant to the CEO and two directors\nManaged matters, time entries and billing in Clio\nAccurate data entry into the CRM"
+    },
+    {
+     "title": "Executive Assistant",
+     "company": "Kensington Advisors",
+     "start": "2020-02",
+     "end": "2022-01",
+     "skills": [
+      "executive assistant",
+      "Bookkeeping",
+      "Calendar management",
+      "Quickbooks Online"
+     ],
+     "evidence": "Executive Assistant\nWorked as executive assistant to the CEO and two directors\nHandled bookkeeping and month-end close\nManaged calendars across three time zones\nReconciled accounts and prepared payroll in Quickbooks Online"
+    }
+   ],
+   "skills_listed": [
+    "executive assistant",
+    "Xero",
+    "Bookkeeping",
+    "Quickbooks Online",
+    "Clio",
+    "Data entry",
+    "Calendar management",
+    "Microsoft Office",
+    "Salesforce"
+   ],
+   "languages": [
+    {
+     "name": "Tagalog",
+     "level": "native speaker"
+    },
+    {
+     "name": "English",
+     "level": "Mother tongue"
+    }
+   ],
+   "education": "B.Sc. Computer Science",
+   "availability": "1 month notice",
+   "rate_usd_per_hour": 18
+  }
+ },
+ {
+  "file": "nadia fares cv final.docx",
+  "person": "Nadia Fares",
+  "note": "",
+  "ideal": {
+   "full_name": "Nadia Fares",
+   "email": "nadia.fares65@yahoo.com",
+   "phone": "+961 349 428 418",
+   "linkedin": "linkedin.com/in/nadia-fares-192",
+   "city": "Tripoli",
+   "country": "Lebanon",
+   "headline": "CRM & Funnel Builder",
+   "cv_date": "2026-08",
+   "jobs": [
+    {
+     "title": "CRM & Funnel Builder",
+     "company": "FunnelForge Agency",
+     "start": "2025-08",
+     "end": "present",
+     "skills": [
+      "Go High Level",
+      "Twilio"
+     ],
+     "evidence": "CRM & Funnel Builder\nBuilt 36 sales funnels and pipelines in Go High Level for US clients\nConfigured Twilio numbers and SMS campaigns"
+    },
+    {
+     "title": "Automation Engineer",
+     "company": "FunnelForge Agency",
+     "start": "2021-09",
+     "end": "2025-08",
+     "skills": [
+      "Twilio",
+      "HubSpot"
+     ],
+     "evidence": "Automation Engineer\nConfigured Twilio numbers and SMS campaigns\nManaged HubSpot pipelines, tickets and reports"
+    },
+    {
+     "title": "Marketing Automation Specialist",
+     "company": "FunnelForge Agency",
+     "start": "2018-09",
+     "end": "2021-09",
+     "skills": [
+      "Twilio",
+      "Make.com (Integromat)"
+     ],
+     "evidence": "Marketing Automation Specialist\nConfigured Twilio numbers and SMS campaigns\nAutomated lead routing and reporting with Make.com (Integromat) scenarios"
+    }
+   ],
+   "skills_listed": [
+    "Go High Level",
+    "Twilio",
+    "HubSpot",
+    "Make.com (Integromat)",
+    "Zapier",
+    "ClickFunnels"
+   ],
+   "languages": [
+    {
+     "name": "Arabic",
+     "level": "Mother tongue"
+    },
+    {
+     "name": "French",
+     "level": "Fluent"
+    },
+    {
+     "name": "English",
+     "level": "Good"
+    }
+   ],
+   "education": "B.Sc. Marketing",
+   "availability": "Immediately",
+   "rate_usd_per_hour": 20
+  }
+ },
+ {
+  "file": "tomás aguirre cv final.pdf",
+  "person": "Tomás Aguirre",
+  "note": "",
+  "ideal": {
+   "full_name": "Tomás Aguirre",
+   "email": "tomas.aguirre@gmail.com",
+   "phone": "+56 621 180 112",
+   "linkedin": "linkedin.com/in/tomas-aguirre-911",
+   "city": "Santiago",
+   "country": "Chile",
+   "headline": "Social Media Ads Manager",
+   "cv_date": "2025-03",
+   "jobs": [
+    {
+     "title": "Social Media Ads Manager",
+     "company": "Adverta",
+     "start": "2022-08",
+     "end": "present",
+     "skills": [
+      "Shopify",
+      "Facebook & Instagram Ads"
+     ],
+     "evidence": "Social Media Ads Manager\nWorked with Shopify stores and product feeds\nRan creative tests on Facebook & Instagram Ads and cut CPL by 30%"
+    },
+    {
+     "title": "Social Media Ads Manager",
+     "company": "Brandwave",
+     "start": "2016-03",
+     "end": "2022-08",
+     "skills": [
+      "Shopify",
+      "Looker Studio"
+     ],
+     "evidence": "Social Media Ads Manager\nWorked with Shopify stores and product feeds\nBuilt Looker Studio reports for clients"
+    }
+   ],
+   "skills_listed": [
+    "Shopify",
+    "Facebook & Instagram Ads",
+    "Looker Studio",
+    "LinkedIn Ads",
+    "TikTok Ads"
+   ],
+   "languages": [
+    {
+     "name": "Spanish",
+     "level": "native speaker"
+    },
+    {
+     "name": "English",
+     "level": "Conversational"
+    },
+    {
+     "name": "Portuguese",
+     "level": "A2"
+    }
+   ],
+   "education": "B.A. Business Administration",
+   "availability": "2 weeks notice",
+   "rate_usd_per_hour": 25
+  }
+ }
+]

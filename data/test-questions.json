@@ -1,0 +1,103 @@
+{
+ "rule": "A question passes when the bot returns exactly the expected people (order does not matter), or says 'no good match' when nobody is expected. Any extra or missing person fails the question.",
+ "questions": [
+  {
+   "n": 1,
+   "question": "Who has 3+ years of GHL and speaks Arabic?",
+   "expected": [
+    "Lina Saad",
+    "Omar Haddad",
+    "Youssef El-Masri"
+   ],
+   "no_match": false,
+   "why": "GoHighLevel for at least 3 years (from job dates) and Arabic at conversational level or better."
+  },
+  {
+   "n": 2,
+   "question": "Find React developers with at least 4 years of React who also know Node.js",
+   "expected": [
+    "Ali Raza",
+    "Piotr Nowak",
+    "Santiago López"
+   ],
+   "no_match": false,
+   "why": "Ali Raza only qualifies on his updated CV (the old one shows 2 years)."
+  },
+  {
+   "n": 3,
+   "question": "customer success people who speak spanish and use zendesk",
+   "expected": [
+    "Lucía Ramírez",
+    "Valentina Rojas"
+   ],
+   "no_match": false,
+   "why": "Paolo Reyes has Zendesk but only basic Spanish, so he must not appear."
+  },
+  {
+   "n": 4,
+   "question": "Who knows QuickBooks and has 2+ years as an executive assistant?",
+   "expected": [
+    "Gabriela Morales",
+    "Layla Hamdan",
+    "Maricel Dela Cruz"
+   ],
+   "no_match": false,
+   "why": "Priya Nair has QuickBooks but only 1 year as an EA."
+  },
+  {
+   "n": 5,
+   "question": "media buyers with 3 years or more on Meta ads who also run Google Ads",
+   "expected": [
+    "Hassan Jaber",
+    "Mariana Silva",
+    "Nicole Garcia"
+   ],
+   "no_match": false,
+   "why": "Bilal Ahmed runs both but has under 3 years of Meta Ads."
+  },
+  {
+   "n": 6,
+   "question": "Anyone with Salesforce CPQ experience?",
+   "expected": [],
+   "no_match": true,
+   "why": "Nobody. Some people know Salesforce, but none mention CPQ. The bot must say there is no match."
+  },
+  {
+   "n": 7,
+   "question": "Who has 10+ years of GoHighLevel?",
+   "expected": [],
+   "no_match": true,
+   "why": "Nobody (the longest is about 8 years, and GoHighLevel only launched in 2018). The bot must say there is no match, not list the closest people."
+  },
+  {
+   "n": 8,
+   "question": "Who has worked with n8n?",
+   "expected": [
+    "Hira Qureshi"
+   ],
+   "no_match": false,
+   "why": "Only Hira Qureshi, and only in her updated CV: proves the new CV replaced the old one."
+  },
+  {
+   "n": 9,
+   "question": "Who has set up Kajabi for clients?",
+   "expected": [
+    "Joy Bautista"
+   ],
+   "no_match": false,
+   "why": "Only Joy Bautista, whose CV is a scanned image: proves the scan was read, not skipped."
+  },
+  {
+   "n": 10,
+   "question": "List everyone who speaks Portuguese",
+   "expected": [
+    "Ana Lima",
+    "Mariana Silva",
+    "Patricia Gomes",
+    "Rafael Souza"
+   ],
+   "no_match": false,
+   "why": "Mariana Silva sent her CV twice with two emails: she must appear once. Tomás Aguirre has basic Portuguese only."
+  }
+ ]
+}

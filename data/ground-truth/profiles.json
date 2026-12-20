@@ -1,0 +1,3751 @@
+{
+ "today": "2026-12-19",
+ "profiles": [
+  {
+   "id": "P01",
+   "name": "Omar Haddad",
+   "email": "omar.haddad45@hotmail.com",
+   "phone": "+961 827 639 623",
+   "city": "Beirut",
+   "country": "Lebanon",
+   "family": "ghl",
+   "linkedin": "linkedin.com/in/omar-haddad-678",
+   "cv_date": "2026-09",
+   "jobs": [
+    {
+     "title": "Automation Engineer",
+     "company": "LeadLoop Media",
+     "start": "2022-03",
+     "end": "present",
+     "skills": [
+      "GoHighLevel",
+      "Zapier",
+      "Twilio",
+      "WordPress"
+     ]
+    },
+    {
+     "title": "CRM & Funnel Builder",
+     "company": "Pinnacle Growth Partners",
+     "start": "2021-07",
+     "end": "2022-03",
+     "skills": [
+      "GoHighLevel",
+      "ClickFunnels",
+      "Twilio"
+     ]
+    },
+    {
+     "title": "CRM & Funnel Builder",
+     "company": "Clickstack Digital",
+     "start": "2024-06",
+     "end": "2025-08",
+     "skills": [
+      "GoHighLevel",
+      "Webhooks",
+      "Email marketing",
+      "Zapier"
+     ]
+    },
+    {
+     "title": "Marketing Automation Specialist",
+     "company": "Nimbus Ops",
+     "start": "2023-07",
+     "end": "2024-06",
+     "skills": [
+      "GoHighLevel",
+      "ActiveCampaign",
+      "Twilio"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Make",
+    "HubSpot"
+   ],
+   "languages": [
+    {
+     "name": "Arabic",
+     "level": "native"
+    },
+    {
+     "name": "French",
+     "level": "fluent"
+    },
+    {
+     "name": "English",
+     "level": "fluent"
+    }
+   ],
+   "education": "B.Com. Commerce",
+   "availability": "Immediately",
+   "rate": 15,
+   "summary": "Remote automation engineer, 7 years of work experience in total, mostly with US and European clients. Based in Beirut, Lebanon; happy to work US hours."
+  },
+  {
+   "id": "P02",
+   "name": "Rania Khoury",
+   "email": "rania.khoury@proton.me",
+   "phone": "+961 668 181 575",
+   "city": "Jounieh",
+   "country": "Lebanon",
+   "family": "ghl",
+   "linkedin": "linkedin.com/in/rania-khoury-654",
+   "cv_date": "2025-05",
+   "jobs": [
+    {
+     "title": "Marketing Automation Specialist",
+     "company": "AutomateHQ",
+     "start": "2023-05",
+     "end": "present",
+     "skills": [
+      "GoHighLevel",
+      "HubSpot",
+      "Email marketing"
+     ]
+    },
+    {
+     "title": "Automation Engineer",
+     "company": "AutomateHQ",
+     "start": "2022-07",
+     "end": "2023-05",
+     "skills": [
+      "HubSpot"
+     ]
+    },
+    {
+     "title": "Virtual Assistant (Marketing)",
+     "company": "LeadLoop Media",
+     "start": "2021-02",
+     "end": "2023-10",
+     "skills": [
+      "Zapier",
+      "Email marketing"
+     ]
+    },
+    {
+     "title": "Marketing Automation Specialist",
+     "company": "Clickstack Digital",
+     "start": "2017-04",
+     "end": "2021-02",
+     "skills": [
+      "Email marketing",
+      "WordPress",
+      "ActiveCampaign",
+      "Twilio"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Make",
+    "ClickFunnels"
+   ],
+   "languages": [
+    {
+     "name": "Arabic",
+     "level": "native"
+    },
+    {
+     "name": "French",
+     "level": "fluent"
+    },
+    {
+     "name": "English",
+     "level": "professional"
+    }
+   ],
+   "education": "B.A. Business Administration",
+   "availability": "1 month notice",
+   "rate": 25,
+   "summary": "Remote marketing automation specialist, 9 years of work experience in total, mostly with US and European clients. Based in Jounieh, Lebanon; happy to work US hours."
+  },
+  {
+   "id": "P03",
+   "name": "Youssef El-Masri",
+   "email": "youssef.elmasri@gmail.com",
+   "phone": "+20 144 272 922",
+   "city": "Cairo",
+   "country": "Egypt",
+   "family": "ghl",
+   "linkedin": "linkedin.com/in/youssef-elmasri-701",
+   "cv_date": "2026-05",
+   "jobs": [
+    {
+     "title": "Virtual Assistant (Marketing)",
+     "company": "Pinnacle Growth Partners",
+     "start": "2023-03",
+     "end": "present",
+     "skills": [
+      "GoHighLevel",
+      "WordPress"
+     ]
+    },
+    {
+     "title": "Automation Engineer",
+     "company": "FunnelForge Agency",
+     "start": "2022-01",
+     "end": "2023-03",
+     "skills": [
+      "GoHighLevel",
+      "ActiveCampaign",
+      "Email marketing",
+      "ClickFunnels",
+      "Make"
+     ]
+    },
+    {
+     "title": "Virtual Assistant (Marketing)",
+     "company": "Nimbus Ops",
+     "start": "2019-05",
+     "end": "2022-01",
+     "skills": [
+      "GoHighLevel",
+      "Webhooks",
+      "Make"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Zapier",
+    "HubSpot"
+   ],
+   "languages": [
+    {
+     "name": "Arabic",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "fluent"
+    }
+   ],
+   "education": "B.Com. Commerce",
+   "availability": "2 weeks notice",
+   "rate": 10,
+   "summary": "Remote virtual assistant (marketing), 7 years of work experience in total, mostly with US and European clients. Based in Cairo, Egypt; happy to work US hours."
+  },
+  {
+   "id": "P04",
+   "name": "Lina Saad",
+   "email": "lina.saad62@proton.me",
+   "phone": "+962 482 829 782",
+   "city": "Amman",
+   "country": "Jordan",
+   "family": "ghl",
+   "linkedin": "linkedin.com/in/lina-saad-337",
+   "cv_date": "2026-06",
+   "jobs": [
+    {
+     "title": "Virtual Assistant (Marketing)",
+     "company": "Nimbus Ops",
+     "start": "2021-06",
+     "end": "present",
+     "skills": [
+      "GoHighLevel",
+      "WordPress",
+      "Twilio",
+      "Email marketing",
+      "Zapier"
+     ]
+    },
+    {
+     "title": "Virtual Assistant (Marketing)",
+     "company": "BrightReach Marketing",
+     "start": "2020-10",
+     "end": "2021-06",
+     "skills": [
+      "GoHighLevel",
+      "Make",
+      "Zapier"
+     ]
+    },
+    {
+     "title": "CRM & Funnel Builder",
+     "company": "SalesPilot Studio",
+     "start": "2023-01",
+     "end": "2023-10",
+     "skills": [
+      "GoHighLevel",
+      "Webhooks",
+      "Zapier"
+     ]
+    },
+    {
+     "title": "CRM & Funnel Builder",
+     "company": "Nimbus Ops",
+     "start": "2022-05",
+     "end": "2023-01",
+     "skills": [
+      "GoHighLevel",
+      "ClickFunnels",
+      "Webhooks",
+      "Email marketing"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "ActiveCampaign"
+   ],
+   "languages": [
+    {
+     "name": "Arabic",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "fluent"
+    }
+   ],
+   "education": "B.A. Communication",
+   "availability": "2 weeks notice",
+   "rate": 35,
+   "summary": "Remote virtual assistant (marketing), 7 years of work experience in total, mostly with US and European clients. Based in Amman, Jordan; happy to work US hours."
+  },
+  {
+   "id": "P05",
+   "name": "Mark Villanueva",
+   "email": "mark.villanueva@hotmail.com",
+   "phone": "+63 893 773 747",
+   "city": "Cebu City",
+   "country": "Philippines",
+   "family": "ghl",
+   "linkedin": "linkedin.com/in/mark-villanueva-411",
+   "cv_date": "2026-02",
+   "jobs": [
+    {
+     "title": "Virtual Assistant (Marketing)",
+     "company": "BrightReach Marketing",
+     "start": "2020-02",
+     "end": "present",
+     "skills": [
+      "GoHighLevel",
+      "Email marketing"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "WordPress"
+   ],
+   "languages": [
+    {
+     "name": "Tagalog",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "native"
+    }
+   ],
+   "education": "B.A. Business Administration",
+   "availability": "2 weeks notice",
+   "rate": 10,
+   "summary": "Remote virtual assistant (marketing), 6 years of work experience in total, mostly with US and European clients. Based in Cebu City, Philippines; happy to work US hours."
+  },
+  {
+   "id": "P06",
+   "name": "Joy Bautista",
+   "email": "joy.bautista63@proton.me",
+   "phone": "+63 942 542 799",
+   "city": "Davao City",
+   "country": "Philippines",
+   "family": "ghl",
+   "linkedin": "linkedin.com/in/joy-bautista-772",
+   "cv_date": "2026-04",
+   "jobs": [
+    {
+     "title": "GoHighLevel Specialist",
+     "company": "FunnelForge Agency",
+     "start": "2022-08",
+     "end": "present",
+     "skills": [
+      "GoHighLevel",
+      "ActiveCampaign",
+      "Kajabi",
+      "HubSpot",
+      "Email marketing"
+     ]
+    },
+    {
+     "title": "Automation Engineer",
+     "company": "FunnelForge Agency",
+     "start": "2018-10",
+     "end": "2022-08",
+     "skills": [
+      "GoHighLevel",
+      "Email marketing"
+     ]
+    },
+    {
+     "title": "CRM & Funnel Builder",
+     "company": "Clickstack Digital",
+     "start": "2016-06",
+     "end": "2018-10",
+     "skills": [
+      "Twilio",
+      "Email marketing"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Make",
+    "WordPress"
+   ],
+   "languages": [
+    {
+     "name": "Tagalog",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "fluent"
+    }
+   ],
+   "education": "B.A. Communication",
+   "availability": "2 weeks notice",
+   "rate": 18,
+   "summary": "Remote gohighlevel specialist, 9 years of work experience in total, mostly with US and European clients. Based in Davao City, Philippines; happy to work US hours."
+  },
+  {
+   "id": "P07",
+   "name": "Carlos Mendoza",
+   "email": "carlos.mendoza42@outlook.com",
+   "phone": "+52 552 414 229",
+   "city": "Guadalajara",
+   "country": "Mexico",
+   "family": "ghl",
+   "linkedin": "linkedin.com/in/carlos-mendoza-399",
+   "cv_date": "2026-08",
+   "jobs": [
+    {
+     "title": "CRM & Funnel Builder",
+     "company": "Pinnacle Growth Partners",
+     "start": "2022-08",
+     "end": "present",
+     "skills": [
+      "GoHighLevel",
+      "ClickFunnels",
+      "Make",
+      "ActiveCampaign",
+      "Email marketing"
+     ]
+    },
+    {
+     "title": "GoHighLevel Specialist",
+     "company": "FunnelForge Agency",
+     "start": "2021-12",
+     "end": "2022-08",
+     "skills": [
+      "GoHighLevel",
+      "ClickFunnels",
+      "Make"
+     ]
+    },
+    {
+     "title": "CRM & Funnel Builder",
+     "company": "Clickstack Digital",
+     "start": "2019-03",
+     "end": "2024-02",
+     "skills": [
+      "GoHighLevel",
+      "Webhooks"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Twilio"
+   ],
+   "languages": [
+    {
+     "name": "Spanish",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "fluent"
+    }
+   ],
+   "education": "B.Sc. Computer Science",
+   "availability": "2 weeks notice",
+   "rate": 25,
+   "summary": "Remote crm & funnel builder, 9 years of work experience in total, mostly with US and European clients. Based in Guadalajara, Mexico; happy to work US hours."
+  },
+  {
+   "id": "P08",
+   "name": "Hira Qureshi",
+   "email": "hira.qureshi17@hotmail.com",
+   "phone": "+92 489 231 607",
+   "city": "Lahore",
+   "country": "Pakistan",
+   "family": "ghl",
+   "linkedin": "linkedin.com/in/hira-qureshi-304",
+   "cv_date": "2025-03",
+   "jobs": [
+    {
+     "title": "CRM & Funnel Builder",
+     "company": "FunnelForge Agency",
+     "start": "2022-10",
+     "end": "present",
+     "skills": [
+      "GoHighLevel",
+      "Make",
+      "ActiveCampaign"
+     ]
+    },
+    {
+     "title": "GoHighLevel Specialist",
+     "company": "SalesPilot Studio",
+     "start": "2022-03",
+     "end": "2022-10",
+     "skills": [
+      "GoHighLevel",
+      "ActiveCampaign"
+     ]
+    },
+    {
+     "title": "GoHighLevel Specialist",
+     "company": "LeadLoop Media",
+     "start": "2018-08",
+     "end": "2022-03",
+     "skills": [
+      "GoHighLevel",
+      "ClickFunnels",
+      "ActiveCampaign"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Email marketing",
+    "WordPress"
+   ],
+   "languages": [
+    {
+     "name": "Urdu",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "fluent"
+    }
+   ],
+   "education": "B.Sc. Marketing",
+   "availability": "Immediately",
+   "rate": 25,
+   "summary": "Marketing automation and funnel builder for US agencies. Based in Lahore, Pakistan; happy to work US hours."
+  },
+  {
+   "id": "P09",
+   "name": "Nadia Fares",
+   "email": "nadia.fares65@yahoo.com",
+   "phone": "+961 349 428 418",
+   "city": "Tripoli",
+   "country": "Lebanon",
+   "family": "ghl",
+   "linkedin": "linkedin.com/in/nadia-fares-192",
+   "cv_date": "2026-08",
+   "jobs": [
+    {
+     "title": "CRM & Funnel Builder",
+     "company": "FunnelForge Agency",
+     "start": "2025-08",
+     "end": "present",
+     "skills": [
+      "GoHighLevel",
+      "Twilio"
+     ]
+    },
+    {
+     "title": "Automation Engineer",
+     "company": "FunnelForge Agency",
+     "start": "2021-09",
+     "end": "2025-08",
+     "skills": [
+      "Twilio",
+      "HubSpot"
+     ]
+    },
+    {
+     "title": "Marketing Automation Specialist",
+     "company": "FunnelForge Agency",
+     "start": "2018-09",
+     "end": "2021-09",
+     "skills": [
+      "Twilio",
+      "Make"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Zapier",
+    "ClickFunnels"
+   ],
+   "languages": [
+    {
+     "name": "Arabic",
+     "level": "native"
+    },
+    {
+     "name": "French",
+     "level": "fluent"
+    },
+    {
+     "name": "English",
+     "level": "professional"
+    }
+   ],
+   "education": "B.Sc. Marketing",
+   "availability": "Immediately",
+   "rate": 20,
+   "summary": "Remote crm & funnel builder, 7 years of work experience in total, mostly with US and European clients. Based in Tripoli, Lebanon; happy to work US hours."
+  },
+  {
+   "id": "P10",
+   "name": "Kevin Otieno",
+   "email": "kevin.otieno59@proton.me",
+   "phone": "+254 950 289 346",
+   "city": "Nairobi",
+   "country": "Kenya",
+   "family": "ghl",
+   "linkedin": "linkedin.com/in/kevin-otieno-843",
+   "cv_date": "2026-12",
+   "jobs": [
+    {
+     "title": "CRM & Funnel Builder",
+     "company": "Pinnacle Growth Partners",
+     "start": "2024-02",
+     "end": "present",
+     "skills": [
+      "GoHighLevel",
+      "Webhooks",
+      "Zapier"
+     ]
+    },
+    {
+     "title": "GoHighLevel Specialist",
+     "company": "SalesPilot Studio",
+     "start": "2023-01",
+     "end": "2024-02",
+     "skills": [
+      "GoHighLevel",
+      "WordPress",
+      "Make"
+     ]
+    },
+    {
+     "title": "Automation Engineer",
+     "company": "BrightReach Marketing",
+     "start": "2022-09",
+     "end": "2023-01",
+     "skills": [
+      "GoHighLevel",
+      "Zapier",
+      "Email marketing"
+     ]
+    },
+    {
+     "title": "Marketing Automation Specialist",
+     "company": "Nimbus Ops",
+     "start": "2021-07",
+     "end": "2022-09",
+     "skills": [
+      "GoHighLevel",
+      "Webhooks",
+      "ActiveCampaign"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "HubSpot"
+   ],
+   "languages": [
+    {
+     "name": "Swahili",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "fluent"
+    }
+   ],
+   "education": "B.Sc. Computer Science",
+   "availability": "1 month notice",
+   "rate": 20,
+   "summary": "Remote crm & funnel builder, 5 years of work experience in total, mostly with US and European clients. Based in Nairobi, Kenya; happy to work US hours."
+  },
+  {
+   "id": "P11",
+   "name": "Sara Mansour",
+   "email": "sara.mansour@hotmail.com",
+   "phone": "+20 517 832 780",
+   "city": "Alexandria",
+   "country": "Egypt",
+   "family": "ghl",
+   "linkedin": "linkedin.com/in/sara-mansour-487",
+   "cv_date": "2026-09",
+   "jobs": [
+    {
+     "title": "Marketing Automation Specialist",
+     "company": "BrightReach Marketing",
+     "start": "2022-01",
+     "end": "present",
+     "skills": [
+      "Make",
+      "Webhooks",
+      "WordPress"
+     ]
+    },
+    {
+     "title": "Virtual Assistant (Marketing)",
+     "company": "Nimbus Ops",
+     "start": "2020-01",
+     "end": "2022-01",
+     "skills": [
+      "Webhooks",
+      "Email marketing"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Zapier"
+   ],
+   "languages": [
+    {
+     "name": "Arabic",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "fluent"
+    }
+   ],
+   "education": "B.A. Communication",
+   "availability": "1 month notice",
+   "rate": 25,
+   "summary": "Remote marketing automation specialist, 6 years of work experience in total, mostly with US and European clients. Based in Alexandria, Egypt; happy to work US hours."
+  },
+  {
+   "id": "P12",
+   "name": "Valentina Rojas",
+   "email": "valentina.rojas@gmail.com",
+   "phone": "+57 741 914 871",
+   "city": "Medellín",
+   "country": "Colombia",
+   "family": "cs",
+   "linkedin": "linkedin.com/in/valentina-rojas-144",
+   "cv_date": "2025-05",
+   "jobs": [
+    {
+     "title": "Customer Support Specialist",
+     "company": "CloudKitchen POS",
+     "start": "2023-05",
+     "end": "present",
+     "skills": [
+      "Customer Success",
+      "Zendesk",
+      "Onboarding",
+      "Freshdesk",
+      "Gainsight"
+     ]
+    },
+    {
+     "title": "Customer Support Specialist",
+     "company": "Medibook",
+     "start": "2022-12",
+     "end": "2023-05",
+     "skills": [
+      "Customer Success",
+      "Intercom",
+      "HubSpot",
+      "Freshdesk"
+     ]
+    },
+    {
+     "title": "Account Manager",
+     "company": "Tasklane",
+     "start": "2022-06",
+     "end": "2022-12",
+     "skills": [
+      "Customer Success",
+      "Jira",
+      "Gainsight"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Account management",
+    "Salesforce"
+   ],
+   "languages": [
+    {
+     "name": "Spanish",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "professional"
+    }
+   ],
+   "education": "B.Com. Commerce",
+   "availability": "2 weeks notice",
+   "rate": 20,
+   "summary": "Remote customer support specialist, 2 years of work experience in total, mostly with US and European clients. Based in Medellín, Colombia; happy to work US hours."
+  },
+  {
+   "id": "P13",
+   "name": "Diego Herrera",
+   "email": "diego.herrera@gmail.com",
+   "phone": "+57 182 898 346",
+   "city": "Bogotá",
+   "country": "Colombia",
+   "family": "cs",
+   "linkedin": "linkedin.com/in/diego-herrera-633",
+   "cv_date": "2026-01",
+   "jobs": [
+    {
+     "title": "Support Team Lead",
+     "company": "Helpora",
+     "start": "2025-01",
+     "end": "present",
+     "skills": [
+      "Customer Success",
+      "HubSpot",
+      "Onboarding",
+      "Salesforce",
+      "Freshdesk"
+     ]
+    },
+    {
+     "title": "Customer Success Manager",
+     "company": "RouteIQ",
+     "start": "2023-09",
+     "end": "2025-01",
+     "skills": [
+      "Customer Success",
+      "HubSpot"
+     ]
+    },
+    {
+     "title": "Account Manager",
+     "company": "Helpora",
+     "start": "2021-05",
+     "end": "2023-09",
+     "skills": [
+      "Customer Success",
+      "HubSpot",
+      "Jira"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Intercom",
+    "Account management"
+   ],
+   "languages": [
+    {
+     "name": "Spanish",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "fluent"
+    }
+   ],
+   "education": "Diploma in Accounting",
+   "availability": "Immediately",
+   "rate": 30,
+   "summary": "Remote support team lead, 4 years of work experience in total, mostly with US and European clients. Based in Bogotá, Colombia; happy to work US hours."
+  },
+  {
+   "id": "P14",
+   "name": "Camila Torres",
+   "email": "camila.torres@yahoo.com",
+   "phone": "+54 765 932 326",
+   "city": "Córdoba",
+   "country": "Argentina",
+   "family": "cs",
+   "linkedin": "linkedin.com/in/camila-torres-844",
+   "cv_date": "2026-07",
+   "jobs": [
+    {
+     "title": "Onboarding Specialist",
+     "company": "RouteIQ",
+     "start": "2025-10",
+     "end": "present",
+     "skills": [
+      "Customer Success",
+      "Salesforce",
+      "HubSpot"
+     ]
+    },
+    {
+     "title": "Onboarding Specialist",
+     "company": "RouteIQ",
+     "start": "2025-07",
+     "end": "2025-10",
+     "skills": [
+      "Customer Success",
+      "Salesforce"
+     ]
+    },
+    {
+     "title": "Customer Success Manager",
+     "company": "Medibook",
+     "start": "2023-07",
+     "end": "2025-07",
+     "skills": [
+      "Customer Success",
+      "Intercom",
+      "Account management",
+      "Gainsight",
+      "HubSpot"
+     ]
+    },
+    {
+     "title": "Customer Support Specialist",
+     "company": "CloudKitchen POS",
+     "start": "2022-09",
+     "end": "2023-07",
+     "skills": [
+      "Customer Success",
+      "Salesforce",
+      "Intercom"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Jira",
+    "Onboarding"
+   ],
+   "languages": [
+    {
+     "name": "Spanish",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "professional"
+    }
+   ],
+   "education": "B.Com. Commerce",
+   "availability": "Immediately",
+   "rate": 15,
+   "summary": "Remote onboarding specialist, 3 years of work experience in total, mostly with US and European clients. Based in Córdoba, Argentina; happy to work US hours."
+  },
+  {
+   "id": "P15",
+   "name": "Mateo Fernández",
+   "email": "mateo.fernandez@gmail.com",
+   "phone": "+54 676 721 465",
+   "city": "Buenos Aires",
+   "country": "Argentina",
+   "family": "cs",
+   "linkedin": "linkedin.com/in/mateo-fernandez-724",
+   "cv_date": "2026-01",
+   "jobs": [
+    {
+     "title": "Onboarding Specialist",
+     "company": "Tasklane",
+     "start": "2019-12",
+     "end": "present",
+     "skills": [
+      "Customer Success",
+      "HubSpot",
+      "Intercom"
+     ]
+    },
+    {
+     "title": "Account Manager",
+     "company": "CloudKitchen POS",
+     "start": "2018-11",
+     "end": "2019-12",
+     "skills": [
+      "Customer Success",
+      "Onboarding",
+      "Jira"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Gainsight",
+    "Freshdesk"
+   ],
+   "languages": [
+    {
+     "name": "Spanish",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "professional"
+    }
+   ],
+   "education": "B.A. English Literature",
+   "availability": "1 month notice",
+   "rate": 25,
+   "summary": "Remote onboarding specialist, 7 years of work experience in total, mostly with US and European clients. Based in Buenos Aires, Argentina; happy to work US hours."
+  },
+  {
+   "id": "P16",
+   "name": "Lucía Ramírez",
+   "email": "lucia.ramirez91@gmail.com",
+   "phone": "+52 924 678 799",
+   "city": "Monterrey",
+   "country": "Mexico",
+   "family": "cs",
+   "linkedin": "linkedin.com/in/lucia-ramirez-638",
+   "cv_date": "2026-05",
+   "jobs": [
+    {
+     "title": "Customer Success Manager",
+     "company": "Helpora",
+     "start": "2024-05",
+     "end": "present",
+     "skills": [
+      "Customer Success",
+      "Salesforce",
+      "Freshdesk",
+      "Jira",
+      "Gainsight",
+      "Zendesk"
+     ]
+    },
+    {
+     "title": "Support Team Lead",
+     "company": "Helpora",
+     "start": "2022-08",
+     "end": "2024-05",
+     "skills": [
+      "Customer Success",
+      "Gainsight",
+      "Account management",
+      "Onboarding"
+     ]
+    },
+    {
+     "title": "Customer Success Manager",
+     "company": "RouteIQ",
+     "start": "2018-04",
+     "end": "2022-08",
+     "skills": [
+      "Customer Success",
+      "Account management",
+      "Zendesk"
+     ]
+    },
+    {
+     "title": "Customer Success Manager",
+     "company": "Ledgerly",
+     "start": "2016-12",
+     "end": "2018-04",
+     "skills": [
+      "Customer Success",
+      "Onboarding",
+      "Freshdesk",
+      "Salesforce",
+      "Account management"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Intercom",
+    "HubSpot"
+   ],
+   "languages": [
+    {
+     "name": "Spanish",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "professional"
+    }
+   ],
+   "education": "B.Com. Commerce",
+   "availability": "Immediately",
+   "rate": 25,
+   "summary": "Remote customer success manager, 9 years of work experience in total, mostly with US and European clients. Based in Monterrey, Mexico; happy to work US hours."
+  },
+  {
+   "id": "P17",
+   "name": "Andrea Castillo",
+   "email": "andrea.castillo@yahoo.com",
+   "phone": "+51 913 907 744",
+   "city": "Lima",
+   "country": "Peru",
+   "family": "cs",
+   "linkedin": "linkedin.com/in/andrea-castillo-989",
+   "cv_date": "2026-09",
+   "jobs": [
+    {
+     "title": "Onboarding Specialist",
+     "company": "RouteIQ",
+     "start": "2026-04",
+     "end": "present",
+     "skills": [
+      "Customer Success",
+      "Jira",
+      "Account management"
+     ]
+    },
+    {
+     "title": "Customer Support Specialist",
+     "company": "CloudKitchen POS",
+     "start": "2024-08",
+     "end": "2026-04",
+     "skills": [
+      "Customer Success",
+      "Salesforce",
+      "Onboarding"
+     ]
+    },
+    {
+     "title": "Customer Support Specialist",
+     "company": "Tasklane",
+     "start": "2024-05",
+     "end": "2024-08",
+     "skills": [
+      "Customer Success",
+      "Freshdesk",
+      "Account management",
+      "Salesforce"
+     ]
+    },
+    {
+     "title": "Customer Success Manager",
+     "company": "Medibook",
+     "start": "2023-10",
+     "end": "2024-05",
+     "skills": [
+      "Customer Success",
+      "Onboarding"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Gainsight",
+    "Intercom"
+   ],
+   "languages": [
+    {
+     "name": "Spanish",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "fluent"
+    }
+   ],
+   "education": "B.Sc. Marketing",
+   "availability": "2 weeks notice",
+   "rate": 30,
+   "summary": "Remote onboarding specialist, 2 years of work experience in total, mostly with US and European clients. Based in Lima, Peru; happy to work US hours."
+  },
+  {
+   "id": "P18",
+   "name": "Patricia Gomes",
+   "email": "patricia.gomes@gmail.com",
+   "phone": "+55 660 476 964",
+   "city": "Curitiba",
+   "country": "Brazil",
+   "family": "cs",
+   "linkedin": "linkedin.com/in/patricia-gomes-106",
+   "cv_date": "2025-08",
+   "jobs": [
+    {
+     "title": "Account Manager",
+     "company": "Payflow",
+     "start": "2020-12",
+     "end": "present",
+     "skills": [
+      "Customer Success",
+      "Jira"
+     ]
+    },
+    {
+     "title": "Support Team Lead",
+     "company": "Ledgerly",
+     "start": "2020-01",
+     "end": "2020-12",
+     "skills": [
+      "Customer Success",
+      "Account management",
+      "Intercom",
+      "Jira"
+     ]
+    },
+    {
+     "title": "Onboarding Specialist",
+     "company": "Ledgerly",
+     "start": "2019-07",
+     "end": "2020-01",
+     "skills": [
+      "Customer Success",
+      "HubSpot",
+      "Account management"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Zendesk",
+    "Freshdesk"
+   ],
+   "languages": [
+    {
+     "name": "Portuguese",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "fluent"
+    }
+   ],
+   "education": "B.Com. Commerce",
+   "availability": "1 month notice",
+   "rate": 25,
+   "summary": "Remote account manager, 6 years of work experience in total, mostly with US and European clients. Based in Curitiba, Brazil; happy to work US hours."
+  },
+  {
+   "id": "P19",
+   "name": "Grace Mwangi",
+   "email": "grace.mwangi@outlook.com",
+   "phone": "+254 909 369 365",
+   "city": "Mombasa",
+   "country": "Kenya",
+   "family": "cs",
+   "linkedin": "linkedin.com/in/grace-mwangi-548",
+   "cv_date": "2026-06",
+   "jobs": [
+    {
+     "title": "Onboarding Specialist",
+     "company": "Payflow",
+     "start": "2025-08",
+     "end": "present",
+     "skills": [
+      "Customer Success",
+      "Intercom",
+      "Salesforce",
+      "Zendesk"
+     ]
+    },
+    {
+     "title": "Customer Support Specialist",
+     "company": "Ledgerly",
+     "start": "2020-03",
+     "end": "2025-08",
+     "skills": [
+      "Customer Success",
+      "Onboarding",
+      "HubSpot",
+      "Freshdesk"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Account management",
+    "Gainsight"
+   ],
+   "languages": [
+    {
+     "name": "Swahili",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "professional"
+    }
+   ],
+   "education": "B.A. English Literature",
+   "availability": "Immediately",
+   "rate": 15,
+   "summary": "Remote onboarding specialist, 6 years of work experience in total, mostly with US and European clients. Based in Mombasa, Kenya; happy to work US hours."
+  },
+  {
+   "id": "P20",
+   "name": "Paolo Reyes",
+   "email": "paolo.reyes45@outlook.com",
+   "phone": "+63 171 469 772",
+   "city": "Manila",
+   "country": "Philippines",
+   "family": "cs",
+   "linkedin": "linkedin.com/in/paolo-reyes-630",
+   "cv_date": "2026-09",
+   "jobs": [
+    {
+     "title": "Onboarding Specialist",
+     "company": "CloudKitchen POS",
+     "start": "2023-09",
+     "end": "present",
+     "skills": [
+      "Customer Success",
+      "Account management",
+      "HubSpot",
+      "Zendesk"
+     ]
+    },
+    {
+     "title": "Customer Success Manager",
+     "company": "Helpora",
+     "start": "2022-03",
+     "end": "2023-09",
+     "skills": [
+      "Customer Success",
+      "Zendesk",
+      "Jira",
+      "Gainsight"
+     ]
+    },
+    {
+     "title": "Account Manager",
+     "company": "RouteIQ",
+     "start": "2019-02",
+     "end": "2022-03",
+     "skills": [
+      "Customer Success",
+      "Jira",
+      "Salesforce",
+      "Freshdesk",
+      "Onboarding"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Intercom"
+   ],
+   "languages": [
+    {
+     "name": "Tagalog",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "professional"
+    },
+    {
+     "name": "Spanish",
+     "level": "basic"
+    }
+   ],
+   "education": "Diploma in Accounting",
+   "availability": "2 weeks notice",
+   "rate": 25,
+   "summary": "Remote onboarding specialist, 7 years of work experience in total, mostly with US and European clients. Based in Manila, Philippines; happy to work US hours."
+  },
+  {
+   "id": "P21",
+   "name": "Chloé Abi Nader",
+   "email": "chloe.nader47@gmail.com",
+   "phone": "+961 835 936 957",
+   "city": "Beirut",
+   "country": "Lebanon",
+   "family": "cs",
+   "linkedin": "linkedin.com/in/chloe-nader-304",
+   "cv_date": "2025-02",
+   "jobs": [
+    {
+     "title": "Customer Success Manager",
+     "company": "Shipwise",
+     "start": "2024-08",
+     "end": "present",
+     "skills": [
+      "Customer Success",
+      "Account management",
+      "Gainsight",
+      "Zendesk"
+     ]
+    },
+    {
+     "title": "Customer Support Specialist",
+     "company": "Medibook",
+     "start": "2023-01",
+     "end": "2024-08",
+     "skills": [
+      "Customer Success",
+      "Account management",
+      "Intercom"
+     ]
+    },
+    {
+     "title": "Account Manager",
+     "company": "Ledgerly",
+     "start": "2022-03",
+     "end": "2023-01",
+     "skills": [
+      "Customer Success",
+      "Zendesk",
+      "Salesforce"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Onboarding",
+    "Jira"
+   ],
+   "languages": [
+    {
+     "name": "Arabic",
+     "level": "native"
+    },
+    {
+     "name": "French",
+     "level": "fluent"
+    },
+    {
+     "name": "English",
+     "level": "professional"
+    }
+   ],
+   "education": "B.Sc. Marketing",
+   "availability": "1 month notice",
+   "rate": 30,
+   "summary": "Remote customer success manager, 2 years of work experience in total, mostly with US and European clients. Based in Beirut, Lebanon; happy to work US hours."
+  },
+  {
+   "id": "P22",
+   "name": "Ahmed Tawfik",
+   "email": "ahmed.tawfik@proton.me",
+   "phone": "+20 632 425 343",
+   "city": "Giza",
+   "country": "Egypt",
+   "family": "cs",
+   "linkedin": "linkedin.com/in/ahmed-tawfik-875",
+   "cv_date": "2026-10",
+   "jobs": [
+    {
+     "title": "Account Manager",
+     "company": "Tasklane",
+     "start": "2024-10",
+     "end": "present",
+     "skills": [
+      "Customer Success",
+      "Freshdesk",
+      "Account management",
+      "Intercom"
+     ]
+    },
+    {
+     "title": "Onboarding Specialist",
+     "company": "Payflow",
+     "start": "2024-07",
+     "end": "2024-10",
+     "skills": [
+      "Customer Success",
+      "Freshdesk"
+     ]
+    },
+    {
+     "title": "Onboarding Specialist",
+     "company": "Payflow",
+     "start": "2020-10",
+     "end": "2024-07",
+     "skills": [
+      "Customer Success",
+      "HubSpot",
+      "Intercom"
+     ]
+    },
+    {
+     "title": "Customer Success Manager",
+     "company": "Shipwise",
+     "start": "2019-06",
+     "end": "2020-10",
+     "skills": [
+      "Customer Success",
+      "Freshdesk",
+      "Salesforce"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Jira",
+    "Onboarding"
+   ],
+   "languages": [
+    {
+     "name": "Arabic",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "fluent"
+    }
+   ],
+   "education": "Diploma in Accounting",
+   "availability": "2 weeks notice",
+   "rate": 30,
+   "summary": "Remote account manager, 7 years of work experience in total, mostly with US and European clients. Based in Giza, Egypt; happy to work US hours."
+  },
+  {
+   "id": "P23",
+   "name": "Piotr Nowak",
+   "email": "piotr.nowak@hotmail.com",
+   "phone": "+48 290 392 174",
+   "city": "Kraków",
+   "country": "Poland",
+   "family": "dev",
+   "linkedin": "linkedin.com/in/piotr-nowak-920",
+   "cv_date": "2025-10",
+   "jobs": [
+    {
+     "title": "Frontend Developer",
+     "company": "Greenline Tech",
+     "start": "2021-02",
+     "end": "present",
+     "skills": [
+      "Python",
+      "Laravel",
+      "Next.js",
+      "React",
+      "Node.js"
+     ]
+    },
+    {
+     "title": "Full-Stack Developer",
+     "company": "Orbital Devs",
+     "start": "2020-08",
+     "end": "2021-02",
+     "skills": [
+      "Node.js",
+      "AWS"
+     ]
+    },
+    {
+     "title": "Frontend Developer",
+     "company": "Bytebridge Labs",
+     "start": "2022-08",
+     "end": "2023-07",
+     "skills": [
+      "Laravel",
+      "Docker",
+      "MongoDB",
+      "TypeScript"
+     ]
+    },
+    {
+     "title": "Full-Stack Developer",
+     "company": "Kodex Software",
+     "start": "2019-06",
+     "end": "2022-08",
+     "skills": [
+      "Next.js",
+      "Python"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "React",
+    "Vue.js"
+   ],
+   "languages": [
+    {
+     "name": "Polish",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "fluent"
+    }
+   ],
+   "education": "B.Com. Commerce",
+   "availability": "2 weeks notice",
+   "rate": 18,
+   "summary": "Remote frontend developer, 9 years of work experience in total, mostly with US and European clients. Based in Kraków, Poland; happy to work US hours."
+  },
+  {
+   "id": "P24",
+   "name": "Agnieszka Wiśniewska",
+   "email": "agnieszka.wisniewska@yahoo.com",
+   "phone": "+48 213 905 505",
+   "city": "Wrocław",
+   "country": "Poland",
+   "family": "dev",
+   "linkedin": "linkedin.com/in/agnieszka-wisniewska-211",
+   "cv_date": "2026-11",
+   "jobs": [
+    {
+     "title": "Full-Stack Developer",
+     "company": "Orbital Devs",
+     "start": "2025-05",
+     "end": "present",
+     "skills": [
+      "React",
+      "Python"
+     ]
+    },
+    {
+     "title": "Backend Developer",
+     "company": "Stackfold",
+     "start": "2025-01",
+     "end": "2025-05",
+     "skills": [
+      "MongoDB",
+      "PostgreSQL",
+      "Laravel",
+      "React"
+     ]
+    },
+    {
+     "title": "Backend Developer",
+     "company": "Bytebridge Labs",
+     "start": "2023-12",
+     "end": "2025-01",
+     "skills": [
+      "Laravel"
+     ]
+    },
+    {
+     "title": "Frontend Developer",
+     "company": "Kodex Software",
+     "start": "2020-04",
+     "end": "2023-12",
+     "skills": [
+      "Python",
+      "Next.js",
+      "PostgreSQL"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Django",
+    "PHP"
+   ],
+   "languages": [
+    {
+     "name": "Polish",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "fluent"
+    }
+   ],
+   "education": "B.Com. Commerce",
+   "availability": "2 weeks notice",
+   "rate": 8,
+   "summary": "Remote full-stack developer, 6 years of work experience in total, mostly with US and European clients. Based in Wrocław, Poland; happy to work US hours."
+  },
+  {
+   "id": "P25",
+   "name": "Rafael Souza",
+   "email": "rafael.souza78@gmail.com",
+   "phone": "+55 331 400 398",
+   "city": "São Paulo",
+   "country": "Brazil",
+   "family": "dev",
+   "linkedin": "linkedin.com/in/rafael-souza-134",
+   "cv_date": "2026-05",
+   "jobs": [
+    {
+     "title": "Junior Web Developer",
+     "company": "Parcelpath",
+     "start": "2021-10",
+     "end": "present",
+     "skills": [
+      "GraphQL",
+      "Docker",
+      "Python"
+     ]
+    },
+    {
+     "title": "Junior Web Developer",
+     "company": "Bytebridge Labs",
+     "start": "2019-09",
+     "end": "2021-10",
+     "skills": [
+      "GraphQL",
+      "Laravel",
+      "Django"
+     ]
+    },
+    {
+     "title": "Software Engineer",
+     "company": "Greenline Tech",
+     "start": "2019-01",
+     "end": "2019-09",
+     "skills": [
+      "Python",
+      "React",
+      "MongoDB",
+      "Laravel"
+     ]
+    },
+    {
+     "title": "Junior Web Developer",
+     "company": "Orbital Devs",
+     "start": "2017-10",
+     "end": "2019-01",
+     "skills": [
+      "Vue.js",
+      "PostgreSQL",
+      "Docker"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Node.js",
+    "TypeScript"
+   ],
+   "languages": [
+    {
+     "name": "Portuguese",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "fluent"
+    },
+    {
+     "name": "Spanish",
+     "level": "professional"
+    }
+   ],
+   "education": "B.A. Communication",
+   "availability": "1 month notice",
+   "rate": 15,
+   "summary": "Remote junior web developer, 8 years of work experience in total, mostly with US and European clients. Based in São Paulo, Brazil; happy to work US hours."
+  },
+  {
+   "id": "P26",
+   "name": "Santiago López",
+   "email": "santiago.lópez53@yahoo.com",
+   "phone": "+54 517 629 537",
+   "city": "Rosario",
+   "country": "Argentina",
+   "family": "dev",
+   "linkedin": "linkedin.com/in/santiago-lópez-243",
+   "cv_date": "2026-11",
+   "jobs": [
+    {
+     "title": "Frontend Developer",
+     "company": "Northwind Apps",
+     "start": "2022-03",
+     "end": "present",
+     "skills": [
+      "Docker",
+      "React",
+      "Node.js"
+     ]
+    },
+    {
+     "title": "Backend Developer",
+     "company": "Kodex Software",
+     "start": "2021-09",
+     "end": "2022-03",
+     "skills": [
+      "Node.js",
+      "MongoDB",
+      "React"
+     ]
+    },
+    {
+     "title": "Junior Web Developer",
+     "company": "Orbital Devs",
+     "start": "2023-06",
+     "end": "2024-06",
+     "skills": [
+      "PHP",
+      "React",
+      "PostgreSQL",
+      "MongoDB"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Django",
+    "AWS"
+   ],
+   "languages": [
+    {
+     "name": "Spanish",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "fluent"
+    }
+   ],
+   "education": "B.Sc. Computer Science",
+   "availability": "2 weeks notice",
+   "rate": 20,
+   "summary": "Remote frontend developer, 6 years of work experience in total, mostly with US and European clients. Based in Rosario, Argentina; happy to work US hours."
+  },
+  {
+   "id": "P27",
+   "name": "Karim Nassar",
+   "email": "karim.nassar95@proton.me",
+   "phone": "+961 697 178 358",
+   "city": "Beirut",
+   "country": "Lebanon",
+   "family": "dev",
+   "linkedin": "linkedin.com/in/karim-nassar-344",
+   "cv_date": "2026-01",
+   "jobs": [
+    {
+     "title": "Junior Web Developer",
+     "company": "Stackfold",
+     "start": "2023-07",
+     "end": "present",
+     "skills": [
+      "React",
+      "AWS",
+      "Python",
+      "Node.js"
+     ]
+    },
+    {
+     "title": "Frontend Developer",
+     "company": "Stackfold",
+     "start": "2016-05",
+     "end": "2023-07",
+     "skills": [
+      "Vue.js",
+      "PostgreSQL",
+      "Laravel"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "TypeScript",
+    "Django"
+   ],
+   "languages": [
+    {
+     "name": "Arabic",
+     "level": "native"
+    },
+    {
+     "name": "French",
+     "level": "fluent"
+    },
+    {
+     "name": "English",
+     "level": "fluent"
+    }
+   ],
+   "education": "B.A. English Literature",
+   "availability": "1 month notice",
+   "rate": 20,
+   "summary": "Remote junior web developer, 9 years of work experience in total, mostly with US and European clients. Based in Beirut, Lebanon; happy to work US hours."
+  },
+  {
+   "id": "P28",
+   "name": "Ali Raza",
+   "email": "ali.raza@yahoo.com",
+   "phone": "+92 890 209 423",
+   "city": "Karachi",
+   "country": "Pakistan",
+   "family": "dev",
+   "linkedin": "linkedin.com/in/ali-raza-931",
+   "cv_date": "2024-05",
+   "jobs": [
+    {
+     "title": "Junior Web Developer",
+     "company": "Kodex Software",
+     "start": "2022-05",
+     "end": "present",
+     "skills": [
+      "React",
+      "PHP"
+     ]
+    },
+    {
+     "title": "Intern",
+     "company": "Greenline Tech",
+     "start": "2021-09",
+     "end": "2022-04",
+     "skills": [
+      "PHP",
+      "Laravel"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "PostgreSQL",
+    "Django"
+   ],
+   "languages": [
+    {
+     "name": "Urdu",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "professional"
+    }
+   ],
+   "education": "B.Sc. Computer Science",
+   "availability": "2 weeks notice",
+   "rate": 12,
+   "summary": "Junior web developer (React, PHP, Laravel), about 2.5 years of work experience. Based in Karachi, Pakistan; happy to work US hours."
+  },
+  {
+   "id": "P29",
+   "name": "Arjun Mehta",
+   "email": "arjun.mehta@gmail.com",
+   "phone": "+91 650 522 590",
+   "city": "Pune",
+   "country": "India",
+   "family": "dev",
+   "linkedin": "linkedin.com/in/arjun-mehta-306",
+   "cv_date": "2025-07",
+   "jobs": [
+    {
+     "title": "Frontend Developer",
+     "company": "Northwind Apps",
+     "start": "2023-06",
+     "end": "present",
+     "skills": [
+      "Docker",
+      "Python",
+      "Django"
+     ]
+    },
+    {
+     "title": "Software Engineer",
+     "company": "Greenline Tech",
+     "start": "2020-07",
+     "end": "2023-06",
+     "skills": [
+      "React",
+      "Django",
+      "PHP"
+     ]
+    },
+    {
+     "title": "Junior Web Developer",
+     "company": "Greenline Tech",
+     "start": "2018-06",
+     "end": "2020-07",
+     "skills": [
+      "Django"
+     ]
+    },
+    {
+     "title": "Junior Web Developer",
+     "company": "Stackfold",
+     "start": "2017-06",
+     "end": "2018-06",
+     "skills": [
+      "MongoDB",
+      "PostgreSQL",
+      "AWS"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Next.js",
+    "Laravel"
+   ],
+   "languages": [
+    {
+     "name": "Hindi",
+     "level": "native"
+    },
+    {
+     "name": "Malayalam",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "fluent"
+    }
+   ],
+   "education": "B.A. Communication",
+   "availability": "2 weeks notice",
+   "rate": 18,
+   "summary": "Remote frontend developer, 8 years of work experience in total, mostly with US and European clients. Based in Pune, India; happy to work US hours."
+  },
+  {
+   "id": "P30",
+   "name": "Miguel Santos",
+   "email": "miguel.santos@outlook.com",
+   "phone": "+63 906 367 225",
+   "city": "Quezon City",
+   "country": "Philippines",
+   "family": "dev",
+   "linkedin": "linkedin.com/in/miguel-santos-925",
+   "cv_date": "2026-02",
+   "jobs": [
+    {
+     "title": "Junior Web Developer",
+     "company": "Bytebridge Labs",
+     "start": "2024-07",
+     "end": "present",
+     "skills": [
+      "MongoDB",
+      "Django",
+      "PHP"
+     ]
+    },
+    {
+     "title": "Junior Web Developer",
+     "company": "Stackfold",
+     "start": "2023-04",
+     "end": "2024-07",
+     "skills": [
+      "Django",
+      "AWS",
+      "PostgreSQL"
+     ]
+    },
+    {
+     "title": "Junior Web Developer",
+     "company": "Greenline Tech",
+     "start": "2022-08",
+     "end": "2023-04",
+     "skills": [
+      "React",
+      "Django",
+      "TypeScript",
+      "MongoDB"
+     ]
+    },
+    {
+     "title": "Full-Stack Developer",
+     "company": "Bytebridge Labs",
+     "start": "2020-12",
+     "end": "2022-08",
+     "skills": [
+      "Next.js",
+      "PostgreSQL",
+      "GraphQL"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Laravel",
+    "Python"
+   ],
+   "languages": [
+    {
+     "name": "Tagalog",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "professional"
+    }
+   ],
+   "education": "Diploma in Accounting",
+   "availability": "Immediately",
+   "rate": 18,
+   "summary": "Remote junior web developer, 5 years of work experience in total, mostly with US and European clients. Based in Quezon City, Philippines; happy to work US hours."
+  },
+  {
+   "id": "P31",
+   "name": "Thabo Nkosi",
+   "email": "thabo.nkosi28@proton.me",
+   "phone": "+27 707 142 359",
+   "city": "Cape Town",
+   "country": "South Africa",
+   "family": "dev",
+   "linkedin": "linkedin.com/in/thabo-nkosi-371",
+   "cv_date": "2026-05",
+   "jobs": [
+    {
+     "title": "Backend Developer",
+     "company": "Bytebridge Labs",
+     "start": "2025-11",
+     "end": "present",
+     "skills": [
+      "MongoDB",
+      "Django",
+      "TypeScript"
+     ]
+    },
+    {
+     "title": "Junior Web Developer",
+     "company": "Orbital Devs",
+     "start": "2025-06",
+     "end": "2025-11",
+     "skills": [
+      "AWS",
+      "Next.js"
+     ]
+    },
+    {
+     "title": "Backend Developer",
+     "company": "Finlo",
+     "start": "2024-12",
+     "end": "2025-06",
+     "skills": [
+      "React",
+      "Vue.js",
+      "Docker"
+     ]
+    },
+    {
+     "title": "Backend Developer",
+     "company": "Parcelpath",
+     "start": "2023-08",
+     "end": "2024-12",
+     "skills": [
+      "Python",
+      "Next.js"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "PostgreSQL",
+    "GraphQL"
+   ],
+   "languages": [
+    {
+     "name": "Zulu",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "native"
+    }
+   ],
+   "education": "B.A. English Literature",
+   "availability": "Immediately",
+   "rate": 8,
+   "summary": "Remote backend developer, 2 years of work experience in total, mostly with US and European clients. Based in Cape Town, South Africa; happy to work US hours."
+  },
+  {
+   "id": "P32",
+   "name": "Dina Barakat",
+   "email": "dina.barakat@yahoo.com",
+   "phone": "+962 817 170 319",
+   "city": "Irbid",
+   "country": "Jordan",
+   "family": "dev",
+   "linkedin": "linkedin.com/in/dina-barakat-725",
+   "cv_date": "2026-03",
+   "jobs": [
+    {
+     "title": "Frontend Developer",
+     "company": "Northwind Apps",
+     "start": "2024-11",
+     "end": "present",
+     "skills": [
+      "Python",
+      "Django"
+     ]
+    },
+    {
+     "title": "Junior Web Developer",
+     "company": "Kodex Software",
+     "start": "2023-05",
+     "end": "2024-11",
+     "skills": [
+      "Docker",
+      "React",
+      "Laravel"
+     ]
+    },
+    {
+     "title": "Junior Web Developer",
+     "company": "Finlo",
+     "start": "2021-12",
+     "end": "2023-05",
+     "skills": [
+      "Python",
+      "GraphQL"
+     ]
+    },
+    {
+     "title": "Frontend Developer",
+     "company": "Greenline Tech",
+     "start": "2020-05",
+     "end": "2021-12",
+     "skills": [
+      "Python",
+      "GraphQL"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "AWS",
+    "MongoDB"
+   ],
+   "languages": [
+    {
+     "name": "Arabic",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "fluent"
+    }
+   ],
+   "education": "B.Com. Commerce",
+   "availability": "2 weeks notice",
+   "rate": 25,
+   "summary": "Remote frontend developer, 5 years of work experience in total, mostly with US and European clients. Based in Irbid, Jordan; happy to work US hours."
+  },
+  {
+   "id": "P33",
+   "name": "Juan Pablo Ortiz",
+   "email": "juan.ortiz@hotmail.com",
+   "phone": "+57 554 984 967",
+   "city": "Cali",
+   "country": "Colombia",
+   "family": "dev",
+   "linkedin": "linkedin.com/in/juan-ortiz-615",
+   "cv_date": "2025-07",
+   "jobs": [
+    {
+     "title": "Backend Developer",
+     "company": "Bytebridge Labs",
+     "start": "2025-02",
+     "end": "present",
+     "skills": [
+      "Next.js",
+      "MongoDB",
+      "AWS",
+      "Vue.js"
+     ]
+    },
+    {
+     "title": "Backend Developer",
+     "company": "Orbital Devs",
+     "start": "2022-12",
+     "end": "2025-02",
+     "skills": [
+      "Django",
+      "MongoDB",
+      "Laravel"
+     ]
+    },
+    {
+     "title": "Backend Developer",
+     "company": "Orbital Devs",
+     "start": "2020-11",
+     "end": "2022-12",
+     "skills": [
+      "Vue.js",
+      "React"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "GraphQL",
+    "PostgreSQL"
+   ],
+   "languages": [
+    {
+     "name": "Spanish",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "fluent"
+    }
+   ],
+   "education": "B.A. Communication",
+   "availability": "Immediately",
+   "rate": 12,
+   "summary": "Remote backend developer, 4 years of work experience in total, mostly with US and European clients. Based in Cali, Colombia; happy to work US hours."
+  },
+  {
+   "id": "P34",
+   "name": "Mariana Silva",
+   "email": "mariana.silva@yahoo.com",
+   "phone": "+55 732 368 196",
+   "city": "Rio de Janeiro",
+   "country": "Brazil",
+   "family": "ads",
+   "linkedin": "linkedin.com/in/mariana-silva-567",
+   "cv_date": "2025-07",
+   "jobs": [
+    {
+     "title": "PPC Specialist",
+     "company": "Pixel & Funnel",
+     "start": "2022-01",
+     "end": "present",
+     "skills": [
+      "Meta Ads",
+      "Looker Studio",
+      "Shopify",
+      "LinkedIn Ads",
+      "Google Ads"
+     ]
+    },
+    {
+     "title": "Paid Media Buyer",
+     "company": "Brandwave",
+     "start": "2019-08",
+     "end": "2022-01",
+     "skills": [
+      "Copywriting",
+      "Meta Ads"
+     ]
+    },
+    {
+     "title": "PPC Specialist",
+     "company": "ScaleCart",
+     "start": "2016-05",
+     "end": "2019-08",
+     "skills": [
+      "TikTok Ads",
+      "Copywriting",
+      "Looker Studio"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Google Analytics",
+    "Google Ads"
+   ],
+   "languages": [
+    {
+     "name": "Portuguese",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "professional"
+    }
+   ],
+   "education": "Diploma in Accounting",
+   "availability": "1 month notice",
+   "rate": 30,
+   "summary": "Remote ppc specialist, 9 years of work experience in total, mostly with US and European clients. Based in Rio de Janeiro, Brazil; happy to work US hours."
+  },
+  {
+   "id": "P35",
+   "name": "Tomás Aguirre",
+   "email": "tomas.aguirre@gmail.com",
+   "phone": "+56 621 180 112",
+   "city": "Santiago",
+   "country": "Chile",
+   "family": "ads",
+   "linkedin": "linkedin.com/in/tomas-aguirre-911",
+   "cv_date": "2025-03",
+   "jobs": [
+    {
+     "title": "Social Media Ads Manager",
+     "company": "Adverta",
+     "start": "2022-08",
+     "end": "present",
+     "skills": [
+      "Shopify",
+      "Meta Ads"
+     ]
+    },
+    {
+     "title": "Social Media Ads Manager",
+     "company": "Brandwave",
+     "start": "2016-03",
+     "end": "2022-08",
+     "skills": [
+      "Shopify",
+      "Looker Studio"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "LinkedIn Ads",
+    "TikTok Ads"
+   ],
+   "languages": [
+    {
+     "name": "Spanish",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "professional"
+    },
+    {
+     "name": "Portuguese",
+     "level": "basic"
+    }
+   ],
+   "education": "B.A. Business Administration",
+   "availability": "2 weeks notice",
+   "rate": 25,
+   "summary": "Remote social media ads manager, 9 years of work experience in total, mostly with US and European clients. Based in Santiago, Chile; happy to work US hours."
+  },
+  {
+   "id": "P36",
+   "name": "Hassan Jaber",
+   "email": "hassan.jaber@yahoo.com",
+   "phone": "+961 136 424 965",
+   "city": "Saida",
+   "country": "Lebanon",
+   "family": "ads",
+   "linkedin": "linkedin.com/in/hassan-jaber-564",
+   "cv_date": "2026-04",
+   "jobs": [
+    {
+     "title": "PPC Specialist",
+     "company": "Clickmint",
+     "start": "2022-12",
+     "end": "present",
+     "skills": [
+      "Copywriting",
+      "TikTok Ads",
+      "Google Ads",
+      "Meta Ads"
+     ]
+    },
+    {
+     "title": "Digital Marketing Specialist",
+     "company": "Pixel & Funnel",
+     "start": "2022-06",
+     "end": "2022-12",
+     "skills": [
+      "Looker Studio",
+      "LinkedIn Ads",
+      "Google Analytics",
+      "Google Ads"
+     ]
+    },
+    {
+     "title": "Digital Marketing Specialist",
+     "company": "Clickmint",
+     "start": "2024-10",
+     "end": "2024-11",
+     "skills": [
+      "Shopify",
+      "Meta Ads",
+      "TikTok Ads"
+     ]
+    },
+    {
+     "title": "Paid Media Buyer",
+     "company": "Pixel & Funnel",
+     "start": "2023-07",
+     "end": "2024-10",
+     "skills": [
+      "Meta Ads",
+      "Looker Studio",
+      "Copywriting"
+     ]
+    }
+   ],
+   "listed_skills": [],
+   "languages": [
+    {
+     "name": "Arabic",
+     "level": "native"
+    },
+    {
+     "name": "French",
+     "level": "fluent"
+    },
+    {
+     "name": "English",
+     "level": "professional"
+    }
+   ],
+   "education": "B.A. Business Administration",
+   "availability": "Immediately",
+   "rate": 10,
+   "summary": "Remote ppc specialist, 5 years of work experience in total, mostly with US and European clients. Based in Saida, Lebanon; happy to work US hours."
+  },
+  {
+   "id": "P37",
+   "name": "Mona Adel",
+   "email": "mona.adel@gmail.com",
+   "phone": "+20 955 270 699",
+   "city": "Cairo",
+   "country": "Egypt",
+   "family": "ads",
+   "linkedin": "linkedin.com/in/mona-adel-967",
+   "cv_date": "2025-09",
+   "jobs": [
+    {
+     "title": "PPC Specialist",
+     "company": "Pixel & Funnel",
+     "start": "2023-12",
+     "end": "present",
+     "skills": [
+      "Meta Ads",
+      "Looker Studio"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Copywriting",
+    "Shopify"
+   ],
+   "languages": [
+    {
+     "name": "Arabic",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "fluent"
+    }
+   ],
+   "education": "B.A. English Literature",
+   "availability": "1 month notice",
+   "rate": 35,
+   "summary": "Remote ppc specialist, 1 years of work experience in total, mostly with US and European clients. Based in Cairo, Egypt; happy to work US hours."
+  },
+  {
+   "id": "P38",
+   "name": "Bilal Ahmed",
+   "email": "bilal.ahmed@hotmail.com",
+   "phone": "+92 316 285 448",
+   "city": "Islamabad",
+   "country": "Pakistan",
+   "family": "ads",
+   "linkedin": "linkedin.com/in/bilal-ahmed-226",
+   "cv_date": "2026-05",
+   "jobs": [
+    {
+     "title": "Performance Marketer",
+     "company": "Clickmint",
+     "start": "2023-09",
+     "end": "present",
+     "skills": [
+      "Google Ads",
+      "TikTok Ads",
+      "Meta Ads"
+     ]
+    },
+    {
+     "title": "Performance Marketer",
+     "company": "ScaleCart",
+     "start": "2019-07",
+     "end": "2023-09",
+     "skills": [
+      "Shopify",
+      "Google Ads",
+      "LinkedIn Ads"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Meta Ads",
+    "Google Analytics"
+   ],
+   "languages": [
+    {
+     "name": "Urdu",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "fluent"
+    }
+   ],
+   "education": "Diploma in Accounting",
+   "availability": "2 weeks notice",
+   "rate": 12,
+   "summary": "Remote performance marketer, 6 years of work experience in total, mostly with US and European clients. Based in Islamabad, Pakistan; happy to work US hours."
+  },
+  {
+   "id": "P39",
+   "name": "Ana Lima",
+   "email": "ana.lima@outlook.com",
+   "phone": "+55 752 734 338",
+   "city": "Belo Horizonte",
+   "country": "Brazil",
+   "family": "ads",
+   "linkedin": "linkedin.com/in/ana-lima-901",
+   "cv_date": "2026-02",
+   "jobs": [
+    {
+     "title": "Paid Media Buyer",
+     "company": "Brandwave",
+     "start": "2024-04",
+     "end": "present",
+     "skills": [
+      "Meta Ads",
+      "Google Analytics"
+     ]
+    },
+    {
+     "title": "Digital Marketing Specialist",
+     "company": "Clickmint",
+     "start": "2022-07",
+     "end": "2024-04",
+     "skills": [
+      "Meta Ads",
+      "TikTok Ads"
+     ]
+    },
+    {
+     "title": "Digital Marketing Specialist",
+     "company": "ScaleCart",
+     "start": "2021-12",
+     "end": "2022-07",
+     "skills": [
+      "LinkedIn Ads",
+      "Google Analytics"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Copywriting",
+    "Looker Studio"
+   ],
+   "languages": [
+    {
+     "name": "Portuguese",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "fluent"
+    }
+   ],
+   "education": "B.A. English Literature",
+   "availability": "1 month notice",
+   "rate": 15,
+   "summary": "Remote paid media buyer, 4 years of work experience in total, mostly with US and European clients. Based in Belo Horizonte, Brazil; happy to work US hours."
+  },
+  {
+   "id": "P40",
+   "name": "Nicole Garcia",
+   "email": "nicole.garcia@hotmail.com",
+   "phone": "+63 592 517 731",
+   "city": "Makati",
+   "country": "Philippines",
+   "family": "ads",
+   "linkedin": "linkedin.com/in/nicole-garcia-453",
+   "cv_date": "2026-05",
+   "jobs": [
+    {
+     "title": "Digital Marketing Specialist",
+     "company": "Pixel & Funnel",
+     "start": "2023-01",
+     "end": "present",
+     "skills": [
+      "Copywriting",
+      "Google Analytics",
+      "Google Ads",
+      "Meta Ads"
+     ]
+    },
+    {
+     "title": "Digital Marketing Specialist",
+     "company": "Brandwave",
+     "start": "2022-07",
+     "end": "2023-01",
+     "skills": [
+      "Copywriting",
+      "Shopify",
+      "LinkedIn Ads",
+      "Looker Studio"
+     ]
+    },
+    {
+     "title": "PPC Specialist",
+     "company": "GrowthGrid",
+     "start": "2017-02",
+     "end": "2023-02",
+     "skills": [
+      "Meta Ads",
+      "Google Ads"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "TikTok Ads"
+   ],
+   "languages": [
+    {
+     "name": "Tagalog",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "professional"
+    }
+   ],
+   "education": "B.Sc. Marketing",
+   "availability": "1 month notice",
+   "rate": 12,
+   "summary": "Remote digital marketing specialist, 9 years of work experience in total, mostly with US and European clients. Based in Makati, Philippines; happy to work US hours."
+  },
+  {
+   "id": "P41",
+   "name": "Sipho Dlamini",
+   "email": "sipho.dlamini@gmail.com",
+   "phone": "+27 343 847 367",
+   "city": "Johannesburg",
+   "country": "South Africa",
+   "family": "ads",
+   "linkedin": "linkedin.com/in/sipho-dlamini-600",
+   "cv_date": "2026-12",
+   "jobs": [
+    {
+     "title": "Digital Marketing Specialist",
+     "company": "GrowthGrid",
+     "start": "2025-05",
+     "end": "present",
+     "skills": [
+      "Copywriting",
+      "Meta Ads",
+      "Looker Studio"
+     ]
+    },
+    {
+     "title": "Social Media Ads Manager",
+     "company": "GrowthGrid",
+     "start": "2016-05",
+     "end": "2025-05",
+     "skills": [
+      "TikTok Ads",
+      "Shopify",
+      "Meta Ads",
+      "Copywriting"
+     ]
+    },
+    {
+     "title": "Performance Marketer",
+     "company": "ScaleCart",
+     "start": "2015-10",
+     "end": "2016-05",
+     "skills": [
+      "TikTok Ads",
+      "LinkedIn Ads",
+      "Google Analytics"
+     ]
+    }
+   ],
+   "listed_skills": [],
+   "languages": [
+    {
+     "name": "Zulu",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "professional"
+    }
+   ],
+   "education": "Diploma in Accounting",
+   "availability": "1 month notice",
+   "rate": 12,
+   "summary": "Remote digital marketing specialist, 11 years of work experience in total, mostly with US and European clients. Based in Johannesburg, South Africa; happy to work US hours."
+  },
+  {
+   "id": "P42",
+   "name": "Valeria Cruz",
+   "email": "valeria.cruz@gmail.com",
+   "phone": "+52 883 125 837",
+   "city": "Puebla",
+   "country": "Mexico",
+   "family": "ads",
+   "linkedin": "linkedin.com/in/valeria-cruz-815",
+   "cv_date": "2026-10",
+   "jobs": [
+    {
+     "title": "Performance Marketer",
+     "company": "GrowthGrid",
+     "start": "2023-02",
+     "end": "present",
+     "skills": [
+      "Looker Studio",
+      "Google Analytics",
+      "TikTok Ads"
+     ]
+    },
+    {
+     "title": "PPC Specialist",
+     "company": "Pixel & Funnel",
+     "start": "2019-04",
+     "end": "2023-02",
+     "skills": [
+      "TikTok Ads",
+      "Shopify",
+      "Google Analytics"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Meta Ads",
+    "Copywriting"
+   ],
+   "languages": [
+    {
+     "name": "Spanish",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "fluent"
+    }
+   ],
+   "education": "B.Com. Commerce",
+   "availability": "2 weeks notice",
+   "rate": 35,
+   "summary": "Remote performance marketer, 7 years of work experience in total, mostly with US and European clients. Based in Puebla, Mexico; happy to work US hours."
+  },
+  {
+   "id": "P43",
+   "name": "Rami Zein",
+   "email": "rami.zein@proton.me",
+   "phone": "+962 517 992 977",
+   "city": "Amman",
+   "country": "Jordan",
+   "family": "ads",
+   "linkedin": "linkedin.com/in/rami-zein-307",
+   "cv_date": "2026-02",
+   "jobs": [
+    {
+     "title": "Paid Media Buyer",
+     "company": "Brandwave",
+     "start": "2023-12",
+     "end": "present",
+     "skills": [
+      "TikTok Ads",
+      "Shopify"
+     ]
+    },
+    {
+     "title": "Social Media Ads Manager",
+     "company": "Pixel & Funnel",
+     "start": "2017-04",
+     "end": "2023-12",
+     "skills": [
+      "Copywriting",
+      "LinkedIn Ads",
+      "Looker Studio",
+      "Google Analytics"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Meta Ads"
+   ],
+   "languages": [
+    {
+     "name": "Arabic",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "fluent"
+    }
+   ],
+   "education": "B.A. Business Administration",
+   "availability": "Immediately",
+   "rate": 8,
+   "summary": "Remote paid media buyer, 8 years of work experience in total, mostly with US and European clients. Based in Amman, Jordan; happy to work US hours."
+  },
+  {
+   "id": "P44",
+   "name": "Maricel Dela Cruz",
+   "email": "maricel.cruz@outlook.com",
+   "phone": "+63 770 227 477",
+   "city": "Iloilo City",
+   "country": "Philippines",
+   "family": "ea",
+   "linkedin": "linkedin.com/in/maricel-cruz-349",
+   "cv_date": "2026-10",
+   "jobs": [
+    {
+     "title": "Office Manager",
+     "company": "Hollis Realty Group",
+     "start": "2022-06",
+     "end": "present",
+     "skills": [
+      "Executive Assistant",
+      "Xero",
+      "Bookkeeping",
+      "QuickBooks Online"
+     ]
+    },
+    {
+     "title": "Office Manager",
+     "company": "Brightside Dental",
+     "start": "2022-01",
+     "end": "2022-06",
+     "skills": [
+      "Executive Assistant",
+      "Clio",
+      "Data entry"
+     ]
+    },
+    {
+     "title": "Executive Assistant",
+     "company": "Kensington Advisors",
+     "start": "2020-02",
+     "end": "2022-01",
+     "skills": [
+      "Executive Assistant",
+      "Bookkeeping",
+      "Calendar management",
+      "QuickBooks Online"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Microsoft Office",
+    "Salesforce"
+   ],
+   "languages": [
+    {
+     "name": "Tagalog",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "native"
+    }
+   ],
+   "education": "B.Sc. Computer Science",
+   "availability": "1 month notice",
+   "rate": 18,
+   "summary": "Remote office manager, 6 years of work experience in total, mostly with US and European clients. Based in Iloilo City, Philippines; happy to work US hours."
+  },
+  {
+   "id": "P45",
+   "name": "Kristine Mae Lopez",
+   "email": "kristine.lopez@outlook.com",
+   "phone": "+63 188 747 934",
+   "city": "Baguio",
+   "country": "Philippines",
+   "family": "ea",
+   "linkedin": "linkedin.com/in/kristine-lopez-351",
+   "cv_date": "2025-08",
+   "jobs": [
+    {
+     "title": "Bookkeeper",
+     "company": "Hollis Realty Group",
+     "start": "2023-08",
+     "end": "present",
+     "skills": [
+      "Executive Assistant",
+      "Microsoft Office",
+      "Xero",
+      "Clio"
+     ]
+    },
+    {
+     "title": "Executive Assistant",
+     "company": "Oakridge Ventures",
+     "start": "2019-01",
+     "end": "2023-08",
+     "skills": [
+      "Executive Assistant",
+      "Bookkeeping",
+      "Salesforce",
+      "Microsoft Office",
+      "Clio"
+     ]
+    },
+    {
+     "title": "Virtual Assistant",
+     "company": "Meridian Consulting",
+     "start": "2015-09",
+     "end": "2019-01",
+     "skills": [
+      "Executive Assistant",
+      "Bookkeeping",
+      "Data entry",
+      "Google Workspace",
+      "Salesforce"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Calendar management"
+   ],
+   "languages": [
+    {
+     "name": "Tagalog",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "professional"
+    }
+   ],
+   "education": "B.A. Business Administration",
+   "availability": "Immediately",
+   "rate": 12,
+   "summary": "Remote bookkeeper, 9 years of work experience in total, mostly with US and European clients. Based in Baguio, Philippines; happy to work US hours."
+  },
+  {
+   "id": "P46",
+   "name": "Fatima Zahra Benali",
+   "email": "fatima.benali@hotmail.com",
+   "phone": "+212 759 916 431",
+   "city": "Casablanca",
+   "country": "Morocco",
+   "family": "ea",
+   "linkedin": "linkedin.com/in/fatima-benali-180",
+   "cv_date": "2026-10",
+   "jobs": [
+    {
+     "title": "Virtual Assistant",
+     "company": "Summit Legal PC",
+     "start": "2026-01",
+     "end": "present",
+     "skills": [
+      "Executive Assistant",
+      "Data entry",
+      "Salesforce"
+     ]
+    },
+    {
+     "title": "Executive Assistant",
+     "company": "Carter & Wells LLP",
+     "start": "2018-05",
+     "end": "2026-01",
+     "skills": [
+      "Executive Assistant",
+      "Clio",
+      "Bookkeeping",
+      "Salesforce"
+     ]
+    },
+    {
+     "title": "Office Manager",
+     "company": "Kensington Advisors",
+     "start": "2017-12",
+     "end": "2018-05",
+     "skills": [
+      "Executive Assistant",
+      "Calendar management",
+      "Clio",
+      "Salesforce"
+     ]
+    },
+    {
+     "title": "Office Manager",
+     "company": "Oakridge Ventures",
+     "start": "2016-12",
+     "end": "2017-12",
+     "skills": [
+      "Executive Assistant",
+      "Xero",
+      "Salesforce",
+      "Data entry"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Google Workspace",
+    "Microsoft Office"
+   ],
+   "languages": [
+    {
+     "name": "Arabic",
+     "level": "native"
+    },
+    {
+     "name": "French",
+     "level": "fluent"
+    },
+    {
+     "name": "English",
+     "level": "fluent"
+    }
+   ],
+   "education": "B.A. Communication",
+   "availability": "Immediately",
+   "rate": 25,
+   "summary": "Remote virtual assistant, 9 years of work experience in total, mostly with US and European clients. Based in Casablanca, Morocco; happy to work US hours."
+  },
+  {
+   "id": "P47",
+   "name": "Layla Hamdan",
+   "email": "layla.hamdan@yahoo.com",
+   "phone": "+961 545 856 483",
+   "city": "Zahle",
+   "country": "Lebanon",
+   "family": "ea",
+   "linkedin": "linkedin.com/in/layla-hamdan-720",
+   "cv_date": "2026-06",
+   "jobs": [
+    {
+     "title": "Virtual Assistant",
+     "company": "Hollis Realty Group",
+     "start": "2023-12",
+     "end": "present",
+     "skills": [
+      "Executive Assistant",
+      "QuickBooks Online",
+      "Clio"
+     ]
+    },
+    {
+     "title": "Bookkeeper",
+     "company": "Meridian Consulting",
+     "start": "2020-12",
+     "end": "2023-12",
+     "skills": [
+      "Executive Assistant",
+      "Clio",
+      "Microsoft Office",
+      "Google Workspace"
+     ]
+    },
+    {
+     "title": "Administrative Assistant",
+     "company": "Oakridge Ventures",
+     "start": "2019-04",
+     "end": "2020-12",
+     "skills": [
+      "Executive Assistant",
+      "QuickBooks Online"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Calendar management",
+    "Data entry"
+   ],
+   "languages": [
+    {
+     "name": "Arabic",
+     "level": "native"
+    },
+    {
+     "name": "French",
+     "level": "fluent"
+    },
+    {
+     "name": "English",
+     "level": "professional"
+    }
+   ],
+   "education": "Diploma in Accounting",
+   "availability": "Immediately",
+   "rate": 20,
+   "summary": "Remote virtual assistant, 7 years of work experience in total, mostly with US and European clients. Based in Zahle, Lebanon; happy to work US hours."
+  },
+  {
+   "id": "P48",
+   "name": "Noura Saleh",
+   "email": "noura.saleh@outlook.com",
+   "phone": "+962 594 659 577",
+   "city": "Zarqa",
+   "country": "Jordan",
+   "family": "ea",
+   "linkedin": "linkedin.com/in/noura-saleh-817",
+   "cv_date": "2025-07",
+   "jobs": [
+    {
+     "title": "Executive Assistant",
+     "company": "Kensington Advisors",
+     "start": "2024-03",
+     "end": "present",
+     "skills": [
+      "Executive Assistant",
+      "Bookkeeping",
+      "Clio",
+      "Microsoft Office"
+     ]
+    },
+    {
+     "title": "Bookkeeper",
+     "company": "Brightside Dental",
+     "start": "2021-12",
+     "end": "2024-03",
+     "skills": [
+      "Executive Assistant",
+      "Data entry",
+      "Salesforce",
+      "Xero"
+     ]
+    },
+    {
+     "title": "Office Manager",
+     "company": "Carter & Wells LLP",
+     "start": "2020-02",
+     "end": "2021-12",
+     "skills": [
+      "Executive Assistant",
+      "Clio",
+      "Calendar management",
+      "Salesforce"
+     ]
+    },
+    {
+     "title": "Office Manager",
+     "company": "Summit Legal PC",
+     "start": "2017-05",
+     "end": "2020-02",
+     "skills": [
+      "Executive Assistant",
+      "Salesforce",
+      "Bookkeeping"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Google Workspace"
+   ],
+   "languages": [
+    {
+     "name": "Arabic",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "professional"
+    }
+   ],
+   "education": "B.Com. Commerce",
+   "availability": "1 month notice",
+   "rate": 35,
+   "summary": "Remote executive assistant, 8 years of work experience in total, mostly with US and European clients. Based in Zarqa, Jordan; happy to work US hours."
+  },
+  {
+   "id": "P49",
+   "name": "Gabriela Morales",
+   "email": "gabriela.morales@gmail.com",
+   "phone": "+52 976 801 679",
+   "city": "Mérida",
+   "country": "Mexico",
+   "family": "ea",
+   "linkedin": "linkedin.com/in/gabriela-morales-423",
+   "cv_date": "2026-02",
+   "jobs": [
+    {
+     "title": "Office Manager",
+     "company": "Kensington Advisors",
+     "start": "2023-08",
+     "end": "present",
+     "skills": [
+      "Executive Assistant",
+      "Clio",
+      "Microsoft Office",
+      "Data entry",
+      "Bookkeeping",
+      "QuickBooks Online"
+     ]
+    },
+    {
+     "title": "Virtual Assistant",
+     "company": "Carter & Wells LLP",
+     "start": "2023-02",
+     "end": "2023-08",
+     "skills": [
+      "Executive Assistant",
+      "QuickBooks Online",
+      "Xero",
+      "Bookkeeping",
+      "Data entry"
+     ]
+    },
+    {
+     "title": "Administrative Assistant",
+     "company": "Summit Legal PC",
+     "start": "2023-08",
+     "end": "2024-02",
+     "skills": [
+      "Executive Assistant",
+      "Salesforce"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Google Workspace",
+    "Calendar management"
+   ],
+   "languages": [
+    {
+     "name": "Spanish",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "fluent"
+    }
+   ],
+   "education": "B.Com. Commerce",
+   "availability": "Immediately",
+   "rate": 20,
+   "summary": "Remote office manager, 3 years of work experience in total, mostly with US and European clients. Based in Mérida, Mexico; happy to work US hours."
+  },
+  {
+   "id": "P50",
+   "name": "Isabel Navarro",
+   "email": "isabel.navarro10@yahoo.com",
+   "phone": "+57 223 885 863",
+   "city": "Barranquilla",
+   "country": "Colombia",
+   "family": "ea",
+   "linkedin": "linkedin.com/in/isabel-navarro-729",
+   "cv_date": "2025-03",
+   "jobs": [
+    {
+     "title": "Executive Assistant",
+     "company": "Oakridge Ventures",
+     "start": "2022-11",
+     "end": "present",
+     "skills": [
+      "Executive Assistant",
+      "Clio",
+      "Calendar management"
+     ]
+    },
+    {
+     "title": "Office Manager",
+     "company": "Blue Harbor CPA",
+     "start": "2021-03",
+     "end": "2022-11",
+     "skills": [
+      "Executive Assistant",
+      "Bookkeeping"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Xero",
+    "Google Workspace"
+   ],
+   "languages": [
+    {
+     "name": "Spanish",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "fluent"
+    }
+   ],
+   "education": "B.Com. Commerce",
+   "availability": "Immediately",
+   "rate": 18,
+   "summary": "Remote executive assistant, 4 years of work experience in total, mostly with US and European clients. Based in Barranquilla, Colombia; happy to work US hours."
+  },
+  {
+   "id": "P51",
+   "name": "Priya Nair",
+   "email": "priya.nair@gmail.com",
+   "phone": "+91 751 337 960",
+   "city": "Kochi",
+   "country": "India",
+   "family": "ea",
+   "linkedin": "linkedin.com/in/priya-nair-885",
+   "cv_date": "2026-04",
+   "jobs": [
+    {
+     "title": "Bookkeeper",
+     "company": "Blue Harbor CPA",
+     "start": "2022-12",
+     "end": "present",
+     "skills": [
+      "QuickBooks Online",
+      "Bookkeeping"
+     ]
+    },
+    {
+     "title": "Executive Assistant",
+     "company": "Meridian Consulting",
+     "start": "2021-12",
+     "end": "2022-12",
+     "skills": [
+      "Executive Assistant",
+      "Calendar management"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Data entry",
+    "Bookkeeping"
+   ],
+   "languages": [
+    {
+     "name": "Hindi",
+     "level": "native"
+    },
+    {
+     "name": "Malayalam",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "professional"
+    }
+   ],
+   "education": "B.A. English Literature",
+   "availability": "Immediately",
+   "rate": 10,
+   "summary": "Remote bookkeeper, 4 years of work experience in total, mostly with US and European clients. Based in Kochi, India; happy to work US hours."
+  },
+  {
+   "id": "P52",
+   "name": "Amina Yusuf",
+   "email": "amina.yusuf@gmail.com",
+   "phone": "+254 170 612 733",
+   "city": "Kisumu",
+   "country": "Kenya",
+   "family": "ea",
+   "linkedin": "linkedin.com/in/amina-yusuf-308",
+   "cv_date": "2026-12",
+   "jobs": [
+    {
+     "title": "Administrative Assistant",
+     "company": "Hollis Realty Group",
+     "start": "2022-04",
+     "end": "present",
+     "skills": [
+      "Executive Assistant",
+      "Data entry",
+      "Clio",
+      "Google Workspace"
+     ]
+    },
+    {
+     "title": "Office Manager",
+     "company": "Blue Harbor CPA",
+     "start": "2021-02",
+     "end": "2022-04",
+     "skills": [
+      "Executive Assistant",
+      "Clio",
+      "Calendar management"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Microsoft Office"
+   ],
+   "languages": [
+    {
+     "name": "Swahili",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "fluent"
+    }
+   ],
+   "education": "B.Com. Commerce",
+   "availability": "1 month notice",
+   "rate": 20,
+   "summary": "Remote administrative assistant, 5 years of work experience in total, mostly with US and European clients. Based in Kisumu, Kenya; happy to work US hours."
+  },
+  {
+   "id": "P53",
+   "name": "Zainab Malik",
+   "email": "zainab.malik69@outlook.com",
+   "phone": "+92 380 734 450",
+   "city": "Faisalabad",
+   "country": "Pakistan",
+   "family": "ea",
+   "linkedin": "linkedin.com/in/zainab-malik-269",
+   "cv_date": "2025-10",
+   "jobs": [
+    {
+     "title": "Executive Assistant",
+     "company": "Carter & Wells LLP",
+     "start": "2024-06",
+     "end": "present",
+     "skills": [
+      "Executive Assistant",
+      "Salesforce",
+      "Calendar management"
+     ]
+    },
+    {
+     "title": "Office Manager",
+     "company": "Oakridge Ventures",
+     "start": "2023-02",
+     "end": "2024-06",
+     "skills": [
+      "Executive Assistant",
+      "Xero"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Clio",
+    "Google Workspace"
+   ],
+   "languages": [
+    {
+     "name": "Urdu",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "fluent"
+    }
+   ],
+   "education": "B.Sc. Computer Science",
+   "availability": "Immediately",
+   "rate": 8,
+   "summary": "Remote executive assistant, 2 years of work experience in total, mostly with US and European clients. Based in Faisalabad, Pakistan; happy to work US hours."
+  },
+  {
+   "id": "P54",
+   "name": "Elena Popescu",
+   "email": "elena.popescu58@proton.me",
+   "phone": "+40 662 919 829",
+   "city": "Cluj-Napoca",
+   "country": "Romania",
+   "family": "ea",
+   "linkedin": "linkedin.com/in/elena-popescu-559",
+   "cv_date": "2026-05",
+   "jobs": [
+    {
+     "title": "Virtual Assistant",
+     "company": "Kensington Advisors",
+     "start": "2024-08",
+     "end": "present",
+     "skills": [
+      "Executive Assistant",
+      "Calendar management",
+      "Microsoft Office"
+     ]
+    },
+    {
+     "title": "Bookkeeper",
+     "company": "Summit Legal PC",
+     "start": "2023-10",
+     "end": "2024-08",
+     "skills": [
+      "Executive Assistant",
+      "Calendar management",
+      "Bookkeeping"
+     ]
+    },
+    {
+     "title": "Executive Assistant",
+     "company": "Meridian Consulting",
+     "start": "2022-04",
+     "end": "2023-10",
+     "skills": [
+      "Executive Assistant",
+      "Data entry"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Salesforce",
+    "Xero"
+   ],
+   "languages": [
+    {
+     "name": "Romanian",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "professional"
+    }
+   ],
+   "education": "B.A. Business Administration",
+   "availability": "1 month notice",
+   "rate": 20,
+   "summary": "Remote virtual assistant, 4 years of work experience in total, mostly with US and European clients. Based in Cluj-Napoca, Romania; happy to work US hours."
+  },
+  {
+   "id": "P55",
+   "name": "Kofi Mensah",
+   "email": "kofi.mensah97@gmail.com",
+   "phone": "+233 292 484 708",
+   "city": "Accra",
+   "country": "Ghana",
+   "family": "cs",
+   "linkedin": "linkedin.com/in/kofi-mensah-995",
+   "cv_date": "2026-07",
+   "jobs": [
+    {
+     "title": "Support Team Lead",
+     "company": "Ledgerly",
+     "start": "2025-10",
+     "end": "present",
+     "skills": [
+      "Customer Success",
+      "Jira",
+      "Gainsight"
+     ]
+    },
+    {
+     "title": "Account Manager",
+     "company": "Shipwise",
+     "start": "2025-08",
+     "end": "2025-10",
+     "skills": [
+      "Customer Success",
+      "Salesforce",
+      "Onboarding"
+     ]
+    },
+    {
+     "title": "Customer Support Specialist",
+     "company": "CloudKitchen POS",
+     "start": "2023-04",
+     "end": "2025-08",
+     "skills": [
+      "Customer Success",
+      "Zendesk",
+      "Account management",
+      "Gainsight"
+     ]
+    },
+    {
+     "title": "Onboarding Specialist",
+     "company": "CloudKitchen POS",
+     "start": "2021-01",
+     "end": "2023-04",
+     "skills": [
+      "Customer Success",
+      "Salesforce",
+      "Intercom",
+      "Jira"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Freshdesk",
+    "HubSpot"
+   ],
+   "languages": [
+    {
+     "name": "Twi",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "native"
+    }
+   ],
+   "education": "B.A. Business Administration",
+   "availability": "Immediately",
+   "rate": 15,
+   "summary": "Remote support team lead, 5 years of work experience in total, mostly with US and European clients. Based in Accra, Ghana; happy to work US hours."
+  }
+ ],
+ "updated": {
+  "Hira Qureshi": {
+   "id": "P08",
+   "name": "Hira Qureshi",
+   "email": "hira.qureshi17@hotmail.com",
+   "phone": "+92 489 231 607",
+   "city": "Lahore",
+   "country": "Pakistan",
+   "family": "ghl",
+   "linkedin": "linkedin.com/in/hira-qureshi-304",
+   "cv_date": "2026-11",
+   "jobs": [
+    {
+     "title": "Automation Engineer",
+     "company": "Nimbus Ops",
+     "start": "2025-07",
+     "end": "present",
+     "skills": [
+      "n8n",
+      "GoHighLevel",
+      "Webhooks"
+     ]
+    },
+    {
+     "title": "CRM & Funnel Builder",
+     "company": "FunnelForge Agency",
+     "start": "2022-10",
+     "end": "2025-06",
+     "skills": [
+      "GoHighLevel",
+      "Make",
+      "ActiveCampaign"
+     ]
+    },
+    {
+     "title": "GoHighLevel Specialist",
+     "company": "SalesPilot Studio",
+     "start": "2022-03",
+     "end": "2022-10",
+     "skills": [
+      "GoHighLevel",
+      "ActiveCampaign"
+     ]
+    },
+    {
+     "title": "GoHighLevel Specialist",
+     "company": "LeadLoop Media",
+     "start": "2018-08",
+     "end": "2022-03",
+     "skills": [
+      "GoHighLevel",
+      "ClickFunnels",
+      "ActiveCampaign"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "Email marketing",
+    "WordPress"
+   ],
+   "languages": [
+    {
+     "name": "Urdu",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "fluent"
+    }
+   ],
+   "education": "B.Sc. Marketing",
+   "availability": "Immediately",
+   "rate": 25,
+   "summary": "Automation engineer (n8n, GoHighLevel) with 6+ years helping US agencies. Based in Lahore; works US Eastern hours."
+  },
+  "Ali Raza": {
+   "id": "P28",
+   "name": "Ali Raza",
+   "email": "ali.raza@yahoo.com",
+   "phone": "+92 890 209 423",
+   "city": "Karachi",
+   "country": "Pakistan",
+   "family": "dev",
+   "linkedin": "linkedin.com/in/ali-raza-931",
+   "cv_date": "2026-10",
+   "jobs": [
+    {
+     "title": "Full-Stack Developer",
+     "company": "Finlo",
+     "start": "2024-06",
+     "end": "present",
+     "skills": [
+      "React",
+      "Node.js",
+      "TypeScript",
+      "PostgreSQL"
+     ]
+    },
+    {
+     "title": "Junior Web Developer",
+     "company": "Kodex Software",
+     "start": "2022-05",
+     "end": "2024-05",
+     "skills": [
+      "React",
+      "PHP"
+     ]
+    },
+    {
+     "title": "Intern",
+     "company": "Greenline Tech",
+     "start": "2021-09",
+     "end": "2022-04",
+     "skills": [
+      "PHP",
+      "Laravel"
+     ]
+    }
+   ],
+   "listed_skills": [
+    "PostgreSQL",
+    "Django"
+   ],
+   "languages": [
+    {
+     "name": "Urdu",
+     "level": "native"
+    },
+    {
+     "name": "English",
+     "level": "professional"
+    }
+   ],
+   "education": "B.Sc. Computer Science",
+   "availability": "2 weeks notice",
+   "rate": 12,
+   "summary": "Full-stack developer (React, Node.js, TypeScript). 5 years building web apps for fintech. Karachi, works US hours."
+  }
+ },
+ "duplicates": {
+  "Mariana Silva": {
+   "alt_email": "mari.silva.ads@gmail.com"
+  }
+ }
+}

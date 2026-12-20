@@ -1,0 +1,25 @@
+Zoom transcript - Parcelwise x Staffing - Nov 21 2026
+
+00:00:03 Sam: Hi Jordan, thanks for making time.
+00:00:06 Jordan Lee (CTO, Parcelwise): Yeah of course, sorry I'm a few minutes late, deploy day.
+00:00:11 Sam: No problem at all. So you're looking for a developer?
+00:00:14 Jordan Lee: Yeah. So Parcelwise, we're a last-mile delivery software startup in Chicago, eleven engineers. We need a senior-ish full-stack dev to work on the customer dashboard and the driver app back end.
+00:00:29 Sam: What's the stack?
+00:00:31 Jordan Lee: Front end is React. Uh, we had some Vue.js from the early days but we killed it last year, so don't look for Vue, it's all React now. TypeScript everywhere. Back end is Node.js, Express and some Fastify. Database is PostgreSQL. We're on AWS.
+00:00:52 Sam: How senior?
+00:00:54 Jordan Lee: For React I want at least four years. Real production React, hooks, state management, performance. Node they need to be solid with, I'd say they must have done Node.js in production but I'm not going to count the years on that one. Postgres they need to be comfortable writing SQL, migrations, that kind of thing.
+00:01:15 Sam: TypeScript a must?
+00:01:17 Jordan Lee: Hmm. Nice to have. They'll pick it up fast if they know JavaScript well. AWS also nice to have. Docker nice to have.
+00:01:27 Sam: Any domain knowledge?
+00:01:29 Jordan Lee: Logistics would be cool but not needed.
+00:01:33 Sam: English?
+00:01:34 Jordan Lee: Good English. We do async mostly on Slack and standups on video. Doesn't need to be perfect, needs to be clear.
+00:01:42 Sam: Time zone?
+00:01:44 Jordan Lee: Central. They must join standup at 10am Central and be around till at least 1pm Central. Rest is flexible.
+00:01:53 Sam: Budget?
+00:01:55 Jordan Lee: For a strong dev, 35 to 50 an hour. Full time contractor.
+00:02:01 Sam: Interview process?
+00:02:03 Jordan Lee: Intro call with me, then a paid take-home, then a pairing session with two of our engineers.
+00:02:10 Sam: Sounds good. I'll draft the JD for your approval.
+00:02:13 Jordan Lee: Great, email is jordan@parcelwise.example. Oh and one thing, no agencies-of-agencies, I want the actual person.
+00:02:20 Sam: Understood, it's always the actual person with us.

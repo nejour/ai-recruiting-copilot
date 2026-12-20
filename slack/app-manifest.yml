@@ -1,0 +1,29 @@
+# Slack -> api.slack.com/apps -> Create New App -> From an app manifest -> pick YOUR workspace -> paste this.
+# If your n8n is not n8ndemo.remotelyx.com, change the two URLs below.
+display_information:
+  name: AA Recruiting Copilot
+  description: Writes JDs from call notes, shortlists candidates, runs outreach. A recruiter approves every step.
+  background_color: "#2459d6"
+features:
+  bot_user:
+    display_name: AA Recruiting Copilot
+    always_online: true
+  slash_commands:
+    - command: /aa-ask
+      url: https://n8ndemo.remotelyx.com/webhook/aa-rc-ask
+      description: Ask the CV bank in plain English
+      usage_hint: who has 3+ years of GHL and speaks Arabic?
+      should_escape: false
+oauth_config:
+  scopes:
+    bot:
+      - chat:write
+      - chat:write.public
+      - commands
+settings:
+  interactivity:
+    is_enabled: true
+    request_url: https://n8ndemo.remotelyx.com/webhook/aa-rc-slack
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false

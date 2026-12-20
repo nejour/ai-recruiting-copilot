@@ -1,0 +1,15 @@
+{
+  "name": "aa-recruiting-copilot",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "22.x" },
+  "scripts": {
+    "test": "node --test tests/logic.test.mjs tests/sql.test.mjs",
+    "build:workflows": "node scripts/build-workflows.mjs",
+    "demo": "node scripts/serve.mjs --demo",
+    "dev": "node scripts/serve.mjs",
+    "upload:cvs": "node scripts/upload-cvs.mjs",
+    "send:transcripts": "node scripts/send-transcripts.mjs"
+  },
+  "devDependencies": { "@electric-sql/pglite": "^0.3.0" }
+}
