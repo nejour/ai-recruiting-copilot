@@ -87,7 +87,7 @@ export function start(port = 5999) {
       if (p === "/ghl/contacts/upsert") return send(200, { contact: { id: "ghl-c-" + (++ids) } });
       if (p === "/ghl/opportunities/pipelines") return send(200, PIPES);
       if (p === "/ghl/opportunities/upsert") return send(200, { opportunity: { id: "ghl-o-" + (++ids) } });
-      if (p === "/ghl/opportunities/search") return send(200, { opportunities: [] });
+      if (p === "/ghl/opportunities/search") return send(200, { opportunities: state.opps || [] });
       if (p.startsWith("/ghl/opportunities/")) return send(200, { opportunity: { id: p.split("/").pop() } });
       if (p === "/gmail/send") {
         if (state.failGmail > 0) { state.failGmail--; return send(500, { error: "Gmail is down" }); }

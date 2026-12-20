@@ -10,7 +10,8 @@
 | `AA-RC-5-Email-Sender` | The only workflow that emails anyone; email 1 sent → GHL stage *Contacted* | Every 2 minutes |
 | `AA-RC-6-Reply-Stops-Outreach` | A reply cancels the remaining emails, stage *Replied* in DB + GHL, Slack told | Every minute (Gmail) |
 | `AA-RC-7-Error-Alerts` | Any crash → Slack (email if Slack is down) | Automatically (set as Error workflow) |
-| `AA-RC-8-Watchdog` | Stuck CVs, failed/stuck/overdue emails, sender down, JD waiting 24 h; silent candidates → *Closed - No Response*; copies manual GHL stage moves back | Every 15 minutes |
+| `AA-RC-8-Watchdog` | Stuck CVs, failed/stuck/overdue emails, sender down, JD waiting 24 h; silent candidates → *Closed - No Response* in the database; one Slack alert per problem (email if Slack fails) | Every 15 minutes |
+| `AA-RC-9-GHL-Sync` | Keeps each candidate's stage the same in the database and GoHighLevel; the latest change wins | Every 15 minutes |
 
 ## The big idea: AI reads, code decides
 Gemini is used for 3 things only: reading a CV into facts, drafting a JD, and turning a question into requirements. Its answers are JSON with a fixed shape, and code checks them before anything is stored:

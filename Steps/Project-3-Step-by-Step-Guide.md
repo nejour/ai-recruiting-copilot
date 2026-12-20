@@ -68,7 +68,7 @@ Every time this guide says "check", look in Supabase → Table Editor (`cv_files
 Workflows → ⋮ → Import from File → each file in `n8n/`. In every workflow, open any node with a red credential warning and pick the matching credential above.
 
 ### 4.3 Error workflow
-In workflows 1, 2, 3, 4, 5, 6 and 8: Workflow settings → **Error workflow** → `AA-RC-7 Error Alerts`. Open workflow 7 and edit the 2 fallback lines in "Write the alert" (your channel and email). **Don't activate workflow 7** (n8n runs it by itself on errors).
+In workflows 1, 2, 3, 4, 5, 6, 8 and 9: Workflow settings → **Error workflow** → `AA-RC-7 Error Alerts`. Open workflow 7 and edit the 2 fallback lines in "Write the alert" (your channel and email). **Don't activate workflow 7** (n8n runs it by itself on errors).
 
 ### 4.4 Activate
 Activate workflows **1, 2, 3, 4, 5, 6, 8**. Workflow 0 is run by hand.

@@ -75,7 +75,7 @@
       "typeVersion": 2,
       "position": [
         720,
-        -180
+        0
       ],
       "alwaysOutputData": true
     },
@@ -111,7 +111,7 @@
       "typeVersion": 2.2,
       "position": [
         960,
-        -180
+        0
       ]
     },
     {
@@ -142,7 +142,7 @@
       "typeVersion": 4.5,
       "position": [
         1200,
-        -180
+        0
       ],
       "credentials": {
         "httpHeaderAuth": {
@@ -165,7 +165,7 @@
       "typeVersion": 2,
       "position": [
         1440,
-        -300
+        -120
       ],
       "onError": "continueErrorOutput"
     },
@@ -185,7 +185,7 @@
       "typeVersion": 2.1,
       "position": [
         1680,
-        -160
+        20
       ],
       "credentials": {
         "gmailOAuth2": {
@@ -197,334 +197,7 @@
     },
     {
       "parameters": {
-        "operation": "executeQuery",
-        "query": "select count(*)::int as ghl_cards from pipeline where ghl_opportunity_id is not null",
-        "options": {}
-      },
-      "id": "86dedbca-747d-59e2-9908-de177b1d168b",
-      "name": "Count GHL cards (Execute a SQL query)",
-      "type": "n8n-nodes-base.postgres",
-      "typeVersion": 2.8,
-      "position": [
-        720,
-        180
-      ],
-      "credentials": {
-        "postgres": {
-          "id": "qy9GPRfPZaw8ItZb",
-          "name": "AA-RC Supabase"
-        }
-      },
-      "executeOnce": true
-    },
-    {
-      "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "loose",
-            "version": 2
-          },
-          "conditions": [
-            {
-              "id": "eefce4ab-0fe2-5429-9b96-7034c7bb74e1",
-              "leftValue": "={{ $json.ghl_cards > 0 }}",
-              "rightValue": "",
-              "operator": {
-                "type": "boolean",
-                "operation": "true",
-                "singleValue": true
-              }
-            }
-          ],
-          "combinator": "and"
-        },
-        "looseTypeValidation": true,
-        "options": {}
-      },
-      "id": "fa1498be-de3c-5f75-a0cf-635bec8dce34",
-      "name": "Anything in GoHighLevel? (If)",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
-      "position": [
-        960,
-        180
-      ]
-    },
-    {
-      "parameters": {
-        "method": "GET",
-        "url": "={{ $('Load settings (Execute a SQL query)').first().json.ghl_api_base }}/opportunities/pipelines",
-        "authentication": "genericCredentialType",
-        "genericAuthType": "httpHeaderAuth",
-        "sendQuery": true,
-        "queryParameters": {
-          "parameters": [
-            {
-              "name": "locationId",
-              "value": "={{ $('Load settings (Execute a SQL query)').first().json.ghl_location_id }}"
-            }
-          ]
-        },
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "Version",
-              "value": "2021-07-28"
-            },
-            {
-              "name": "Accept",
-              "value": "application/json"
-            }
-          ]
-        },
-        "options": {
-          "timeout": 30000
-        }
-      },
-      "id": "2b861b8e-bb75-5510-9ce7-5d5abe456ca5",
-      "name": "GHL: read pipelines (HTTP Request)",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.5,
-      "position": [
-        1200,
-        180
-      ],
-      "credentials": {
-        "httpHeaderAuth": {
-          "id": "3UzFbEJvswNVGLMq",
-          "name": "AA-RC GHL Private Integration"
-        }
-      },
-      "retryOnFail": true,
-      "maxTries": 3,
-      "waitBetweenTries": 2000,
-      "onError": "continueRegularOutput"
-    },
-    {
-      "parameters": {
-        "jsCode": "// Finds our pipeline and its stages in GoHighLevel, then plans:\n//  - one \"close\" item per candidate who never replied (move to Closed - No Response)\n//  - one \"sync\" item to copy manual stage moves from GHL back to the database\nfunction findPipeline(resp, name) {\n  const norm = (s) => String(s || '').trim().toLowerCase();\n  return ((resp && resp.pipelines) || []).find((p) => norm(p.name) === norm(name)) || null;\n}\nconst s = $('Load settings (Execute a SQL query)').first().json;\nconst pipes = $input.first().json;\nconst closes = $('Find new problems (Execute a SQL query)').all().map((i) => i.json.ghl_opportunity_id).filter(Boolean);\nconst p = findPipeline(pipes, s.ghl_pipeline_name);\nif (!p) return [{ json: { kind: 'skip', error: 'GoHighLevel pipeline \"' + s.ghl_pipeline_name + '\" not found (or GHL could not be reached).' } }];\nconst names = {};\nfor (const st of p.stages || []) names[st.id] = st.name;\nconst closed = (p.stages || []).find((st) => String(st.name).trim().toLowerCase() === 'closed - no response');\nconst out = [];\nif (closed) for (const opp of closes) out.push({ json: { kind: 'close', opp, body: { pipelineId: p.id, pipelineStageId: closed.id } } });\nout.push({ json: { kind: 'sync', pipelineId: p.id, names } });\nreturn out;\n"
-      },
-      "id": "183a647e-21a6-5e6e-98d5-f9535a1ab901",
-      "name": "Plan GHL moves (Code in JavaScript)",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1440,
-        180
-      ]
-    },
-    {
-      "parameters": {
-        "rules": {
-          "values": [
-            {
-              "conditions": {
-                "options": {
-                  "caseSensitive": true,
-                  "leftValue": "",
-                  "typeValidation": "loose",
-                  "version": 2
-                },
-                "conditions": [
-                  {
-                    "id": "15801d3e-c41c-5875-a072-10b7a1ba182d",
-                    "leftValue": "={{ $json.kind === 'close' }}",
-                    "rightValue": "",
-                    "operator": {
-                      "type": "boolean",
-                      "operation": "true",
-                      "singleValue": true
-                    }
-                  }
-                ],
-                "combinator": "and"
-              },
-              "renameOutput": true,
-              "outputKey": "Close"
-            },
-            {
-              "conditions": {
-                "options": {
-                  "caseSensitive": true,
-                  "leftValue": "",
-                  "typeValidation": "loose",
-                  "version": 2
-                },
-                "conditions": [
-                  {
-                    "id": "c9bca167-b6c7-53c2-bc54-43dc960c2f91",
-                    "leftValue": "={{ $json.kind === 'sync' }}",
-                    "rightValue": "",
-                    "operator": {
-                      "type": "boolean",
-                      "operation": "true",
-                      "singleValue": true
-                    }
-                  }
-                ],
-                "combinator": "and"
-              },
-              "renameOutput": true,
-              "outputKey": "Sync"
-            }
-          ]
-        },
-        "looseTypeValidation": true,
-        "options": {}
-      },
-      "id": "6280f3ef-f11e-59eb-af68-df323ef9cc4d",
-      "name": "Close or sync? (Switch)",
-      "type": "n8n-nodes-base.switch",
-      "typeVersion": 3.2,
-      "position": [
-        1680,
-        180
-      ]
-    },
-    {
-      "parameters": {
-        "method": "PUT",
-        "url": "={{ $('Load settings (Execute a SQL query)').first().json.ghl_api_base }}/opportunities/{{ $json.opp }}",
-        "authentication": "genericCredentialType",
-        "genericAuthType": "httpHeaderAuth",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "Version",
-              "value": "2021-07-28"
-            },
-            {
-              "name": "Accept",
-              "value": "application/json"
-            }
-          ]
-        },
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify($json.body) }}",
-        "options": {
-          "timeout": 30000
-        }
-      },
-      "id": "ce40ed2e-5e3f-5fe0-a8ba-2aad3bc672d6",
-      "name": "GHL: move to Closed - No Response (HTTP Request)",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.5,
-      "position": [
-        1920,
-        80
-      ],
-      "credentials": {
-        "httpHeaderAuth": {
-          "id": "3UzFbEJvswNVGLMq",
-          "name": "AA-RC GHL Private Integration"
-        }
-      },
-      "retryOnFail": true,
-      "maxTries": 3,
-      "waitBetweenTries": 2000,
-      "onError": "continueRegularOutput"
-    },
-    {
-      "parameters": {
-        "method": "GET",
-        "url": "={{ $('Load settings (Execute a SQL query)').first().json.ghl_api_base }}/opportunities/search",
-        "authentication": "genericCredentialType",
-        "genericAuthType": "httpHeaderAuth",
-        "sendQuery": true,
-        "queryParameters": {
-          "parameters": [
-            {
-              "name": "location_id",
-              "value": "={{ $('Load settings (Execute a SQL query)').first().json.ghl_location_id }}"
-            },
-            {
-              "name": "pipeline_id",
-              "value": "={{ $json.pipelineId }}"
-            },
-            {
-              "name": "limit",
-              "value": "100"
-            }
-          ]
-        },
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "Version",
-              "value": "2021-07-28"
-            },
-            {
-              "name": "Accept",
-              "value": "application/json"
-            }
-          ]
-        },
-        "options": {
-          "timeout": 30000
-        }
-      },
-      "id": "1462e2dc-c7ed-56ff-9cb5-6b85e4d24f24",
-      "name": "GHL: list our opportunities (HTTP Request)",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.5,
-      "position": [
-        1920,
-        280
-      ],
-      "credentials": {
-        "httpHeaderAuth": {
-          "id": "3UzFbEJvswNVGLMq",
-          "name": "AA-RC GHL Private Integration"
-        }
-      },
-      "retryOnFail": true,
-      "maxTries": 3,
-      "waitBetweenTries": 2000,
-      "onError": "continueRegularOutput"
-    },
-    {
-      "parameters": {
-        "jsCode": "// GHL opportunities -> SQL that copies each card's current stage into our pipeline table.\nfunction sqlText(v) {\n  if (v === undefined || v === null) return 'null';\n  return \"'\" + String(v).replace(/\\u0000/g, '').replace(/'/g, \"''\") + \"'\";\n}\nconst names = $('Close or sync? (Switch)').first().json.names || {};\nconst opps = $input.first().json.opportunities || [];\nconst rows = opps.map((o) => ({ opp: o.id, stage: names[o.pipelineStageId] })).filter((r) => r.opp && r.stage);\nif (!rows.length) return [{ json: { sql: 'select 0 as updated' } }];\nconst values = rows.map((r) => '(' + sqlText(r.opp) + ', ' + sqlText(r.stage) + ')').join(', ');\nreturn [{ json: { sql: `with v(opp, stage) as (values ${values}),\nu as (update pipeline pl set stage = v.stage, stage_changed_at = now() from v where pl.ghl_opportunity_id = v.opp and pl.stage <> v.stage returning pl.id)\nselect count(*)::int as updated from u` } }];\n"
-      },
-      "id": "28aa8113-c919-5271-b36d-682c64c9033f",
-      "name": "Stages changed in GHL (Code in JavaScript)",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        2160,
-        280
-      ]
-    },
-    {
-      "parameters": {
-        "operation": "executeQuery",
-        "query": "={{ $json.sql }}",
-        "options": {}
-      },
-      "id": "027b8944-7cb7-5cad-98e2-c9429dee371e",
-      "name": "Copy stages to the database (Execute a SQL query)",
-      "type": "n8n-nodes-base.postgres",
-      "typeVersion": 2.8,
-      "position": [
-        2400,
-        280
-      ],
-      "credentials": {
-        "postgres": {
-          "id": "qy9GPRfPZaw8ItZb",
-          "name": "AA-RC Supabase"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "content": "### Row 1: new problems → Slack (email if Slack fails)\nStuck or overdue CVs and emails, sender not running, JD waiting 24 h. Each problem is reported once.",
+        "content": "### Watchdog: new problems → Slack (email if Slack fails)\nStuck or overdue CVs and emails, sender not running, JD waiting 24 h. Each problem is reported once. GoHighLevel stages are kept in step by AA-RC-9 GHL Sync.",
         "height": 140,
         "width": 560,
         "color": 5
@@ -535,23 +208,7 @@
       "typeVersion": 1,
       "position": [
         680,
-        -420
-      ]
-    },
-    {
-      "parameters": {
-        "content": "### Row 2: GoHighLevel, only when it has cards from us\nMoves silent candidates to **Closed - No Response** and copies manual stage moves (Interviewing, Placed...) back to the database. Skipped while no candidate has been approved yet.",
-        "height": 160,
-        "width": 1700,
-        "color": 6
-      },
-      "id": "5f973540-a58a-532b-9261-e56c2bbc12b7",
-      "name": "Note: GHL",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        680,
-        420
+        -300
       ]
     }
   ],
@@ -585,11 +242,6 @@
             "node": "Sort them (Code in JavaScript)",
             "type": "main",
             "index": 0
-          },
-          {
-            "node": "Count GHL cards (Execute a SQL query)",
-            "type": "main",
-            "index": 0
           }
         ]
       ]
@@ -599,17 +251,6 @@
         [
           {
             "node": "Anything to report? (If)",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Count GHL cards (Execute a SQL query)": {
-      "main": [
-        [
-          {
-            "node": "Anything in GoHighLevel? (If)",
             "type": "main",
             "index": 0
           }
@@ -651,79 +292,6 @@
         [
           {
             "node": "Alert: watchdog (email backup) (Send a message)",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Anything in GoHighLevel? (If)": {
-      "main": [
-        [
-          {
-            "node": "GHL: read pipelines (HTTP Request)",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "GHL: read pipelines (HTTP Request)": {
-      "main": [
-        [
-          {
-            "node": "Plan GHL moves (Code in JavaScript)",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Plan GHL moves (Code in JavaScript)": {
-      "main": [
-        [
-          {
-            "node": "Close or sync? (Switch)",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Close or sync? (Switch)": {
-      "main": [
-        [
-          {
-            "node": "GHL: move to Closed - No Response (HTTP Request)",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "GHL: list our opportunities (HTTP Request)",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "GHL: list our opportunities (HTTP Request)": {
-      "main": [
-        [
-          {
-            "node": "Stages changed in GHL (Code in JavaScript)",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Stages changed in GHL (Code in JavaScript)": {
-      "main": [
-        [
-          {
-            "node": "Copy stages to the database (Execute a SQL query)",
             "type": "main",
             "index": 0
           }

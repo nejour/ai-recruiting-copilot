@@ -83,7 +83,8 @@ Outreach and pipeline
 - GHL pipeline "AA-Candidate Pipeline": Outreach Approved → Contacted → Replied → Interviewing → Submitted to Client → Placed, plus Closed - No Response and Closed - Not a Fit.
 - Candidates enter GHL only when approved (the brief: "approved candidates go into a GHL candidate pipeline"); the shortlist itself lives in Slack and the portal.
 - The automation moves the first 3 stages and "Closed - No Response"; recruiters move the rest in GHL, and the watchdog copies those moves to the portal every 15 minutes.
-- The watchdog calls GoHighLevel only when the database holds at least one GHL card from us, so an empty pipeline costs no API calls.
+- Watchdog (AA-RC-8) only alerts; GoHighLevel sync is its own workflow (AA-RC-9), so a GHL outage never blocks alerts.
+- GHL sync: the latest change wins (database newer → move the card in GHL; GHL newer → copy the stage to the database), and no GHL call while no candidate is in GHL.
 - Every Slack post checks Slack's answer (`ok:false` comes back as HTTP 200) and falls back to email, in the watchdog too.
 - Stage ids are looked up by name each time, so recreating a stage breaks nothing.
 - Emails on days 0, 2 and 5 (setting `outreach_days`), then Closed - No Response after 4 more silent days.
