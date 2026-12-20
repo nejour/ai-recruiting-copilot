@@ -21,7 +21,7 @@ export const CRED = {
   gemini: { httpHeaderAuth: { id: "aaRcGeminiKey001", name: "AA-RC Gemini key" } },
   slack: { httpHeaderAuth: { id: "aaRcSlackBot0001", name: "AA-RC Slack bot token" } },
   ghl: { httpHeaderAuth: { id: "aaRcGhlKey000001", name: "AA-RC GHL Private Integration" } },
-  secret: { httpHeaderAuth: { id: "aaRcWebhookSec01", name: "AA-RC Webhook Secret" } },
+  secret: { httpHeaderAuth: { id: "Eh3axdnXwADc4lNI", name: "AA-RC Webhook Secret" } },
   gmail: { gmailOAuth2: { id: "aaRcGmail0000001", name: "AA-RC Gmail" } },
 };
 

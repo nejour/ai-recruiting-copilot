@@ -14,7 +14,7 @@ const creds = [
   { id: "aaRcGeminiKey001", name: "AA-RC Gemini key", type: "httpHeaderAuth", data: { name: "x-goog-api-key", value: "test-gemini-key" } },
   { id: "aaRcSlackBot0001", name: "AA-RC Slack bot token", type: "httpHeaderAuth", data: { name: "Authorization", value: "Bearer xoxb-test" } },
   { id: "aaRcGhlKey000001", name: "AA-RC GHL Private Integration", type: "httpHeaderAuth", data: { name: "Authorization", value: "Bearer pit-test" } },
-  { id: "aaRcWebhookSec01", name: "AA-RC Webhook Secret", type: "httpHeaderAuth", data: { name: "X-AA-Secret", value: "test-secret" } },
+  { id: "Eh3axdnXwADc4lNI", name: "AA-RC Webhook Secret", type: "httpHeaderAuth", data: { name: "X-AA-Secret", value: "test-secret" } },
 ];
 fs.writeFileSync(path.join(OUT, "creds.json"), JSON.stringify(creds, null, 1));
 
