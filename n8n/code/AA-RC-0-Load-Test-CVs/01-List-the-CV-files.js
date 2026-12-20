@@ -1,6 +1,7 @@
 // n8n Code node: "List the CV files (Code in JavaScript)" (workflow AA-RC-0 Load Test CVs)
 // Mode: Run Once for All Items. Language: JavaScript. Paste everything into the node.
-// Reads the two dropdowns of "Choose what to load (n8n Form Trigger)".
+
+// Reads the two dropdowns of "Choose what to load (On form submission)".
 
 // EDIT THESE TWO LINES ONCE:
 const REPO = 'https://raw.githubusercontent.com/nejour/ai-recruiting-copilot/main/data/';
@@ -10,16 +11,16 @@ const ALL_60 = ["Adel, Mona - CV.pdf","Ali Raza CV.pdf","Ali-Raza-Resume.docx","
 
 // The dropdown text must match these keys exactly. Files are sent in this order.
 const CASES = {
-  'All 60 CVs': ALL_60.map((f) => 'cvs/' + f),
-  'One normal CV (Mona Adel)': ['cvs/Adel, Mona - CV.pdf'],
-  'Scanned CV (Joy Bautista)': ['cvs/Joy Bautista - scanned CV.pdf'],
-  'Same file twice (Omar Haddad)': ['cvs/Omar_Haddad_CV.pdf', 'cvs/CV - Omar Haddad (1).pdf'],
-  'Same CV as PDF and Word (Valentina Rojas)': ['cvs/Valentina_Rojas_CV.pdf', 'cvs/Valentina Rojas - Resume.docx'],
-  'Same phone, different email (Mariana Silva)': ['cvs/Mariana_Silva_CV.pdf', 'cvs/Mariana S - Paid Media.docx'],
-  'Updated CV arrives after the old one (Ali Raza)': ['cvs/Ali Raza CV.pdf', 'cvs/Ali-Raza-Resume.docx'],
-  'Updated CV arrives before the old one (Hira Qureshi)': ['cvs/Hira Qureshi - Automation Engineer.pdf', 'cvs/Hira_Qureshi_CV.docx'],
-  'CV with no email (Kofi Mensah)': ['cvs/Kofi_Mensah_CV.docx'],
-  'Unreadable files (blurry photo + old .doc)': ['extra-tests/blurry-phone-photo-CV.pdf', 'extra-tests/old-word-format-CV.doc'],
+  "All 60 CVs": ALL_60.map((f) => 'cvs/' + f),
+  "One normal CV (Mona Adel)": ["cvs/Adel, Mona - CV.pdf"],
+  "Scanned CV (Joy Bautista)": ["cvs/Joy Bautista - scanned CV.pdf"],
+  "Same file twice (Omar Haddad)": ["cvs/Omar_Haddad_CV.pdf","cvs/CV - Omar Haddad (1).pdf"],
+  "Same CV as PDF and Word (Valentina Rojas)": ["cvs/Valentina_Rojas_CV.pdf","cvs/Valentina Rojas - Resume.docx"],
+  "Same phone, different email (Mariana Silva)": ["cvs/Mariana_Silva_CV.pdf","cvs/Mariana S - Paid Media.docx"],
+  "Updated CV arrives after the old one (Ali Raza)": ["cvs/Ali Raza CV.pdf","cvs/Ali-Raza-Resume.docx"],
+  "Updated CV arrives before the old one (Hira Qureshi)": ["cvs/Hira Qureshi - Automation Engineer.pdf","cvs/Hira_Qureshi_CV.docx"],
+  "CV with no email (Kofi Mensah)": ["cvs/Kofi_Mensah_CV.docx"],
+  "Unreadable files (blurry photo + old .doc)": ["extra-tests/blurry-phone-photo-CV.pdf","extra-tests/old-word-format-CV.doc"],
 };
 
 const form = $input.first().json;

@@ -38,6 +38,9 @@ Architecture
 - The build refuses to write a workflow whose Code nodes don't compile (this caught a real bug).
 - Every SQL value passes through one escaping function; a name like `O'Brien'); drop table candidates;--` is stored as text (tested).
 - One outbox + one sender (no n8n "Wait" nodes), because a waiting execution can't be cancelled when a candidate replies.
+- Every n8n node is named "Name (Node type)", e.g. `Read the file (Code in JavaScript)`, and the code refers to nodes by those names.
+- Workflow 1 is laid out in rows (main path, same file, PDF, scan, problems, Slack) so no node hides another.
+- Workflow 0 starts from a form: Test or Production, and which test case to send (all 60 CVs or one messy case).
 
 AI (Gemini, free tier)
 - Gemini 2.5 Flash through plain HTTP nodes with a JSON schema, because it is free, reads PDFs and images (OCR) natively, and JSON mode gives a fixed shape that code can check.

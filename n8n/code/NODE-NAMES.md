@@ -126,7 +126,7 @@ Name every node exactly like this: the code refers to other nodes by these names
 - Load settings (Postgres)
 - Claim due emails (Postgres)
 - Anything to send? (If)
-- Send email (Gmail) (Gmail)
+- Send email (Gmail)
 - Build mark-sent SQL (Code in JavaScript)
 - Build mark-failed SQL (Code in JavaScript)
 - Mark sent (Postgres)

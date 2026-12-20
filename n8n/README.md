@@ -2,7 +2,7 @@
 
 | File | What it does | Runs when |
 |---|---|---|
-| `AA-RC-0-Load-Test-CVs` | Downloads the 60 test CVs from GitHub and posts them to workflow 1 | You click Execute |
+| `AA-RC-0-Load-Test-CVs` | A form with 2 dropdowns (Test / Production, and which test case: all 60 CVs or one messy case); downloads those CVs from GitHub and posts them to workflow 1 | You submit the form |
 | `AA-RC-1-CV-Intake` | Reads a CV (Word in code, PDF via n8n, scans via Gemini OCR), checks the facts, saves: new / updated / duplicate / older / unreadable | A file is posted to `/webhook/aa-rc-cv` |
 | `AA-RC-2-Call-Notes-to-JD` | Writes the JD from call notes, checks every requirement is quoted from the call, posts it to Slack for approval | Notes are posted to `/webhook/aa-rc-role` |
 | `AA-RC-3-Slack-Buttons` | Approve/Reject JD → client email + top-5 shortlist; Approve outreach/Skip → GoHighLevel + 3 emails | A recruiter clicks a Slack button (`/webhook/aa-rc-slack`) |

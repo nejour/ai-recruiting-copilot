@@ -74,7 +74,7 @@ In workflows 1, 2, 3, 4, 5, 6 and 8: Workflow settings → **Error workflow** �
 Activate workflows **1, 2, 3, 4, 5, 6, 8**. Workflow 0 is run by hand.
 
 ## Step 5. Load the data (15 min)
-1. **CVs**: either open `AA-RC-0 Load Test CVs`, edit the two lines in "List the CV files" (your GitHub raw address after Step 6.1, and the webhook) and click Execute; or on your laptop create `.env` from `.env.example` and run `npm run upload:cvs` (60 files, 8 s apart, about 9 minutes). Expected at the end: **55 new, 3 duplicate, 1 updated, 1 older_version**.
+1. **CVs**: either open `AA-RC-0 Load Test CVs`, check the two lines at the top of "List the CV files" (your GitHub raw address and your n8n address), then open the form and pick Production + "All 60 CVs" (or one messy case; Test sends only the first file to the test address); or on your laptop create `.env` from `.env.example` and run `npm run upload:cvs` (60 files, 8 s apart, about 9 minutes). Expected at the end: **55 new, 3 duplicate, 1 updated, 1 older_version**.
    Then `node scripts/upload-cvs.mjs data/extra-tests` → 2 × **unreadable** (flagged in Slack).
 2. **Check** Slack #aa-recruiting: notes for the duplicates, the update, the older CV, the scan (read by OCR) and the 2 unreadable files.
 3. **Roles**: the portal's *Add a role* page (after Step 6), or `npm run send:transcripts`. Each transcript → a JD in Slack with Approve / Reject.

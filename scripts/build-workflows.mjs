@@ -8,6 +8,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import crypto from "node:crypto";
 import * as SQL from "../lib/sql.mjs";
+import { suffixWorkflow } from "./export-code-nodes.mjs";
+import { layoutCvIntake } from "./layout-rc1.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "n8n");
@@ -780,14 +782,60 @@ return [{ json: { sql: sqlSyncStages(rows) } }];`), [8, 1.2]);
 function loader() {
   const wf = new WF("RC-0 Load Test CVs");
   const files = fs.readdirSync(path.join(ROOT, "data", "cvs")).sort();
-  wf.sticky("## 0. Load the 60 test CVs (click Execute workflow)\nDownloads each CV from your GitHub repo (`data/cvs/`) and posts it to workflow 1, one every 8 seconds (Gemini's free tier allows ~10 requests a minute). Takes about 9 minutes.\n\n**Edit the first Code node once**: your repo's raw address and your n8n webhook address. Activate workflow 1 first.", [0, -1.5], 700, 260, 4);
-  wf.add("Click to load the CVs", "n8n-nodes-base.manualTrigger", 1, {}, [0, 0]);
-  N.code(wf, "List the CV files", `
+  const CASES = [
+    ["All 60 CVs", null],
+    ["One normal CV (Mona Adel)", ["cvs/Adel, Mona - CV.pdf"]],
+    ["Scanned CV (Joy Bautista)", ["cvs/Joy Bautista - scanned CV.pdf"]],
+    ["Same file twice (Omar Haddad)", ["cvs/Omar_Haddad_CV.pdf", "cvs/CV - Omar Haddad (1).pdf"]],
+    ["Same CV as PDF and Word (Valentina Rojas)", ["cvs/Valentina_Rojas_CV.pdf", "cvs/Valentina Rojas - Resume.docx"]],
+    ["Same phone, different email (Mariana Silva)", ["cvs/Mariana_Silva_CV.pdf", "cvs/Mariana S - Paid Media.docx"]],
+    ["Updated CV arrives after the old one (Ali Raza)", ["cvs/Ali Raza CV.pdf", "cvs/Ali-Raza-Resume.docx"]],
+    ["Updated CV arrives before the old one (Hira Qureshi)", ["cvs/Hira Qureshi - Automation Engineer.pdf", "cvs/Hira_Qureshi_CV.docx"]],
+    ["CV with no email (Kofi Mensah)", ["cvs/Kofi_Mensah_CV.docx"]],
+    ["Unreadable files (blurry photo + old .doc)", ["extra-tests/blurry-phone-photo-CV.pdf", "extra-tests/old-word-format-CV.doc"]],
+  ];
+  for (const [, list] of CASES) for (const f of list || []) if (!fs.existsSync(path.join(ROOT, "data", f))) throw new Error("RC-0 test case file missing: " + f);
+  wf.sticky("## 0. Load test CVs (open the form, pick what to send)\n**Environment**: *Test* sends to n8n's test address (open workflow 1 and click *Listen for test event* first; n8n takes one file per click, so only the first file of the case is sent). *Production* sends every file of the case to the live address (workflow 1 must be active), one every 8 seconds.\n\n**Test case**: all 60 CVs, or one of the messy cases (scan, duplicates, updated CVs, no email, unreadable files).\n\nEdit the two lines at the top of *List the CV files* once: your repo's raw address and your n8n address.", [0, -1.7], 760, 300, 4);
+  wf.add("Choose what to load (On form submission)", "n8n-nodes-base.formTrigger", 2.2, {
+    formTitle: "AA-RC Load Test CVs",
+    formDescription: "Sends made-up test CVs to workflow 1 (CV Intake).",
+    formFields: { values: [
+      { fieldLabel: "Environment", fieldType: "dropdown", fieldOptions: { values: [{ option: "Test" }, { option: "Production" }] }, requiredField: true },
+      { fieldLabel: "Test case", fieldType: "dropdown", fieldOptions: { values: CASES.map(([c]) => ({ option: c })) }, requiredField: true },
+    ] },
+    responseMode: "onReceived",
+    options: {},
+  }, [0, 0], { webhookId: uuid("aa-rc-0-form") });
+  const casesJs = "{\n" + CASES.map(([c, list]) => `  ${JSON.stringify(c)}: ${list ? JSON.stringify(list) : "ALL_60.map((f) => 'cvs/' + f)"},`).join("\n") + "\n}";
+  N.code(wf, "List the CV files", `// Reads the two dropdowns of "Choose what to load (On form submission)".
+
 // EDIT THESE TWO LINES ONCE:
-const RAW = 'https://raw.githubusercontent.com/nejour/ai-recruiting-copilot/main/data/cvs/';
-const WEBHOOK = 'https://n8ndemo.remotelyx.com/webhook/aa-rc-cv';
-const FILES = ${JSON.stringify(files)};
-return FILES.map((f) => ({ json: { file_name: f, url: RAW + encodeURIComponent(f), webhook: WEBHOOK } }));`, [1, 0]);
+const REPO = 'https://raw.githubusercontent.com/nejour/ai-recruiting-copilot/main/data/';
+const N8N = 'https://n8ndemo.remotelyx.com';
+
+const ALL_60 = ${JSON.stringify(files)};
+
+// The dropdown text must match these keys exactly. Files are sent in this order.
+const CASES = ${casesJs};
+
+const form = $input.first().json;
+const env = String(form['Environment'] || '').trim();
+const pick = String(form['Test case'] || '').trim();
+
+if (env !== 'Test' && env !== 'Production') throw new Error('Environment must be Test or Production, got: ' + env);
+if (!CASES[pick]) throw new Error('Unknown test case: ' + pick + '. Allowed: ' + Object.keys(CASES).join(' | '));
+
+// Test = n8n's test URL: AA-RC-1 must be open with "Listen for test event" clicked.
+// n8n's test URL takes ONE call per click, so Test mode sends only the first file.
+// Production = the live URL: AA-RC-1 must be Active. Every file of the case is sent.
+const webhook = N8N + (env === 'Test' ? '/webhook-test/aa-rc-cv' : '/webhook/aa-rc-cv');
+const files = env === 'Test' ? CASES[pick].slice(0, 1) : CASES[pick];
+
+return files.map((p) => {
+  const file_name = p.split('/').pop();
+  const folder = p.slice(0, p.length - file_name.length);
+  return { json: { environment: env, test_case: pick, file_name, url: REPO + folder + encodeURIComponent(file_name), webhook } };
+});`, [1, 0]);
   N.http(wf, "Download the CV", { method: "GET", url: "={{ $json.url }}", retry: 2 }, [2, 0], {});
   wf.nodes.find((n) => n.name === "Download the CV").parameters.options = { response: { response: { responseFormat: "file", outputPropertyName: "data" } } };
   wf.add("Post it to workflow 1", "n8n-nodes-base.httpRequest", 4.2, {
@@ -800,7 +848,7 @@ return FILES.map((f) => ({ json: { file_name: f, url: RAW + encodeURIComponent(f
     options: { batching: { batch: { batchSize: 1, batchInterval: 8000 } }, response: { response: { neverError: true } }, timeout: 180000 },
   }, [3, 0], { credentials: CRED.secret });
   N.code(wf, "Show results", `return $input.all().map((i, n) => ({ json: { file: $('List the CV files').all()[n].json.file_name, outcome: i.json.outcome, person: i.json.person, note: i.json.note || i.json.error } }));`, [4, 0]);
-  wf.chain("Click to load the CVs", "List the CV files", "Download the CV", "Post it to workflow 1", "Show results");
+  wf.chain("Choose what to load (On form submission)", "List the CV files", "Download the CV", "Post it to workflow 1", "Show results");
   return wf;
 }
 
@@ -811,7 +859,8 @@ if (process.argv[1] && process.argv[1].endsWith("build-workflows.mjs")) {
   for (const f of fs.readdirSync(OUT)) if (f.endsWith(".json")) fs.unlinkSync(path.join(OUT, f));
   const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
   for (const wf of ALL()) {
-    const j = wf.toJSON();
+    const j = suffixWorkflow(wf.toJSON());
+    if (j.name === "AA-RC-1 CV Intake") layoutCvIntake(j);
     for (const n of j.nodes.filter((x) => x.type === "n8n-nodes-base.code")) {
       try { new AsyncFunction("$input", "$json", "$", n.parameters.jsCode); }
       catch (e) { console.error(`Code node "${n.name}" in ${j.name} does not compile: ${e.message}`); process.exit(1); }
