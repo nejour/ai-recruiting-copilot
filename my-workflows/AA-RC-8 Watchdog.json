@@ -1,0 +1,306 @@
+{
+  "name": "AA-RC-8 Watchdog",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
+      },
+      "id": "baedaf5e-f2ba-457e-9779-1b816e44198b",
+      "name": "Every 15 minutes (Schedule Trigger)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -16,
+        416
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "select * from app_settings",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        208,
+        416
+      ],
+      "id": "e4b24a8b-4138-4dd5-8825-6bf02c865e8c",
+      "name": "Load settings (Execute a SQL query)",
+      "executeOnce": true,
+      "credentials": {
+        "postgres": {
+          "id": "qy9GPRfPZaw8ItZb",
+          "name": "AA-RC Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "with s as (select * from app_settings),\nsilent as (\n  update pipeline pl set stage = 'Closed - No Response', stage_changed_at = now()\n  from s where pl.stage = 'Contacted' and pl.replied_at is null\n    and not exists (select 1 from messages m where m.pipeline_id = pl.id and m.status in ('pending','sending'))\n    and (select max(sent_at) from messages m where m.pipeline_id = pl.id) < now() - make_interval(days => coalesce(nullif(s.no_response_days, '')::int, 4))\n  returning pl.id, pl.ghl_opportunity_id, pl.candidate_id, pl.role_id\n),\nfound as (\n  select 'file-stuck:' || id as alert_key, 'error' as level, 'CV stuck while reading' as title, file_name || ' was received ' || to_char(received_at, 'YYYY-MM-DD HH24:MI') || ' and never finished. Upload it again.' as details\n    from cv_files where status = 'received' and received_at < now() - interval '15 minutes'\n  union all\n  select 'msg-stuck:' || id, 'error', 'Email stuck in sending', kind || ' to ' || coalesce(sent_to, to_email) || ' has been sending since ' || to_char(claimed_at, 'HH24:MI') || '. Check Gmail before resending.'\n    from messages where status = 'sending' and claimed_at < now() - interval '10 minutes'\n  union all\n  select 'msg-overdue:' || id, 'warn', 'Email overdue', kind || ' to ' || to_email || ' was due ' || to_char(send_at, 'YYYY-MM-DD HH24:MI') || ' and is still waiting.'\n    from messages where status = 'pending' and send_at < now() - interval '15 minutes'\n  union all\n  select 'sender-down:' || to_char(now(), 'YYYY-MM-DD-HH24'), 'error', 'Email sender not running', 'The Email Sender workflow last ran ' || coalesce(to_char((select last_run_at from heartbeats where name = 'sender'), 'YYYY-MM-DD HH24:MI'), 'never') || '. Check it is active in n8n.'\n    where coalesce((select last_run_at from heartbeats where name = 'sender'), 'epoch') < now() - interval '10 minutes'\n      and exists (select 1 from messages where status = 'pending')\n  union all\n  select 'jd-waiting:' || id, 'warn', 'JD waiting for approval', title || ' (' || coalesce(client_company, '') || ') has been waiting in Slack for over 24 hours.'\n    from roles where status = 'jd_pending' and created_at < now() - interval '24 hours'\n  union all\n  select 'closed-silent:' || id, 'info', 'No reply after the full sequence', 'Moved to Closed - No Response.' from silent\n),\nins as (insert into alerts (alert_key, level, title, details) select * from found on conflict (alert_key) do nothing returning *)\nselect alert_key, level, title, details, null::text as ghl_opportunity_id from ins\nunion all\nselect null, null, null, null, ghl_opportunity_id from silent where ghl_opportunity_id is not null",
+        "options": {}
+      },
+      "id": "27beb9ee-cef2-4280-b3a9-e64dcec4a51f",
+      "name": "Find new problems (Execute a SQL query)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        448,
+        416
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "qy9GPRfPZaw8ItZb",
+          "name": "AA-RC Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "dbd14700-608b-4ba0-a5b4-84f5d66bc9af",
+              "leftValue": "={{ $json.any }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        864,
+        416
+      ],
+      "id": "10f1081f-dcb0-48e7-9c16-fe776637981a",
+      "name": "Anything to report? (If)"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Load settings (Execute a SQL query)').first().json.slack_api_base }}/chat.postMessage",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ channel: $('Load settings (Execute a SQL query)').first().json.slack_channel, text: $('Sort them (Code in JavaScript)').first().json.text }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "e7119398-7a6a-4422-8d66-8c23d450d697",
+      "name": "Alert: watchdog (HTTP Request)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1072,
+        400
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "vNuECwHZd8NfVuYD",
+          "name": "AA-RC Slack bot token"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Load settings (Execute a SQL query)').first().json.alert_email }}",
+        "subject": "=[AA-RC alert] Alert: watchdog",
+        "message": "={{ '<pre style=\"font:14px/1.5 monospace;white-space:pre-wrap\">' + String($('Sort them (Code in JavaScript)').first().json.text).replace(/</g,'&lt;') + '</pre><p>Slack could not be reached, so this alert came by email.</p>' }}",
+        "options": {
+          "appendAttribution": false,
+          "senderName": "={{ $('Load settings (Execute a SQL query)').first().json.recruiter_name ? $('Load settings (Execute a SQL query)').first().json.recruiter_name + ' (' + $('Load settings (Execute a SQL query)').first().json.agency_name + ')' : 'Recruiting' }}"
+        }
+      },
+      "id": "6072952e-41c2-47e9-baf8-7e07c7615499",
+      "name": "Alert: watchdog (email backup) (Send a message)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1440,
+        416
+      ],
+      "webhookId": "e3f1c9dc-5f61-43cc-a3c9-fe98c3b70c2c",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "1mln8Pff9hhE73rk",
+          "name": "AA-RC Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "if ($json.ok === false) throw new Error('Slack: ' + $json.error); return $input.all();"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1248,
+        272
+      ],
+      "id": "e9efd521-19bc-4aba-b488-547fc9d78c0d",
+      "name": "Did Slack accept it? (Code in JavaScript)",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Row 1 only: turns the problems found into one Slack message.\nconst rows = $input.all().map((i) => i.json);\nconst alerts = rows.filter((r) => r.alert_key);\nconst icon = (l) => (l === 'error' ? '🚨' : l === 'info' ? 'ℹ️' : '⚠️');\nreturn [{ json: { any: alerts.length > 0,\n  text: '*Watchdog: ' + alerts.length + ' new item(s)*\\n' + alerts.map((r) => icon(r.level) + ' *' + r.title + '*: ' + r.details).join('\\n') } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        656,
+        416
+      ],
+      "id": "bcd55335-e13a-4022-a4da-91de5954a60c",
+      "name": "Sort them (Code in JavaScript)"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Every 15 minutes (Schedule Trigger)": {
+      "main": [
+        [
+          {
+            "node": "Load settings (Execute a SQL query)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load settings (Execute a SQL query)": {
+      "main": [
+        [
+          {
+            "node": "Find new problems (Execute a SQL query)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find new problems (Execute a SQL query)": {
+      "main": [
+        [
+          {
+            "node": "Sort them (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anything to report? (If)": {
+      "main": [
+        [
+          {
+            "node": "Alert: watchdog (HTTP Request)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alert: watchdog (HTTP Request)": {
+      "main": [
+        [
+          {
+            "node": "Did Slack accept it? (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Alert: watchdog (email backup) (Send a message)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Did Slack accept it? (Code in JavaScript)": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Alert: watchdog (email backup) (Send a message)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sort them (Code in JavaScript)": {
+      "main": [
+        [
+          {
+            "node": "Anything to report? (If)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "AG4UIECo3uGZlSG1",
+    "timezone": "Asia/Beirut",
+    "callerPolicy": "workflowsFromSameOwner",
+    "executionTimeout": 300,
+    "availableInMCP": false,
+    "redactCallerExecutions": true
+  },
+  "versionId": "e8b9464a-b3f2-4327-aa7e-0865a8c1cdba",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c3005fb383106b154c0cabcf7e6068a406c213ecf488ca0f944eb6a0246db863"
+  },
+  "nodeGroups": [],
+  "id": "exvMUJdh9r6Hqnic",
+  "tags": []
+}
