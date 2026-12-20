@@ -10,8 +10,8 @@ const SRC = new URL("../../n8n/", import.meta.url);
 fs.mkdirSync(path.join(OUT, "wf"), { recursive: true });
 
 const creds = [
-  { id: "aaRcSupabase0001", name: "AA-RC Supabase", type: "postgres", data: { host: "127.0.0.1", port: 5433, database: "rc", user: "postgres", password: "x", ssl: "disable" } },
-  { id: "aaRcGeminiKey001", name: "AA-RC Gemini key", type: "httpHeaderAuth", data: { name: "x-goog-api-key", value: "test-gemini-key" } },
+  { id: "qy9GPRfPZaw8ItZb", name: "AA-RC Supabase", type: "postgres", data: { host: "127.0.0.1", port: 5433, database: "rc", user: "postgres", password: "x", ssl: "disable" } },
+  { id: "1SpvFffNw8pXsfh9", name: "AA-RC Gemini key", type: "httpHeaderAuth", data: { name: "x-goog-api-key", value: "test-gemini-key" } },
   { id: "aaRcSlackBot0001", name: "AA-RC Slack bot token", type: "httpHeaderAuth", data: { name: "Authorization", value: "Bearer xoxb-test" } },
   { id: "aaRcGhlKey000001", name: "AA-RC GHL Private Integration", type: "httpHeaderAuth", data: { name: "Authorization", value: "Bearer pit-test" } },
   { id: "Eh3axdnXwADc4lNI", name: "AA-RC Webhook Secret", type: "httpHeaderAuth", data: { name: "X-AA-Secret", value: "test-secret" } },

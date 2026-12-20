@@ -185,7 +185,7 @@
       ],
       "credentials": {
         "postgres": {
-          "id": "aaRcSupabase0001",
+          "id": "qy9GPRfPZaw8ItZb",
           "name": "AA-RC Supabase"
         }
       },
@@ -207,7 +207,7 @@
       ],
       "credentials": {
         "postgres": {
-          "id": "aaRcSupabase0001",
+          "id": "qy9GPRfPZaw8ItZb",
           "name": "AA-RC Supabase"
         }
       }
@@ -276,7 +276,7 @@
       ],
       "credentials": {
         "postgres": {
-          "id": "aaRcSupabase0001",
+          "id": "qy9GPRfPZaw8ItZb",
           "name": "AA-RC Supabase"
         }
       }
@@ -515,7 +515,7 @@
       ],
       "credentials": {
         "httpHeaderAuth": {
-          "id": "aaRcGeminiKey001",
+          "id": "1SpvFffNw8pXsfh9",
           "name": "AA-RC Gemini key"
         }
       },
@@ -595,7 +595,7 @@
       ],
       "credentials": {
         "httpHeaderAuth": {
-          "id": "aaRcGeminiKey001",
+          "id": "1SpvFffNw8pXsfh9",
           "name": "AA-RC Gemini key"
         }
       },
@@ -668,7 +668,7 @@
       ],
       "credentials": {
         "postgres": {
-          "id": "aaRcSupabase0001",
+          "id": "qy9GPRfPZaw8ItZb",
           "name": "AA-RC Supabase"
         }
       }
@@ -702,7 +702,7 @@
       ],
       "credentials": {
         "postgres": {
-          "id": "aaRcSupabase0001",
+          "id": "qy9GPRfPZaw8ItZb",
           "name": "AA-RC Supabase"
         }
       }

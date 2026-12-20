@@ -17,8 +17,8 @@ const PREFIX = "AA-";
 
 // ---------- credentials (you pick the real ones after import) ----------
 export const CRED = {
-  postgres: { postgres: { id: "aaRcSupabase0001", name: "AA-RC Supabase" } },
-  gemini: { httpHeaderAuth: { id: "aaRcGeminiKey001", name: "AA-RC Gemini key" } },
+  postgres: { postgres: { id: "qy9GPRfPZaw8ItZb", name: "AA-RC Supabase" } },
+  gemini: { httpHeaderAuth: { id: "1SpvFffNw8pXsfh9", name: "AA-RC Gemini key" } },
   slack: { httpHeaderAuth: { id: "aaRcSlackBot0001", name: "AA-RC Slack bot token" } },
   ghl: { httpHeaderAuth: { id: "aaRcGhlKey000001", name: "AA-RC GHL Private Integration" } },
   secret: { httpHeaderAuth: { id: "Eh3axdnXwADc4lNI", name: "AA-RC Webhook Secret" } },
