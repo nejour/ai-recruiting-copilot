@@ -71,7 +71,7 @@ Workflows → ⋮ → Import from File → each file in `n8n/`. In every workflo
 In workflows 1, 2, 3, 4, 5, 6, 8 and 9: Workflow settings → **Error workflow** → `AA-RC-7 Error Alerts`. Open workflow 7 and edit the 2 fallback lines in "Write the alert" (your channel and email). **Don't activate workflow 7** (n8n runs it by itself on errors).
 
 ### 4.4 Activate
-Activate workflows **1, 2, 3, 4, 5, 6, 8**. Workflow 0 is run by hand.
+Activate workflows **1, 2, 3, 4, 5, 6, 8, 9**. Workflow 0 is run by hand.
 
 ## Step 5. Load the data (15 min)
 1. **CVs**: either open `AA-RC-0 Load Test CVs`, check the two lines at the top of "List the CV files" (your GitHub raw address and your n8n address), then open the form and pick Production + "All 60 CVs" (or one messy case; Test sends only the first file to the test address); or on your laptop create `.env` from `.env.example` and run `npm run upload:cvs` (60 files, 8 s apart, about 9 minutes). Expected at the end: **55 new, 3 duplicate, 1 updated, 1 older_version**.
