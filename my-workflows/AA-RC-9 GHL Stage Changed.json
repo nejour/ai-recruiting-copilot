@@ -1,0 +1,334 @@
+{
+  "name": "AA-RC-9 GHL Stage Changed",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 9. GHL tells n8n when a card moves\nGHL workflow **AA-RC Stage changed → n8n** (trigger: Pipeline Stage Changed) posts here with a shared secret.\n\nn8n copies the new stage to the database. If the candidate is moved past *Contacted* (e.g. Replied after a phone call), the planned emails are **cancelled** and the recruiter is told in Slack.\n\nNo loop: this workflow never calls GHL. When our own webhook moves a card, GHL reports the same stage and nothing changes.",
+        "height": 300,
+        "width": 420
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        80
+      ],
+      "id": "096482d7-16f9-4b67-bcd0-f7825ebfbd33",
+      "name": "Note 0"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "aa-rc-ghl-stage",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        420
+      ],
+      "id": "79e6683e-e3ee-4324-8e61-9e7be5a74444",
+      "name": "GHL stage changed (Webhook)",
+      "webhookId": "eaac1a88-ba4d-495b-97ee-f982fcfa5510"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "select * from app_settings",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        220,
+        420
+      ],
+      "id": "b5ebca9b-ff6d-4142-95fb-318a100572c4",
+      "name": "Load settings (Execute a SQL query)",
+      "credentials": {
+        "postgres": {
+          "id": "qy9GPRfPZaw8ItZb",
+          "name": "AA-RC Supabase"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Reads what GoHighLevel sent when a card moved, checks the shared secret, and prepares the SQL.\n// GHL field names vary, so several spellings are accepted (GHL itself writes \"pipleline_stage\").\nfunction sqlText(v) {\n  if (v === undefined || v === null) return \"null\";\n  return \"'\" + String(v).replace(/\\u0000/g, \"\").replace(/'/g, \"''\") + \"'\";\n}\nfunction same(a, b) {\n  a = String(a || ''); b = String(b || '');\n  let d = a.length ^ b.length;\n  for (let i = 0; i < Math.max(a.length, b.length); i++) d |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0);\n  return d === 0;\n}\nconst s = $('Load settings (Execute a SQL query)').first().json;\nconst b = $('GHL stage changed (Webhook)').first().json.body || {};\nconst cd = b.customData || b.custom_data || {};\nconst opp = b.opportunity || {};\nconst pick = (...v) => { for (const x of v) if (x !== undefined && x !== null && String(x).trim() !== '') return String(x).trim(); return ''; };\nconst secret = pick(cd.secret, b.secret);\nconst email = pick(cd.email, b.email, b.contact && b.contact.email).toLowerCase();\nconst oppName = pick(cd.opportunity_name, b.opportunity_name, opp.name);\nconst stage = pick(cd.stage, b.pipleline_stage, b.pipeline_stage, b.pipeline_stage_name, b.stage_name, b.stage, opp.pipeline_stage_name, opp.stage_name);\nconst pipeName = pick(cd.pipeline, b.pipeline_name, opp.pipeline_name);\n\nif (!s.ghl_inbound_secret) return [{ json: { ok: false, why: 'the ghl_inbound_secret setting is empty' } }];\nif (!same(secret, s.ghl_inbound_secret)) return [{ json: { ok: false, why: 'wrong or missing secret' } }];\nif (pipeName && s.ghl_pipeline_name && pipeName.toLowerCase() !== String(s.ghl_pipeline_name).toLowerCase()) return [{ json: { ok: false, ignore: true, why: 'another pipeline: ' + pipeName } }];\nif (!email || !stage) return [{ json: { ok: false, why: 'GHL sent no ' + (!email ? 'email' : 'stage') + '. Fields received: ' + Object.keys(b).join(', ').slice(0, 300) } }];\n\nconst S = sqlText(stage), E = sqlText(email), O = sqlText(oppName);\nreturn [{ json: { ok: true, email, stage, opportunity_name: oppName, sql: `with target as (\n  select pl.id, pl.stage as old_stage, pl.candidate_id, pl.role_id, c.full_name, r.title\n  from pipeline pl join candidates c on c.id = pl.candidate_id join roles r on r.id = pl.role_id\n  where lower(coalesce(pl.to_email, '')) = ${E} or ${E} = any (select lower(x) from unnest(c.emails) x)\n  order by (left('AA-' || c.full_name || ' → ' || r.title || coalesce(' (' || r.client_company || ')', ''), 120) = ${O}) desc, pl.created_at desc\n  limit 1\n), u as (\n  update pipeline pl set stage = ${S}, stage_changed_at = now(),\n    replied_at = case when ${S} = 'Replied' then coalesce(pl.replied_at, now()) else pl.replied_at end\n  from target t where pl.id = t.id and pl.stage <> ${S} returning pl.id\n), c as (\n  update messages set status = 'cancelled', cancel_reason = 'moved in GoHighLevel to ' || ${S}, cancelled_at = now()\n  where pipeline_id in (select id from u) and status = 'pending' and ${S} not in ('Outreach Approved', 'Contacted') returning id\n), a as (\n  insert into activity (role_id, candidate_id, text)\n  select t.role_id, t.candidate_id, 'Moved in GoHighLevel: ' || t.old_stage || ' → ' || ${S} from target t where exists (select 1 from u)\n)\nselect (select count(*) from target)::int = 1 as found, (select count(*) from u)::int = 1 as changed, (select count(*) from c)::int as cancelled,\n  (select full_name from target) as name, (select title from target) as role_title, (select old_stage from target) as old_stage, ${S}::text as new_stage` } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        420
+      ],
+      "id": "6001f41e-b411-4724-a559-197be9341f1f",
+      "name": "Read GHL data (Code in JavaScript)"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6949c2de-4f61-4613-b6f6-3e326ffbffe7",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        420
+      ],
+      "id": "3e8b252f-c559-4fd1-b192-870753f6b5d1",
+      "name": "Trusted? (If)"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "={{ $json.sql }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        880,
+        320
+      ],
+      "id": "b5d01895-6cd4-4819-a6cd-a4eca76a7c72",
+      "name": "Update the stage (Execute a SQL query)",
+      "credentials": {
+        "postgres": {
+          "id": "qy9GPRfPZaw8ItZb",
+          "name": "AA-RC Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e7768648-0f7a-4f05-beeb-da6c1cdb3557",
+              "leftValue": "={{ $json.changed }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        320
+      ],
+      "id": "2b4e9500-c850-4ade-a521-8cf1bbe0110e",
+      "name": "Changed? (If)"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Load settings (Execute a SQL query)').first().json.slack_api_base }}/chat.postMessage",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ channel: $('Load settings (Execute a SQL query)').first().json.slack_channel, text: '🔀 *' + $json.name + '* (' + $json.role_title + ') was moved in GoHighLevel: ' + $json.old_stage + ' → *' + $json.new_stage + '*.' + ($json.cancelled ? ' ' + $json.cancelled + ' planned email(s) cancelled.' : '') }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        300
+      ],
+      "id": "1cdaf680-f6c1-4d6d-9d13-adb4924ac498",
+      "name": "Slack: tell the recruiter (HTTP Request)",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "vNuECwHZd8NfVuYD",
+          "name": "AA-RC Slack bot token"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Not trusted: record it once per hour as an alert (the watchdog posts it to Slack). Another pipeline is ignored.\nfunction sqlText(v) {\n  if (v === undefined || v === null) return \"null\";\n  return \"'\" + String(v).replace(/\\u0000/g, \"\").replace(/'/g, \"''\") + \"'\";\n}\nconst r = $input.first().json;\nif (r.ignore) return [];\nreturn [{ json: { sql: `insert into alerts (alert_key, level, title, details) values ('ghl-inbound:' || to_char(now(), 'YYYY-MM-DD-HH24'), 'warn', 'GoHighLevel message refused', left(${sqlText('A \"card moved\" message from GoHighLevel was refused: ' + r.why + '. Check the GHL workflow \"AA-RC Stage changed → n8n\" and the ghl_inbound_secret setting.')}, 800)) on conflict (alert_key) do nothing returning alert_key` } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        540
+      ],
+      "id": "f59e27ef-efa5-4f89-a9db-0ce0964e7e44",
+      "name": "Why refused? (Code in JavaScript)"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "={{ $json.sql }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        1100,
+        540
+      ],
+      "id": "bb468ca6-7c7d-4057-8856-6576f31398dd",
+      "name": "Log refused message (Execute a SQL query)",
+      "credentials": {
+        "postgres": {
+          "id": "qy9GPRfPZaw8ItZb",
+          "name": "AA-RC Supabase"
+        }
+      },
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "GHL stage changed (Webhook)": {
+      "main": [
+        [
+          {
+            "node": "Load settings (Execute a SQL query)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load settings (Execute a SQL query)": {
+      "main": [
+        [
+          {
+            "node": "Read GHL data (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read GHL data (Code in JavaScript)": {
+      "main": [
+        [
+          {
+            "node": "Trusted? (If)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Trusted? (If)": {
+      "main": [
+        [
+          {
+            "node": "Update the stage (Execute a SQL query)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Why refused? (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update the stage (Execute a SQL query)": {
+      "main": [
+        [
+          {
+            "node": "Changed? (If)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Changed? (If)": {
+      "main": [
+        [
+          {
+            "node": "Slack: tell the recruiter (HTTP Request)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Why refused? (Code in JavaScript)": {
+      "main": [
+        [
+          {
+            "node": "Log refused message (Execute a SQL query)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "errorWorkflow": "AG4UIECo3uGZlSG1",
+    "timezone": "Asia/Beirut",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "tags": []
+}

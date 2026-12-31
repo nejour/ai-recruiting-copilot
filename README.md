@@ -15,7 +15,8 @@ Candidate replies ─► n8n 6 (Gmail, every min) ─► emails 2-3 cancelled, s
 CVs (PDF / Word / scan) ─► portal "Upload CVs" or npm run upload:cvs ─► n8n 1 ─► text (Word in code, PDF via n8n, scans via Gemini OCR)
         ─► Gemini reads the facts ─► code drops anything not in the CV ─► one DB function: new / updated (replaces) / duplicate / older / unreadable (flagged)
 "/aa-ask who has 3+ years of GHL and speaks Arabic?" ─► n8n 4 ─► Gemini turns it into requirements ─► code matches, scores, explains ─► Slack
-n8n 7 alerts on any crash (Slack, email if Slack is down) · n8n 8 (every 15 min) finds silent problems and copies manual GHL stage moves back
+n8n 7 alerts on any crash (Slack, email if Slack is down) · n8n 8 (every 15 min) finds silent problems and closes silent candidates
+GHL card moved by hand ─► GHL workflow "AA-RC Stage changed → n8n" ─► n8n 9 ─► stage copied to the DB, planned emails cancelled if past Contacted, Slack told
 Supabase (Postgres) holds CVs, roles, shortlists, pipeline, outbox, alerts ─► Vercel portal: roles + shortlists, pipeline stages, CV bank, test page
 ```
 
@@ -82,14 +83,20 @@ Job descriptions
 Outreach and pipeline
 - GHL pipeline "AA-Candidate Pipeline": Outreach Approved → Contacted → Replied → Interviewing → Submitted to Client → Placed, plus Closed - No Response and Closed - Not a Fit.
 - Candidates enter GHL only when approved (the brief: "approved candidates go into a GHL candidate pipeline"); the shortlist itself lives in Slack and the portal.
-- The automation moves the first 3 stages and "Closed - No Response"; recruiters move the rest in GHL, and the watchdog copies those moves to the portal every 15 minutes.
-- Watchdog (AA-RC-8) only alerts; GoHighLevel sync is its own workflow (AA-RC-9), so a GHL outage never blocks alerts.
-- GHL sync: the latest change wins (database newer → move the card in GHL; GHL newer → copy the stage to the database), and no GHL call while no candidate is in GHL.
+- The automation moves the first 3 stages and "Closed - No Response"; recruiters move the rest in GHL, and GHL reports each move to n8n at once (AA-RC-9).
+- n8n never calls the GHL API: the sandbox token has no API scopes (401 "not authorized for this scope"), so n8n posts to a GHL workflow ("AA-RC Sync from n8n", Inbound Webhook) that creates the contact and moves the card, as in Project 2.
+- n8n → GHL: the database changes first, then one POST per stage change (Outreach Approved, Contacted, Replied, Closed - No Response); GHL failures become an alert, emails are never blocked.
+- GHL → n8n: a second GHL workflow ("AA-RC Stage changed → n8n", trigger Pipeline Stage Changed) posts every card move to AA-RC-9 with a shared secret (`ghl_inbound_secret`).
+- A card moved past Contacted in GHL (e.g. Replied after a phone call) cancels the planned emails, so a recruiter can work in GHL directly.
+- No loop: AA-RC-9 only writes to the database; when our own POST moves a card, GHL reports the same stage and nothing changes.
+- The GHL webhook URL (`ghl_sync_url`) and `ghl_inbound_secret` live only in the settings table, never in files or workflows.
 - Every Slack post checks Slack's answer (`ok:false` comes back as HTTP 200) and falls back to email, in the watchdog too.
-- Stage ids are looked up by name each time, so recreating a stage breaks nothing.
+- GHL cards are matched by email and opportunity name ("AA-Name → Role (Client)"), so no GHL ids are needed.
 - Emails on days 0, 2 and 5 (setting `outreach_days`), then Closed - No Response after 4 more silent days.
 - Outreach emails are templates filled with facts from the CV and the approved JD, not free AI text, so nothing unchecked reaches a candidate; the client's name is not shared until the candidate replies.
 - Email through Gmail (free, and replies land in the same inbox), replies matched by Gmail thread; out-of-office and bounces are ignored.
+- The Slack reply message shows the full email (reply + quoted outreach, up to 3,000 characters).
+- A failed Gmail send retries after 2 and 4 minutes, then alerts; the error is cleared once it is sent.
 - If GoHighLevel is down when a candidate is approved, emails still go out and an alert says to add them in GHL by hand.
 - A candidate with no email in their CV can't be approved for outreach; Slack says so instead of failing silently.
 
@@ -127,7 +134,7 @@ Data (made up with AI, messy on purpose, see `data/README.md`)
 ## Known limits
 - If n8n itself is down nothing inside n8n can alert: add a free uptime monitor on the portal's `/api/portal`.
 - Gemini's free tier allows about 10 requests a minute, so bulk uploads wait 8 seconds between CVs (about 9 minutes for 60).
-- The portal is read-only for GHL: stages moved in GHL show up within 15 minutes, not instantly.
+- GHL sends back no ids, so a GHL failure is only visible in GHL's Execution logs and as an alert in n8n.
 
 ## Files
 - `my-workflows/` the workflows as built in n8n · `supabase/schema.sql` · `slack/app-manifest.yml`

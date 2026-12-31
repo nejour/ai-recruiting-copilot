@@ -1,0 +1,437 @@
+{
+  "name": "AA-RC-6 Reply Stops Outreach",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "simple": false,
+        "filters": {
+          "includeSpamTrash": false,
+          "q": "in:inbox -from:me"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "4a20ded5-6273-4a74-b859-c559d6924ada",
+      "name": "Gmail: new replies (Gmail Trigger)",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "1mln8Pff9hhE73rk",
+          "name": "AA-RC Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "{{ $json.sql_event }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        448,
+        0
+      ],
+      "id": "72660c86-2aab-48ca-98f3-5a5f541f4980",
+      "name": "Seen before? (dedupe) (Execute a SQL query)",
+      "credentials": {
+        "postgres": {
+          "id": "qy9GPRfPZaw8ItZb",
+          "name": "AA-RC Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Keeps only emails we have not handled before (Gmail can show the same email twice).\nconst read = $('Read the reply (Code in JavaScript)').all();\nreturn $input.all().map((it, i) => ({ json: { ...read[i].json, is_new: it.json.is_new } })).filter((x) => x.json.is_new);"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        0
+      ],
+      "id": "99ac759b-82b9-4e97-9e8d-c0639e6a0660",
+      "name": "Keep new replies (Code in JavaScript)"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "{{ $json.sql_reply }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        896,
+        0
+      ],
+      "id": "4cdd334a-7ec2-451a-bf7e-735d77017aa8",
+      "name": "Stop the sequence (Execute a SQL query)",
+      "credentials": {
+        "postgres": {
+          "id": "qy9GPRfPZaw8ItZb",
+          "name": "AA-RC Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "select * from app_settings",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        1120,
+        0
+      ],
+      "id": "fd3d3c64-97ef-4ea9-b152-796b8c955248",
+      "name": "Load settings (Execute a SQL query)",
+      "executeOnce": true,
+      "credentials": {
+        "postgres": {
+          "id": "qy9GPRfPZaw8ItZb",
+          "name": "AA-RC Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// One Slack message per reply. A candidate's reply also goes to GoHighLevel (stage \"Replied\").\nconst out = [];\nconst replies = $('Keep new replies (Code in JavaScript)').all();\n$('Stop the sequence (Execute a SQL query)').all().forEach((it, i) => {\n  const r = it.json, ev = replies[i] ? replies[i].json : {};\n  if (r.stopped) out.push({ json: { ...r, text: '💬 *' + r.name + '* replied about *' + r.role_title + '*. Outreach stopped (' + r.cancelled + ' planned email(s) cancelled). Over to you!' + (ev.snippet ? '\\n> ' + ev.snippet : '') } });\n  else if (r.kind === 'client_jd') out.push({ json: { stopped: false, text: '📨 The client replied to the JD for *' + r.role_title + '*: ' + (ev.snippet || ev.subject || '') } });\n});\nreturn out;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1344,
+        0
+      ],
+      "id": "ae93e41a-efff-4f73-9cd2-8f0ef4c4c918",
+      "name": "What to tell the recruiter (Code in JavaScript)"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Load settings (Execute a SQL query)').first().json.slack_api_base }}/chat.postMessage",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ channel: $('Load settings (Execute a SQL query)').first().json.slack_channel, text: $json.text }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1536,
+        96
+      ],
+      "id": "244c7fb9-7f24-4c4d-816c-d7c38a2c098c",
+      "name": "Slack: tell the recruiter (HTTP Request)",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "vNuECwHZd8NfVuYD",
+          "name": "AA-RC Slack bot token"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "a9323148-3975-40b3-9829-056f4b723f11",
+              "leftValue": "={{ $json.stopped }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1536,
+        -80
+      ],
+      "id": "06667728-6336-444d-8270-ab54b24ffaa7",
+      "name": "Move in GHL? (If)"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Builds the data for the GHL workflow \"AA-RC Sync from n8n\": same contact and card as workflows 3 and 5, new stage \"Replied\".\nconst s = $('Load settings (Execute a SQL query)').first().json;\nconst c = $json;\nconst t = (v) => (v === undefined || v === null ? '' : String(v));\nconst parts = t(c.name).trim().split(/\\s+/);\nreturn { json: { url: t(s.ghl_sync_url).trim(), body: {\n  event: 'stage_change', stage: 'Replied',\n  email: t(c.email), first_name: t(parts[0]), last_name: parts.slice(1).join(' '), full_name: t(c.name), phone: t(c.phone),\n  role: t(c.role_title), client: t(c.client_company),\n  opportunity_name: ('AA-' + t(c.name) + ' → ' + t(c.role_title) + (c.client_company ? ' (' + c.client_company + ')' : '')).slice(0, 120),\n  tag: 'AA-rc-candidate', source: 'AA Recruiting Copilot' } } };"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        -96
+      ],
+      "id": "981d7f9c-12ee-4fbf-aac3-1fb15310e5f6",
+      "name": "Build GHL data (Code in JavaScript)"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.url }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "timeout": 30001
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1984,
+        -96
+      ],
+      "id": "9b82e835-ed3e-47ba-8038-45520ab58432",
+      "name": "Send to GHL workflow (HTTP Request)",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "{{ $json.sql }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        2432,
+        -96
+      ],
+      "id": "b45dfb1a-ddc2-4263-841b-9dd8fe6d5d38",
+      "name": "Log GHL result (Execute a SQL query)",
+      "credentials": {
+        "postgres": {
+          "id": "qy9GPRfPZaw8ItZb",
+          "name": "AA-RC Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Reads each new inbox email and prepares 2 SQL queries: \"seen before?\" and \"stop the sequence\".\nfunction cleanText(v, max = 500) {\n  if (v === undefined || v === null) return null;\n  if (Array.isArray(v)) v = v.join(\", \");\n  const s = String(v).replace(/[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F]/g, \"\").replace(/[ \\t]+/g, \" \").trim();\n  if (!s) return null;\n  return s.length > max ? s.slice(0, max) : s;\n}\n\nfunction sqlText(v) {\n  if (v === undefined || v === null) return \"null\";\n  return \"'\" + String(v).replace(/\\u0000/g, \"\").replace(/'/g, \"''\") + \"'\";\n}\n\nfunction stripNul(v) {\n  if (typeof v === \"string\") return v.replace(/\\u0000/g, \"\");\n  if (Array.isArray(v)) return v.map(stripNul);\n  if (v && typeof v === \"object\") {\n    const o = {};\n    for (const [k, x] of Object.entries(v)) if (x !== undefined) o[k] = stripNul(x);\n    return o;\n  }\n  return v;\n}\n\nfunction sqlJson(obj) {\n  return sqlText(JSON.stringify(stripNul(obj ?? null))) + \"::jsonb\";\n}\n\nfunction parseAddress(v) {\n  if (!v) return null;\n  if (typeof v === \"object\") {\n    const first = (v.value && v.value[0]) || v[0] || v;\n    return first && first.address ? String(first.address).toLowerCase() : parseAddress(v.text);\n  }\n  const m = String(v).match(/<([^>]+)>/) || String(v).match(/([^\\s<>,;]+@[^\\s<>,;]+)/);\n  return m ? m[1].toLowerCase() : null;\n}\n\nconst AUTO_REPLY = /(out of (the )?office|automatic reply|auto[- ]?reply|autoreply|away from (the )?office|on vacation|delivery status notification|undeliverable|mail delivery (failed|subsystem))/i;\n\nfunction normalizeReply(item) {\n  const j = item || {};\n  const subject = cleanText(j.subject || j.Subject, 300) || \"\";\n  const from = parseAddress(j.from || j.From);\n  const headers = j.headers || {};\n  const autoHeader = String(headers[\"auto-submitted\"] || headers[\"Auto-Submitted\"] || \"\").toLowerCase();\n  const out = {\n    event_key: `reply:gmail:${j.id}`,\n    gmail_id: cleanText(j.id, 100),\n    thread_id: cleanText(j.threadId, 100),\n    from, subject,\n    // The full email (reply + quoted original), up to 3000 characters\n    snippet: cleanText(j.text || j.textPlain || j.snippet, 3000),\n    skip: null,\n  };\n  if (!out.gmail_id || !out.thread_id) out.skip = \"no Gmail message id\";\n  else if (/mailer-daemon|postmaster/i.test(from || \"\")) out.skip = \"bounce\";\n  else if (AUTO_REPLY.test(subject) || (autoHeader && autoHeader !== \"no\")) out.skip = \"automatic reply (out of office), not a person\";\n  return out;\n}\n\nfunction sqlRecordEvent(eventKey, kind, payload) {\n  return `insert into events (event_key, kind, payload) values (${sqlText(eventKey)}, ${sqlText(kind)}, ${sqlJson(payload)})\non conflict (event_key) do update set times_seen = events.times_seen + 1\nreturning (xmax = 0) as is_new, times_seen`;\n}\n\nfunction sqlReply(ev) {\n  return `with hit as (\n  select m.pipeline_id, m.role_id, m.kind from messages m where m.thread_id = ${sqlText(ev.thread_id)} and m.status = 'sent' order by m.sent_at desc limit 1\n), p as (\n  update pipeline pl set replied_at = coalesce(pl.replied_at, now()),\n    stage = case when pl.stage in ('Outreach Approved', 'Contacted') then 'Replied' else pl.stage end, stage_changed_at = now()\n  from hit where pl.id = hit.pipeline_id and pl.replied_at is null\n  returning pl.id, pl.candidate_id, pl.role_id, pl.to_email\n), c as (\n  update messages set status = 'cancelled', cancel_reason = 'candidate replied', cancelled_at = now()\n  where pipeline_id in (select id from p) and status = 'pending' returning id\n), a as (insert into activity (role_id, candidate_id, text) select role_id, candidate_id, 'Candidate replied: outreach stopped' from p)\nselect (select kind from hit) as kind, (select count(*) from p)::int = 1 as stopped, (select count(*) from c)::int as cancelled,\n  p.id as pipeline_id, p.role_id, p.candidate_id, cd.full_name as name,\n  coalesce(p.to_email, cd.emails[1]) as email, cd.phone_keys[1] as phone,\n  r.title as role_title, r.client_company\nfrom (select 1) one\nleft join p on true\nleft join candidates cd on cd.id = p.candidate_id\nleft join roles r on r.id = coalesce(p.role_id, (select role_id from hit))`;\n}\n\n// ===== this step =====\n// One item per new email in the inbox. Out-of-office and bounces are dropped here.\nreturn $input.all().map((i) => normalizeReply(i.json)).filter((ev) => !ev.skip)\n  .map((ev) => ({ json: { ...ev, sql_event: sqlRecordEvent(ev.event_key, 'reply', ev), sql_reply: sqlReply(ev) } }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "f4130394-0901-40da-ada8-8b17980e475e",
+      "name": "Read the reply (Code in JavaScript)"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// GoHighLevel accepted → activity line. Failed or no URL → an alert (the outreach is still stopped).\nfunction sqlText(v) {\n  if (v === undefined || v === null) return \"null\";\n  return \"'\" + String(v).replace(/\\u0000/g, \"\").replace(/'/g, \"''\") + \"'\";\n}\nconst b = $('Build GHL data (Code in JavaScript)').item.json;\nconst c = $('What to tell the recruiter (Code in JavaScript)').item.json;\nconst o = $json;\nif (b.url && !o.error) {\n  return { json: { sql: `insert into activity (role_id, candidate_id, text) values (${sqlText(c.role_id)}::uuid, ${sqlText(c.candidate_id)}::uuid, 'Sent to GoHighLevel: Replied') returning id` } };\n}\nconst why = !b.url ? 'the ghl_sync_url setting is empty' : (o.error.message || JSON.stringify(o.error)).slice(0, 300);\nreturn { json: { sql: `insert into alerts (alert_key, level, title, details) values (${sqlText('ghl-replied:' + c.pipeline_id)}, 'error', 'GoHighLevel not moved to Replied', left(${sqlText(c.name + ' (' + c.role_title + '): ' + why + '. Outreach was stopped; move the card to Replied by hand.')}, 800)) on conflict (alert_key) do nothing returning alert_key` } };"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2208,
+        -96
+      ],
+      "id": "c59ac716-f257-446e-aacf-49c102806907",
+      "name": "GHL: what happened? (Code in JavaScript)"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Gmail: new replies (Gmail Trigger)": {
+      "main": [
+        [
+          {
+            "node": "Read the reply (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seen before? (dedupe) (Execute a SQL query)": {
+      "main": [
+        [
+          {
+            "node": "Keep new replies (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep new replies (Code in JavaScript)": {
+      "main": [
+        [
+          {
+            "node": "Stop the sequence (Execute a SQL query)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stop the sequence (Execute a SQL query)": {
+      "main": [
+        [
+          {
+            "node": "Load settings (Execute a SQL query)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load settings (Execute a SQL query)": {
+      "main": [
+        [
+          {
+            "node": "What to tell the recruiter (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "What to tell the recruiter (Code in JavaScript)": {
+      "main": [
+        [
+          {
+            "node": "Slack: tell the recruiter (HTTP Request)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Move in GHL? (If)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Move in GHL? (If)": {
+      "main": [
+        [
+          {
+            "node": "Build GHL data (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build GHL data (Code in JavaScript)": {
+      "main": [
+        [
+          {
+            "node": "Send to GHL workflow (HTTP Request)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send to GHL workflow (HTTP Request)": {
+      "main": [
+        [
+          {
+            "node": "GHL: what happened? (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read the reply (Code in JavaScript)": {
+      "main": [
+        [
+          {
+            "node": "Seen before? (dedupe) (Execute a SQL query)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GHL: what happened? (Code in JavaScript)": {
+      "main": [
+        [
+          {
+            "node": "Log GHL result (Execute a SQL query)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "AG4UIECo3uGZlSG1",
+    "timezone": "Asia/Beirut",
+    "callerPolicy": "workflowsFromSameOwner",
+    "executionTimeout": 300,
+    "availableInMCP": false,
+    "redactCallerExecutions": true
+  },
+  "versionId": "053fe3af-881a-40fc-8e0f-f08f1fa509d2",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c3005fb383106b154c0cabcf7e6068a406c213ecf488ca0f944eb6a0246db863"
+  },
+  "nodeGroups": [],
+  "id": "YJ2d7GA2zSR1QJ5P",
+  "tags": []
+}

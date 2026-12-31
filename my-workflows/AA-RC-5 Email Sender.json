@@ -1,0 +1,606 @@
+{
+  "name": "AA-RC-5 Email Sender",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 2
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "fe39b156-994f-4bdf-85ca-e42a3785dfa7",
+      "name": "Every 2 minutes (Schedule Trigger)"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "select * from app_settings",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        224,
+        0
+      ],
+      "id": "4bf8fec5-e55a-4d37-a0ea-d3a4d6a23283",
+      "name": "Load settings (Execute a SQL query)",
+      "executeOnce": true,
+      "credentials": {
+        "postgres": {
+          "id": "qy9GPRfPZaw8ItZb",
+          "name": "AA-RC Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "with s as (select * from app_settings),\nhb as (insert into heartbeats (name, last_run_at) values ('sender', now()) on conflict (name) do update set last_run_at = now()),\ndue as (\n  select m.id,\n    case\n      when m.pipeline_id is not null and pl.replied_at is not null then 'candidate already replied'\n      when m.pipeline_id is not null and pl.stage not in ('Outreach Approved', 'Contacted') then 'candidate moved to ' || pl.stage\n      when m.role_id is not null and r.status not in ('open', 'filled') then 'role is ' || r.status\n      when m.send_at < now() - interval '24 hours' then 'more than 24 hours late'\n    end as skip_reason\n  from messages m\n  left join pipeline pl on pl.id = m.pipeline_id\n  left join roles r on r.id = m.role_id\n  where m.status = 'pending' and m.send_at <= now()\n  order by m.send_at limit 20\n  for update of m skip locked\n),\nupd as (\n  update messages m set\n    status = case when due.skip_reason is null then 'sending' else 'cancelled' end,\n    cancel_reason = due.skip_reason,\n    cancelled_at = case when due.skip_reason is null then null else now() end,\n    attempts = m.attempts + case when due.skip_reason is null then 1 else 0 end,\n    claimed_at = now(),\n    sent_to = coalesce(nullif(trim(s.test_recipient), ''), m.to_email),\n    sent_subject = case when nullif(trim(s.test_recipient), '') is null then m.subject else '[TEST for ' || m.to_email || '] ' || m.subject end\n  from due, s where m.id = due.id\n  returning m.id, m.kind, m.pipeline_id, m.sent_to, m.sent_subject, m.body_html, m.attempts, due.skip_reason\n)\nselect id, kind, pipeline_id, sent_to, sent_subject, body_html, attempts from upd where skip_reason is null order by id",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        448,
+        0
+      ],
+      "id": "d1bdfa5d-f22c-4dc6-8a1d-74d4503317d0",
+      "name": "Claim due emails (Execute a SQL query)",
+      "credentials": {
+        "postgres": {
+          "id": "qy9GPRfPZaw8ItZb",
+          "name": "AA-RC Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "18c7539a-37b9-4814-9e20-a841ee6c3bce",
+              "leftValue": "={{ !!$json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        672,
+        0
+      ],
+      "id": "5322d2ab-9adb-4da7-92a3-419e89d22ecf",
+      "name": "Anything to send? (If)"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.sent_to }}",
+        "subject": "={{ $json.sent_subject }}",
+        "message": "={{ $json.body_html }}",
+        "options": {
+          "appendAttribution": false,
+          "senderName": "={{ $('Load settings (Execute a SQL query)').first().json.recruiter_name ? $('Load settings (Execute a SQL query)').first().json.recruiter_name + ' (' + $('Load settings (Execute a SQL query)').first().json.agency_name + ')' : 'Recruiting' }}"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        896,
+        -16
+      ],
+      "id": "75d91308-426f-4272-bf25-850a42452fab",
+      "name": "Send email (Gmail) (Send a message)",
+      "webhookId": "9201da1c-e482-4da7-a7f7-7cffee9caa89",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "1mln8Pff9hhE73rk",
+          "name": "AA-RC Gmail"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Marks the email as sent. If it was email 1, the candidate moves to \"Contacted\"\n// and the SQL also returns what GoHighLevel needs (name, email, role, client).\nfunction sqlText(v) {\n  if (v === undefined || v === null) return \"null\";\n  return \"'\" + String(v).replace(/\\u0000/g, \"\").replace(/'/g, \"''\") + \"'\";\n}\nconst id = Number($('Claim due emails (Execute a SQL query)').item.json.id);\nconst gmailId = $json.id || null, threadId = $json.threadId || null;\nreturn { json: { sql: `with m as (\n  update messages set status = 'sent', sent_at = now(), last_error = null, gmail_id = ${sqlText(gmailId)}, thread_id = ${sqlText(threadId)}\n  where id = ${id} and status = 'sending' returning id, kind, pipeline_id, role_id\n), p as (\n  update pipeline pl set stage = 'Contacted', stage_changed_at = now()\n  from m where pl.id = m.pipeline_id and m.kind = 'outreach_1' and pl.stage = 'Outreach Approved'\n  returning pl.id, pl.candidate_id, pl.role_id, pl.to_email\n), a as (insert into activity (role_id, candidate_id, text) select m.role_id, p.candidate_id, 'Outreach email 1 sent' from m join p on true)\nselect m.id, m.kind, (select count(*) from p)::int = 1 as moved_to_contacted,\n  p.id as pipeline_id, p.role_id, p.candidate_id, c.full_name as name,\n  coalesce(p.to_email, c.emails[1]) as email, c.phone_keys[1] as phone, r.title, r.client_company\nfrom m left join p on true left join candidates c on c.id = p.candidate_id left join roles r on r.id = p.role_id` } };"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        -144
+      ],
+      "id": "81ab68ca-de83-43ce-aa68-5fbf61694b28",
+      "name": "Build mark-sent SQL (Code in JavaScript)"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "{{ $json.sql }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        1328,
+        -144
+      ],
+      "id": "7d4c9e32-e6e0-4295-a088-96379de1ca90",
+      "name": "Mark sent (Execute a SQL query)",
+      "credentials": {
+        "postgres": {
+          "id": "qy9GPRfPZaw8ItZb",
+          "name": "AA-RC Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "181f07c9-2018-42f8-bebb-19c9ea684012",
+              "leftValue": "={{ $json.moved_to_contacted }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1552,
+        -144
+      ],
+      "id": "df62e297-65c6-4a5e-a59a-0f741f99bbeb",
+      "name": "Moved to Contacted? (If)"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Gmail refused the email: try again after 2, then 4 minutes. After 3 tries: status \"failed\" + an alert.\nfunction sqlText(v) {\n  if (v === undefined || v === null) return \"null\";\n  return \"'\" + String(v).replace(/\\u0000/g, \"\").replace(/'/g, \"''\") + \"'\";\n}\nconst id = Number($('Claim due emails (Execute a SQL query)').item.json.id);\nconst e = $json.error;\nconst msg = (e && (e.message || e.description)) || (typeof e === 'string' ? e : JSON.stringify($json).slice(0, 300));\nreturn { json: { sql: `with m as (\n  update messages set\n    status = case when attempts >= 3 then 'failed' else 'pending' end,\n    send_at = case when attempts >= 3 then send_at else now() + make_interval(mins => power(2, attempts)::int) end,\n    last_error = left(${sqlText(msg)}, 500)\n  where id = ${id} and status = 'sending'\n  returning id, kind, status, attempts, sent_to, last_error\n), al as (\n  insert into alerts (alert_key, level, title, details)\n  select 'msg-failed:' || id, 'error', 'Email could not be sent', kind || ' to ' || sent_to || ' failed ' || attempts || ' times: ' || coalesce(last_error, '')\n  from m where status = 'failed' on conflict (alert_key) do nothing returning title, details\n)\nselect m.id, m.status, m.attempts, (select count(*) from al)::int > 0 as alert, (select title from al) as title, (select details from al) as details from m` } };"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        80
+      ],
+      "id": "31a17dcd-c0e7-4eb2-92d6-de5dd04ee9c6",
+      "name": "Build mark-failed SQL (Code in JavaScript)"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "{{ $json.sql }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        1344,
+        80
+      ],
+      "id": "9a800b97-1836-4d5c-9f64-2f0845c34baa",
+      "name": "Mark failed (retry or give up) (Execute a SQL query)",
+      "credentials": {
+        "postgres": {
+          "id": "qy9GPRfPZaw8ItZb",
+          "name": "AA-RC Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "7868a558-3593-4b4f-a7c5-c981c58b9801",
+              "leftValue": "={{ $json.alert }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1568,
+        80
+      ],
+      "id": "6192dbec-73c3-42c5-9e94-48549436bb9f",
+      "name": "Gave up? (If)"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Load settings (Execute a SQL query)').first().json.slack_api_base }}/chat.postMessage",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ channel: $('Load settings (Execute a SQL query)').first().json.slack_channel, text: '🚨 ' + $json.title + ': ' + $json.details }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1792,
+        64
+      ],
+      "id": "b5381191-0acc-4b91-a0e9-ae258aac2546",
+      "name": "Alert: email failed (HTTP Request)",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "vNuECwHZd8NfVuYD",
+          "name": "AA-RC Slack bot token"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Load settings (Execute a SQL query)').first().json.alert_email }}",
+        "subject": "[AA-RC alert] Alert: email failed",
+        "message": "={{ '<pre style=\"font:14px/1.5 monospace;white-space:pre-wrap\">' + String('🚨 ' + $json.title + ': ' + $json.details).replace(/</g,'&lt;') + '</pre><p>Slack could not be reached, so this alert came by email.</p>' }}",
+        "options": {
+          "appendAttribution": false,
+          "senderName": "={{ $('Load settings (Execute a SQL query)').first().json.recruiter_name ? $('Load settings (Execute a SQL query)').first().json.recruiter_name + ' (' + $('Load settings (Execute a SQL query)').first().json.agency_name + ')' : 'Recruiting' }}"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2032,
+        80
+      ],
+      "id": "6c3f551b-5286-492f-be1d-18dcda703614",
+      "name": "Alert: email failed (email backup) (Send a message)",
+      "webhookId": "afad62f0-915f-4b92-b344-a2a4301a56d7",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "1mln8Pff9hhE73rk",
+          "name": "AA-RC Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Builds the data for the GHL workflow \"AA-RC Sync from n8n\": same contact and card as workflow 3, new stage \"Contacted\".\nconst s = $('Load settings (Execute a SQL query)').first().json;\nconst c = $json;\nconst t = (v) => (v === undefined || v === null ? '' : String(v));\nconst parts = t(c.name).trim().split(/\\s+/);\nreturn { json: { url: t(s.ghl_sync_url).trim(), body: {\n  event: 'stage_change', stage: 'Contacted',\n  email: t(c.email), first_name: t(parts[0]), last_name: parts.slice(1).join(' '), full_name: t(c.name), phone: t(c.phone),\n  role: t(c.title), client: t(c.client_company),\n  opportunity_name: ('AA-' + t(c.name) + ' → ' + t(c.title) + (c.client_company ? ' (' + c.client_company + ')' : '')).slice(0, 120),\n  tag: 'AA-rc-candidate', source: 'AA Recruiting Copilot' } } };"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1792,
+        -160
+      ],
+      "id": "9889da0a-c7b0-4990-a90a-893c971b9554",
+      "name": "Build GHL data (Code in JavaScript)"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.url }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2016,
+        -160
+      ],
+      "id": "ec904e62-5eda-498b-81a7-565b5e936593",
+      "name": "Send to GHL workflow (HTTP Request)",
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "maxTries": 3,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// GoHighLevel accepted → activity line. Failed or no URL → an alert (the email was still sent).\nfunction sqlText(v) {\n  if (v === undefined || v === null) return \"null\";\n  return \"'\" + String(v).replace(/\\u0000/g, \"\").replace(/'/g, \"''\") + \"'\";\n}\nconst b = $('Build GHL data (Code in JavaScript)').item.json;\nconst c = $('Mark sent (Execute a SQL query)').item.json;\nconst o = $json;\nif (b.url && !o.error) {\n  return { json: { sql: `insert into activity (role_id, candidate_id, text) values (${sqlText(c.role_id)}::uuid, ${sqlText(c.candidate_id)}::uuid, 'Sent to GoHighLevel: Contacted') returning id` } };\n}\nconst why = !b.url ? 'the ghl_sync_url setting is empty' : (o.error.message || JSON.stringify(o.error)).slice(0, 300);\nreturn { json: { sql: `insert into alerts (alert_key, level, title, details) values (${sqlText('ghl-contacted:' + c.pipeline_id)}, 'error', 'GoHighLevel not moved to Contacted', left(${sqlText(c.name + ' (' + c.title + '): ' + why + '. Email 1 was sent; move the card to Contacted by hand.')}, 800)) on conflict (alert_key) do nothing returning alert_key` } };"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2240,
+        -160
+      ],
+      "id": "6900a0d4-43f9-4caa-a334-70f7569d2b75",
+      "name": "GHL: what happened? (Code in JavaScript)"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "{{ $json.sql }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        2464,
+        -160
+      ],
+      "id": "3262aa9a-1eb0-45b4-b57f-5607301323e2",
+      "name": "Log GHL result (Execute a SQL query)",
+      "credentials": {
+        "postgres": {
+          "id": "qy9GPRfPZaw8ItZb",
+          "name": "AA-RC Supabase"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Every 2 minutes (Schedule Trigger)": {
+      "main": [
+        [
+          {
+            "node": "Load settings (Execute a SQL query)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load settings (Execute a SQL query)": {
+      "main": [
+        [
+          {
+            "node": "Claim due emails (Execute a SQL query)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claim due emails (Execute a SQL query)": {
+      "main": [
+        [
+          {
+            "node": "Anything to send? (If)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anything to send? (If)": {
+      "main": [
+        [
+          {
+            "node": "Send email (Gmail) (Send a message)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send email (Gmail) (Send a message)": {
+      "main": [
+        [
+          {
+            "node": "Build mark-sent SQL (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build mark-failed SQL (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build mark-sent SQL (Code in JavaScript)": {
+      "main": [
+        [
+          {
+            "node": "Mark sent (Execute a SQL query)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark sent (Execute a SQL query)": {
+      "main": [
+        [
+          {
+            "node": "Moved to Contacted? (If)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build mark-failed SQL (Code in JavaScript)": {
+      "main": [
+        [
+          {
+            "node": "Mark failed (retry or give up) (Execute a SQL query)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark failed (retry or give up) (Execute a SQL query)": {
+      "main": [
+        [
+          {
+            "node": "Gave up? (If)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gave up? (If)": {
+      "main": [
+        [
+          {
+            "node": "Alert: email failed (HTTP Request)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alert: email failed (HTTP Request)": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Alert: email failed (email backup) (Send a message)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Moved to Contacted? (If)": {
+      "main": [
+        [
+          {
+            "node": "Build GHL data (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build GHL data (Code in JavaScript)": {
+      "main": [
+        [
+          {
+            "node": "Send to GHL workflow (HTTP Request)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send to GHL workflow (HTTP Request)": {
+      "main": [
+        [
+          {
+            "node": "GHL: what happened? (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GHL: what happened? (Code in JavaScript)": {
+      "main": [
+        [
+          {
+            "node": "Log GHL result (Execute a SQL query)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "AG4UIECo3uGZlSG1",
+    "timezone": "Asia/Beirut",
+    "callerPolicy": "workflowsFromSameOwner",
+    "executionTimeout": 300,
+    "availableInMCP": false,
+    "redactCallerExecutions": true
+  },
+  "versionId": "8cc02e64-7cef-4138-9400-6810a1346c7a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c3005fb383106b154c0cabcf7e6068a406c213ecf488ca0f944eb6a0246db863"
+  },
+  "nodeGroups": [],
+  "id": "6l7rcrFkShh9HJC8",
+  "tags": []
+}

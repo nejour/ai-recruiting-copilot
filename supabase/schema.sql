@@ -17,6 +17,8 @@ insert into settings (key, value, note) values
   ('ghl_api_base', 'https://services.leadconnectorhq.com', 'GoHighLevel API address'),
   ('ghl_location_id', '', 'GoHighLevel sandbox Location ID'),
   ('ghl_pipeline_name', 'AA-Candidate Pipeline', 'GoHighLevel pipeline for approved candidates'),
+  ('ghl_sync_url', '', 'Inbound Webhook URL of the GHL workflow "AA-RC Sync from n8n". Keep it private.'),
+  ('ghl_inbound_secret', '', 'Shared secret: GHL workflow "AA-RC Stage changed -> n8n" sends it, n8n checks it. Keep it private.'),
   ('timezone', 'Asia/Beirut', 'Time zone for dates in messages'),
   ('outreach_days', '0,2,5', 'Outreach emails: days after approval for email 1, 2 and 3'),
   ('no_response_days', '4', 'Days after the last email before a silent candidate moves to Closed - No Response'),
@@ -43,7 +45,9 @@ select
   max(value) filter (where key = 'no_response_days') as no_response_days,
   max(value) filter (where key = 'slack_signing_secret') as slack_signing_secret,
   max(value) filter (where key = 'slack_api_base') as slack_api_base,
-  max(value) filter (where key = 'gemini_api_base') as gemini_api_base
+  max(value) filter (where key = 'gemini_api_base') as gemini_api_base,
+  max(value) filter (where key = 'ghl_sync_url') as ghl_sync_url,
+  max(value) filter (where key = 'ghl_inbound_secret') as ghl_inbound_secret
 from settings;
 
 -- ---------------------------------------------------------------- events (dedupe of webhooks)

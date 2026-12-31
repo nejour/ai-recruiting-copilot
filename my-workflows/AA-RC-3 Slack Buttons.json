@@ -1,0 +1,1441 @@
+{
+  "name": "AA-RC-3 Slack Buttons",
+  "nodes": [
+    {
+      "parameters": {
+        "jsCode": "// Helpers this step uses (from lib/, tested in tests/)\nfunction utf8Decode(bytes) {\n  let s = \"\";\n  for (let i = 0; i < bytes.length;) {\n    const b = bytes[i++];\n    let c;\n    if (b < 0x80) c = b;\n    else if (b >= 0xf0) c = ((b & 7) << 18) | ((bytes[i++] & 63) << 12) | ((bytes[i++] & 63) << 6) | (bytes[i++] & 63);\n    else if (b >= 0xe0) c = ((b & 15) << 12) | ((bytes[i++] & 63) << 6) | (bytes[i++] & 63);\n    else if (b >= 0xc0) c = ((b & 31) << 6) | (bytes[i++] & 63);\n    else c = 0xfffd;\n    s += String.fromCodePoint(c);\n  }\n  return s;\n}\n\n// ===== this step =====\nconst it = $input.first();\nlet raw = '';\ntry { raw = utf8Decode(new Uint8Array(await this.helpers.getBinaryDataBuffer(0, 'data'))); } catch (e) { raw = ''; }\nconst h = it.json.headers || {};\nreturn [{ json: { raw, ts: h['x-slack-request-timestamp'] || null, sig: h['x-slack-signature'] || null, body: it.json.body || {} } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "25c5ba58-1152-43e2-b684-0152dbd6ecd8",
+      "name": "Keep the raw request (Code in JavaScript)"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "select * from app_settings",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        448,
+        0
+      ],
+      "id": "c0cba439-1b02-4ec4-9dc7-893588a90800",
+      "name": "Load settings (Execute a SQL query)",
+      "executeOnce": true,
+      "credentials": {
+        "postgres": {
+          "id": "qy9GPRfPZaw8ItZb",
+          "name": "AA-RC Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Helpers this step uses (from lib/, tested in tests/)\nfunction sqlText(v) {\n  if (v === undefined || v === null) return \"null\";\n  return \"'\" + String(v).replace(/\\u0000/g, \"\").replace(/'/g, \"''\") + \"'\";\n}\n\nfunction utf8Encode(str) {\n  const s = String(str), out = [];\n  for (let i = 0; i < s.length; i++) {\n    let c = s.codePointAt(i);\n    if (c > 0xffff) i++;\n    if (c < 0x80) out.push(c);\n    else if (c < 0x800) out.push(0xc0 | (c >> 6), 0x80 | (c & 63));\n    else if (c < 0x10000) out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));\n    else out.push(0xf0 | (c >> 18), 0x80 | ((c >> 12) & 63), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));\n  }\n  return Uint8Array.from(out);\n}\n\nconst K = new Uint32Array([0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2]);\n\nconst utf8 = (s) => utf8Encode(s);\n\nfunction sha256(bytes) {\n  const b = bytes instanceof Uint8Array ? bytes : utf8(bytes);\n  const len = b.length, padded = new Uint8Array(((len + 9 + 63) >> 6) << 6);\n  padded.set(b); padded[len] = 0x80;\n  const bits = len * 8, dv = new DataView(padded.buffer);\n  dv.setUint32(padded.length - 4, bits >>> 0); dv.setUint32(padded.length - 8, Math.floor(bits / 2 ** 32));\n  const H = new Uint32Array([0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]);\n  const W = new Uint32Array(64);\n  const rotr = (x, n) => (x >>> n) | (x << (32 - n));\n  for (let o = 0; o < padded.length; o += 64) {\n    for (let i = 0; i < 16; i++) W[i] = dv.getUint32(o + i * 4);\n    for (let i = 16; i < 64; i++) {\n      const s0 = rotr(W[i - 15], 7) ^ rotr(W[i - 15], 18) ^ (W[i - 15] >>> 3), s1 = rotr(W[i - 2], 17) ^ rotr(W[i - 2], 19) ^ (W[i - 2] >>> 10);\n      W[i] = (W[i - 16] + s0 + W[i - 7] + s1) >>> 0;\n    }\n    let [a, bb, c, d, e, f, g, h] = H;\n    for (let i = 0; i < 64; i++) {\n      const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25), ch = (e & f) ^ (~e & g);\n      const t1 = (h + S1 + ch + K[i] + W[i]) >>> 0;\n      const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22), mj = (a & bb) ^ (a & c) ^ (bb & c);\n      const t2 = (S0 + mj) >>> 0;\n      h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = bb; bb = a; a = (t1 + t2) >>> 0;\n    }\n    H[0] += a; H[1] += bb; H[2] += c; H[3] += d; H[4] += e; H[5] += f; H[6] += g; H[7] += h;\n  }\n  const out = new Uint8Array(32), odv = new DataView(out.buffer);\n  for (let i = 0; i < 8; i++) odv.setUint32(i * 4, H[i]);\n  return out;\n}\n\nfunction hmacSha256Hex(key, message) {\n  let k = utf8(key);\n  if (k.length > 64) k = sha256(k);\n  const pad = (x) => { const p = new Uint8Array(64); for (let i = 0; i < 64; i++) p[i] = (k[i] || 0) ^ x; return p; };\n  const m = utf8(message);\n  const inner = new Uint8Array(64 + m.length); inner.set(pad(0x36)); inner.set(m, 64);\n  const ih = sha256(inner);\n  const outer = new Uint8Array(96); outer.set(pad(0x5c)); outer.set(ih, 64);\n  return Array.from(sha256(outer)).map((x) => x.toString(16).padStart(2, \"0\")).join(\"\");\n}\n\nfunction verifySlack({ rawBody, timestamp, signature, signingSecret, nowSec = Math.floor(Date.now() / 1000) }) {\n  if (!signingSecret) return { ok: false, why: \"Slack signing secret is not set\" };\n  if (!rawBody || !timestamp || !signature) return { ok: false, why: \"request is not signed\" };\n  if (Math.abs(nowSec - Number(timestamp)) > 300) return { ok: false, why: \"request is older than 5 minutes (replay)\" };\n  const expected = \"v0=\" + hmacSha256Hex(signingSecret, `v0:${timestamp}:${rawBody}`);\n  let diff = expected.length ^ String(signature).length;\n  for (let i = 0; i < expected.length; i++) diff |= expected.charCodeAt(i) ^ String(signature).charCodeAt(i);\n  return diff === 0 ? { ok: true } : { ok: false, why: \"signature does not match\" };\n}\n\nfunction isRecruiter(userId, allowedCsv) {\n  const list = String(allowedCsv || \"\").split(/[\\s,]+/).filter(Boolean);\n  return !list.length || list.includes(userId);\n}\n\nfunction parseForm(raw) {\n  const out = {};\n  for (const part of String(raw || \"\").split(\"&\")) {\n    if (!part) continue;\n    const i = part.indexOf(\"=\");\n    const k = decodeURIComponent((i < 0 ? part : part.slice(0, i)).replace(/\\+/g, \" \"));\n    out[k] = decodeURIComponent((i < 0 ? \"\" : part.slice(i + 1)).replace(/\\+/g, \" \"));\n  }\n  return out;\n}\n\nfunction parseAction(form) {\n  let p;\n  try { p = typeof form.payload === \"string\" ? JSON.parse(form.payload) : form.payload; } catch (e) { p = null; }\n  if (!p || p.type !== \"block_actions\" || !Array.isArray(p.actions) || !p.actions[0]) return { ok: false, why: \"not a button click\" };\n  const a = p.actions[0];\n  const [id, token] = String(a.value || \"\").split(\"|\");\n  return {\n    ok: true, action: a.action_id, id, token,\n    user_id: p.user && p.user.id, user_name: (p.user && (p.user.username || p.user.name)) || \"someone\",\n    team_id: (p.team && p.team.id) || null, channel: (p.channel && p.channel.id) || (p.container && p.container.channel_id),\n    ts: (p.message && p.message.ts) || (p.container && p.container.message_ts), response_url: p.response_url,\n  };\n}\n\nfunction sqlDecideRole(roleId, token, decision, user) {\n  const approve = decision === \"approve\";\n  return `with r as (\n  update roles set\n    status = ${approve ? \"'open'\" : \"'rejected'\"},\n    ${approve ? \"approved_by\" : \"rejected_by\"} = ${sqlText(user)},\n    ${approve ? \"approved_at\" : \"rejected_at\"} = now()\n  where id = ${sqlText(roleId)}::uuid and approval_token = ${sqlText(token)} and status = 'jd_pending'\n  returning *\n), a as (insert into activity (role_id, text) select id, ${sqlText((approve ? \"JD approved by \" : \"JD rejected by \") + user)} from r)\nselect coalesce((select row_to_json(r) from r), null) as role, (select count(*) from r)::int = 1 as changed,\n  (select row_to_json(x) from (select id, status, approved_by, rejected_by, approval_token = ${sqlText(token)} as token_ok from roles where id = ${sqlText(roleId)}::uuid) x) as current`;\n}\n\nfunction sqlCandidateContext(itemId) {\n  return `select s.id as item_id, s.status, s.approval_token, s.role_id, s.candidate_id, s.reason1, s.cv_label, s.decided_by,\n  c.full_name as name, c.ghl_contact_id, coalesce(v.profile->>'email', c.emails[1]) as email, v.profile->>'phone' as phone,\n  r.title, r.slug, r.client_company, r.jd, r.status as role_status, r.slack_channel, r.shortlist_ts\nfrom shortlist_items s join candidates c on c.id = s.candidate_id join roles r on r.id = s.role_id\nleft join cv_versions v on v.id = c.active_version_id\nwhere s.id = ${sqlText(itemId)}::uuid`;\n}\n\n// ===== this step =====\nconst k = $('Keep the raw request (Code in JavaScript)').first().json;\nconst s = $('Load settings (Execute a SQL query)').first().json;\nconst v = verifySlack({ rawBody: k.raw, timestamp: k.ts, signature: k.sig, signingSecret: s.slack_signing_secret });\nconst a = parseAction(k.raw ? parseForm(k.raw) : k.body);\nconst say = (t) => [{ json: { route: 'tell', response_url: a.response_url, eph: { response_type: 'ephemeral', replace_original: false, text: t } } }];\nif (!v.ok) return a.ok ? say('⛔ Not accepted: ' + v.why + '. Ask the admin to check the Slack signing secret setting.') : [{ json: { route: 'ignore', why: v.why } }];\nif (!a.ok) return [{ json: { route: 'ignore', why: a.why } }];\nif (a.action === 'open_portal') return [{ json: { route: 'ignore', why: 'link button' } }];\nif (!isRecruiter(a.user_id, s.recruiter_slack_ids)) return say('⛔ Only recruiters can approve. Ask an admin to add your Slack id to recruiter_slack_ids.');\nif (!/^[0-9a-f-]{36}$/i.test(a.id || '') || !a.token) return say('⛔ This button is not valid.');\nconst sql = a.action === 'jd_approve' ? sqlDecideRole(a.id, a.token, 'approve', a.user_id)\n  : a.action === 'jd_reject' ? sqlDecideRole(a.id, a.token, 'reject', a.user_id)\n  : sqlCandidateContext(a.id);\nreturn [{ json: { route: a.action, a, sql } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        0
+      ],
+      "id": "8b428a6c-aae3-4501-acb7-5be39b55746e",
+      "name": "Check it's really Slack (Code in JavaScript)"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.route === 'jd_approve' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    },
+                    "id": "2ef65484-0f71-43a7-a544-6b4907c01c5e"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Approve JD"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "8736a676-ff6a-47c3-b708-fd743a51fd8a",
+                    "leftValue": "={{ $json.route === 'jd_reject' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Reject JD"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "b0d8938c-a95c-4418-9fc4-0a14f2b66d6c",
+                    "leftValue": "={{ $json.route === 'cand_approve' || $json.route === 'cand_skip' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Candidate"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "012a6103-532a-4bbc-a7bb-1869ddd93d70",
+                    "leftValue": "={{ $json.route === 'tell' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Tell the clicker"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {
+          "fallbackOutput": "extra",
+          "ignoreCase": true,
+          "renameFallbackOutput": "Ignore"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        896,
+        -48
+      ],
+      "id": "905ae7a3-6ebc-41d1-b1c0-299997fabc66",
+      "name": "Which button? (Switch)"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "aa-rc-slack",
+        "options": {
+          "rawBody": true
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "a8310ee4-b273-4eb7-a5fb-02d8b5bdeeba",
+      "name": "Slack buttons (Webhook)",
+      "webhookId": "f3c8c1a1-419a-4300-aa6f-fb5d81cd6eb7"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1152,
+        480
+      ],
+      "id": "94d01804-8878-49da-a403-449fd2aa5327",
+      "name": "Ignore (No Operation, do nothing)"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.response_url }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.eph) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1152,
+        224
+      ],
+      "id": "68d1f2ec-4c09-4dd5-a08a-ddb5bb8bbfe5",
+      "name": "Slack: tell the clicker (HTTP Request)",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "{{ $json.sql }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        1152,
+        -528
+      ],
+      "id": "a3d41fa5-023f-44e4-b47f-63bba4ff6ded",
+      "name": "Approve the JD (once) (Execute a SQL query)",
+      "credentials": {
+        "postgres": {
+          "id": "qy9GPRfPZaw8ItZb",
+          "name": "AA-RC Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Helpers this step uses (from lib/, tested in tests/)\nfunction escapeHtml(s) {\n  return String(s ?? \"\").replace(/&/g, \"&amp;\").replace(/</g, \"&lt;\").replace(/>/g, \"&gt;\").replace(/\"/g, \"&quot;\").replace(/'/g, \"&#39;\");\n}\n\nfunction sqlText(v) {\n  if (v === undefined || v === null) return \"null\";\n  return \"'\" + String(v).replace(/\\u0000/g, \"\").replace(/'/g, \"''\") + \"'\";\n}\n\nfunction jdMarkdown(jd) {\n  const li = (a) => a.map((x) => \"• \" + (typeof x === \"string\" ? x : x.text)).join(\"\\n\");\n  return [\n    `*${jd.title}* — ${jd.client_company || \"Client\"} (remote${jd.employment ? \", \" + jd.employment : \"\"})`,\n    jd.summary,\n    `*What you'll do*\\n${li(jd.responsibilities)}`,\n    `*Must have*\\n${li(jd.must_haves)}`,\n    jd.nice_to_haves.length ? `*Nice to have*\\n${li(jd.nice_to_haves)}` : null,\n    `*Hours:* ${jd.hours || \"—\"}\\n*Pay:* ${jd.pay || \"—\"}${jd.start_date ? `\\n*Start:* ${jd.start_date}` : \"\"}`,\n  ].filter(Boolean).join(\"\\n\\n\");\n}\n\nfunction jdHtml(jd) {\n  const e = escapeHtml;\n  const li = (a) => \"<ul>\" + a.map((x) => `<li>${e(typeof x === \"string\" ? x : x.text)}</li>`).join(\"\") + \"</ul>\";\n  return `<h2 style=\"margin:0 0 4px\">${e(jd.title)}</h2><p style=\"color:#555;margin:0 0 12px\">${e(jd.client_company || \"\")} · Remote${jd.employment ? \" · \" + e(jd.employment) : \"\"}</p>\n<p>${e(jd.summary)}</p><h3>What you'll do</h3>${li(jd.responsibilities)}<h3>Must have</h3>${li(jd.must_haves)}\n${jd.nice_to_haves.length ? `<h3>Nice to have</h3>${li(jd.nice_to_haves)}` : \"\"}\n<p><b>Hours:</b> ${e(jd.hours || \"—\")}<br><b>Pay:</b> ${e(jd.pay || \"—\")}${jd.start_date ? `<br><b>Start:</b> ${e(jd.start_date)}` : \"\"}</p>`;\n}\n\nfunction clientJdEmail(jd, settings) {\n  const first = String(jd.client_contact || \"\").split(\" \")[0] || \"there\";\n  return {\n    subject: `Job description for your review: ${jd.title}`,\n    html: `<div style=\"font:15px/1.55 Arial,sans-serif;color:#1d2433;max-width:640px\">\n<p>Hi ${escapeHtml(first)},</p><p>Thanks for the call. Here is the job description we'll use to find your ${escapeHtml(jd.title)}. If anything is off, just reply and we'll fix it.</p>\n<div style=\"border:1px solid #e2e6ee;border-radius:8px;padding:16px 18px;margin:14px 0\">${jdHtml(jd)}</div>\n<p>We'll come back with a shortlist shortly.</p><p>Best,<br>${escapeHtml(settings.recruiter_name || \"Your recruiter\")}<br>${escapeHtml(settings.agency_name || \"\")}</p></div>`,\n  };\n}\n\nconst section = (text) => ({ type: \"section\", text: { type: \"mrkdwn\", text: String(text).slice(0, 2990) } });\n\nconst context = (text) => ({ type: \"context\", elements: [{ type: \"mrkdwn\", text: String(text).slice(0, 2990) }] });\n\nconst btn = (text, action_id, value, style, extra = {}) => ({ type: \"button\", text: { type: \"plain_text\", text, emoji: true }, action_id, value, ...(style ? { style } : {}), ...extra });\n\nfunction chunks(md) {\n  const out = []; let cur = \"\";\n  for (const para of md.split(\"\\n\\n\")) {\n    if ((cur + \"\\n\\n\" + para).length > 2800) { out.push(cur); cur = para; } else cur = cur ? cur + \"\\n\\n\" + para : para;\n  }\n  if (cur) out.push(cur);\n  return out;\n}\n\nfunction jdBlocks(role, { decided = null, portalUrl = \"\" } = {}) {\n  const jd = role.jd;\n  const blocks = [\n    { type: \"header\", text: { type: \"plain_text\", text: `📝 Job description: ${jd.title}`.slice(0, 150) } },\n    context(`From call notes *${role.transcript_file || \"pasted text\"}* · Client: *${jd.client_company || \"?\"}* · JD goes to ${jd.client_email || \"no email found\"} after approval`),\n    ...chunks(jdMarkdown(jd)).map(section),\n  ];\n  const warnings = role.warnings || [];\n  if (warnings.length) blocks.push(section(\"⚠️ *Check before approving*\\n\" + warnings.map((w) => \"• \" + w).join(\"\\n\")));\n  if ((jd.not_required || []).length) blocks.push(context(\"Client said NOT to screen for: \" + jd.not_required.join(\"; \")));\n  blocks.push(context(`🔎 After approval I'll shortlist people with: ${role.understood || \"—\"}`));\n  if (decided) {\n    blocks.push(section(decided.text));\n  } else {\n    blocks.push({\n      type: \"actions\", block_id: \"jd_actions\",\n      elements: [\n        btn(\"✅ Approve & send to client\", \"jd_approve\", `${role.id}|${role.approval_token}`, \"primary\"),\n        btn(\"❌ Reject\", \"jd_reject\", `${role.id}|${role.approval_token}`, \"danger\", {\n          confirm: { title: { type: \"plain_text\", text: \"Reject this JD?\" }, text: { type: \"mrkdwn\", text: \"Nothing is sent. You can paste improved call notes in the portal.\" }, confirm: { type: \"plain_text\", text: \"Reject\" }, deny: { type: \"plain_text\", text: \"Cancel\" } },\n        }),\n        ...(portalUrl ? [btn(\"✏️ Edit in portal\", \"open_portal\", \"x\", null, { url: `${portalUrl.replace(/\\/$/, \"\")}/#roles` })] : []),\n      ],\n    });\n  }\n  return blocks;\n}\n\nfunction sqlQueueClientJd(roleId, toEmail, subject, html) {\n  return `insert into messages (role_id, kind, to_email, subject, body_html, dedupe_key)\nselect ${sqlText(roleId)}::uuid, 'client_jd', ${sqlText(toEmail)}, ${sqlText(subject)}, ${sqlText(html)}, ${sqlText(\"role:\" + roleId + \":client_jd\")}\nwhere ${sqlText(toEmail)} is not null\non conflict (dedupe_key) do nothing returning id`;\n}\n\n// ===== this step =====\nconst r = $input.first().json;\nconst s = $('Load settings (Execute a SQL query)').first().json;\nconst a = $(\"Check it's really Slack (Code in JavaScript)\").first().json.a;\nif (!r.changed) {\n  const c = r.current || {};\n  const why = !c.id ? 'This role no longer exists.' : !c.token_ok ? 'This button is not valid.' : c.status === 'open' ? 'Already approved by <@' + c.approved_by + '>.' : c.status === 'rejected' ? 'Already rejected by <@' + c.rejected_by + '>.' : 'Already handled.';\n  return [{ json: { changed: false, response_url: a.response_url, eph: { response_type: 'ephemeral', replace_original: false, text: why } } }];\n}\nconst role = r.role, jd = role.jd, to = jd.client_email, test = String(s.test_recipient || '').trim();\nconst mail = clientJdEmail(jd, s);\nconst decided = { text: '✅ *Approved by <@' + a.user_id + '>* — ' + (to ? 'JD emailed to ' + to + (test ? ' (test mode: it goes to ' + test + ')' : '') : 'no client email in the notes, so nothing was emailed') + '. Shortlist below.' };\nreturn [{ json: { changed: true, role, update: { channel: a.channel, ts: a.ts, text: 'JD approved: ' + role.title, blocks: jdBlocks(role, { decided }) },\n  sql_mail: to ? sqlQueueClientJd(role.id, to, mail.subject, mail.html) : 'select null as id' } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1376,
+        -528
+      ],
+      "id": "346e76dc-ee84-4fff-bbd9-5b1878b29151",
+      "name": "JD: what happened? (Code in JavaScript)"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "293decd7-209a-4308-9ac5-ba1805b9b751",
+              "leftValue": "={{ $json.changed }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1600,
+        -528
+      ],
+      "id": "79fec6e9-8254-4af5-9b27-12feef0a7f4a",
+      "name": "JD approved now? (If)"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.response_url }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.eph) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1824,
+        -384
+      ],
+      "id": "d8dc1331-395a-4ccc-a78d-f48a7dab6eb9",
+      "name": "Slack: already handled (JD) (HTTP Request)",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Load settings (Execute a SQL query)').first().json.slack_api_base }}/chat.update",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.update) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1824,
+        -624
+      ],
+      "id": "43713616-14f2-43d5-b861-41998fc66899",
+      "name": "Slack: mark JD approved (HTTP Request)",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "vNuECwHZd8NfVuYD",
+          "name": "AA-RC Slack bot token"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "{{ $('JD: what happened? (Code in JavaScript)').first().json.sql_mail }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        2048,
+        -624
+      ],
+      "id": "8ac5bf48-50c1-4c47-87a7-abc8c6124aa0",
+      "name": "Queue the JD email to the client (Execute a SQL query)",
+      "credentials": {
+        "postgres": {
+          "id": "qy9GPRfPZaw8ItZb",
+          "name": "AA-RC Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "select coalesce((select json_agg(s order by s.full_name) from search_candidates s), '[]'::json) as candidates,\n  (select count(distinct f.file_hash) from cv_files f where f.status in ('unreadable','failed')\n     and not exists (select 1 from cv_files g where g.file_hash = f.file_hash and g.status = 'processed'))::int as unreadable",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        2256,
+        -624
+      ],
+      "id": "bbe21494-fade-4fb6-bb0b-82e244db6e21",
+      "name": "Load the CV bank (Execute a SQL query)",
+      "credentials": {
+        "postgres": {
+          "id": "qy9GPRfPZaw8ItZb",
+          "name": "AA-RC Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "{{ $json.sql }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        2704,
+        -624
+      ],
+      "id": "f6e1149b-f406-4767-a21a-e43b385fe9c4",
+      "name": "Save the shortlist (Execute a SQL query)",
+      "credentials": {
+        "postgres": {
+          "id": "qy9GPRfPZaw8ItZb",
+          "name": "AA-RC Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Helpers this step uses (from lib/, tested in tests/)\nconst section = (text) => ({ type: \"section\", text: { type: \"mrkdwn\", text: String(text).slice(0, 2990) } });\n\nconst context = (text) => ({ type: \"context\", elements: [{ type: \"mrkdwn\", text: String(text).slice(0, 2990) }] });\n\nconst btn = (text, action_id, value, style, extra = {}) => ({ type: \"button\", text: { type: \"plain_text\", text, emoji: true }, action_id, value, ...(style ? { style } : {}), ...extra });\n\nfunction itemText(it) {\n  const tag = it.label === \"close\" ? \"⚠️ close match\" : \"✅ strong match\";\n  return `*${it.rank}. ${it.name}* — *${it.score}/100* ${tag}\\n${it.reason1}\\n${it.reason2}\\n📄 _${it.cv_label || it.cv}_`;\n}\n\nfunction shortlistBlocks(role, items, { message = \"\", understood = \"\", portalUrl = \"\" } = {}) {\n  const blocks = [\n    { type: \"header\", text: { type: \"plain_text\", text: `⭐ Shortlist: ${role.title}`.slice(0, 150) } },\n    context(`${role.client_company || \"\"} · searched for: ${understood || role.understood || \"—\"}`),\n  ];\n  if (!items.length) {\n    blocks.push(section(`*No good match in the CV bank for this role.* ${message}\\nNothing will be sent to anyone. Add CVs or loosen a must-have in the portal, then re-run.`));\n    return blocks;\n  }\n  if (message) blocks.push(section(message));\n  for (const it of items) {\n    blocks.push(section(itemText(it)));\n    if (it.status === \"approved\") blocks.push(context(`✅ Approved by <@${it.decided_by}> — added to GoHighLevel, outreach email 1 goes out within 2 minutes`));\n    else if (it.status === \"skipped\") blocks.push(context(`⏭️ Skipped by <@${it.decided_by}>`));\n    else blocks.push({ type: \"actions\", block_id: `cand_${it.id}`, elements: [\n      btn(\"✉️ Approve outreach\", \"cand_approve\", `${it.id}|${it.approval_token}`, \"primary\"),\n      btn(\"Skip\", \"cand_skip\", `${it.id}|${it.approval_token}`),\n    ] });\n    blocks.push({ type: \"divider\" });\n  }\n  blocks.push(context(\"Score = must-haves (75) + nice-to-haves (15) + extra experience (10). Every line comes from the CV named under it.\" + (portalUrl ? ` · <${portalUrl.replace(/\\/$/, \"\")}/#roles|Open in portal>` : \"\")));\n  return blocks;\n}\n\n// ===== this step =====\nconst s = $('Load settings (Execute a SQL query)').first().json;\nconst p = $('Pick the top 5 (Code in JavaScript)').first().json;\nconst role = $input.first().json.role;\nconst items = $input.first().json.items || [];\nlet message = p.r.message;\nif (p.unreadable) message += ' (' + p.unreadable + ' CV file(s) could not be read and are not searched: see the portal.)';\nreturn [{ json: { role, msg: { channel: s.slack_channel, text: 'Shortlist for ' + role.title, blocks: shortlistBlocks(role, items, { message, understood: role.understood, portalUrl: s.portal_url }) } } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2928,
+        -624
+      ],
+      "id": "4cd86d5e-dc1b-4ff7-b14e-bab9ed147eaa",
+      "name": "Build the shortlist message (Code in JavaScript)"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Load settings (Execute a SQL query)').first().json.slack_api_base }}/chat.postMessage",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.msg) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        3152,
+        -624
+      ],
+      "id": "698d3baf-be57-4811-85e8-bc5173062acc",
+      "name": "Slack: post the shortlist (HTTP Request)",
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "maxTries": 2,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "vNuECwHZd8NfVuYD",
+          "name": "AA-RC Slack bot token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Helpers this step uses (from lib/, tested in tests/)\nfunction sqlText(v) {\n  if (v === undefined || v === null) return \"null\";\n  return \"'\" + String(v).replace(/\\u0000/g, \"\").replace(/'/g, \"''\") + \"'\";\n}\n\nfunction sqlSaveSlackTs(roleId, field, channel, ts) {\n  const col = field === \"shortlist\" ? \"shortlist_ts\" : \"slack_ts\";\n  return `update roles set ${col} = ${sqlText(ts)}, slack_channel = coalesce(slack_channel, ${sqlText(channel)}) where id = ${sqlText(roleId)}::uuid returning id`;\n}\n\n// ===== this step =====\nif ($json.ok === false) throw new Error('Slack refused to post the shortlist: ' + $json.error + ($json.error === 'not_in_channel' || $json.error === 'channel_not_found' ? ' (invite the bot to the channel: /invite @AA Recruiting Copilot)' : ''));\nreturn [{ json: { sql: sqlSaveSlackTs($('Build the shortlist message (Code in JavaScript)').first().json.role.id, 'shortlist', $json.channel, $json.ts) } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3376,
+        -624
+      ],
+      "id": "5c7889d3-8b4f-48b1-9bee-979b04b03e44",
+      "name": "Check Slack + save shortlist id (Code in JavaScript)"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "{{ $json.sql }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        3600,
+        -624
+      ],
+      "id": "ae3e4cff-9f8c-43a3-b7d6-6e54f4e493eb",
+      "name": "Save shortlist message id (Execute a SQL query)",
+      "credentials": {
+        "postgres": {
+          "id": "qy9GPRfPZaw8ItZb",
+          "name": "AA-RC Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Helpers this step uses (from lib/, tested in tests/)\nfunction sqlText(v) {\n  if (v === undefined || v === null) return \"null\";\n  return \"'\" + String(v).replace(/\\u0000/g, \"\").replace(/'/g, \"''\") + \"'\";\n}\n\nconst LEVEL_RANK = { basic: 1, professional: 2, fluent: 3, native: 4 };\n\nconst LEVEL_WORDS = { basic: \"basic\", professional: \"conversational\", fluent: \"fluent\", native: \"native\" };\n\nfunction normText(s) {\n  return \" \" + String(s || \"\").toLowerCase()\n    .normalize(\"NFKD\").replace(/[\\u0300-\\u036f]/g, \"\")\n    .replace(/[^a-z0-9+#.&]+/g, \" \")\n    .replace(/\\.(\\s|$)/g, \" \")\n    .replace(/\\s+/g, \" \").trim() + \" \";\n}\n\nfunction textHasPhrase(text, phrase) {\n  const p = normText(phrase).trim();\n  return !!p && normText(text).includes(` ${p} `);\n}\n\nfunction describeQuery(reqs) {\n  return reqs.map((r) => {\n    const opt = r.must ? \"\" : \" (nice to have)\";\n    if (r.type === \"skill\") return `${r.skill}${r.min_years ? ` ≥ ${r.min_years} yrs` : \"\"}${opt}`;\n    if (r.type === \"skill_any\") return `${r.skills.join(\" or \")}${r.min_years ? ` ≥ ${r.min_years} yrs` : \"\"}${opt}`;\n    if (r.type === \"language\") return `${r.min_level === \"professional\" ? \"speaks \" : r.min_level + \" \"}${r.language}${opt}`;\n    if (r.type === \"place\") return `based in ${r.countries.join(\" / \")}${opt}`;\n    if (r.type === \"total_years\") return `${r.min_years}+ years of work overall${opt}`;\n    return `\"${r.phrase}\" written in the CV${opt}`;\n  }).join(\" · \");\n}\n\nconst yrs = (months) => Math.round((months / 12) * 10) / 10;\n\nconst fmtYears = (months) => `${yrs(months)} yr${yrs(months) === 1 ? \"\" : \"s\"}`;\n\nconst shortYm = (ym) => (ym === \"present\" ? \"now\" : ym.slice(0, 4));\n\nfunction jobsWith(c, skill) {\n  return (c.profile.jobs || []).filter((j) => (j.skills || []).includes(skill));\n}\n\nfunction checkRequirement(r, c) {\n  const p = c.profile;\n  if (r.type === \"skill\") {\n    const months = (p.skill_months || {})[r.skill] || 0;\n    const listed = (p.skills || []).includes(r.skill);\n    const js = jobsWith(c, r.skill);\n    const where = js.length ? ` (since ${shortYm(js[js.length - 1].start)}, latest at ${js[0].company})` : \"\";\n    if (!months && !listed) return { m: 0, gap: `no ${r.skill} in CV` };\n    if (!r.min_years) return { m: 1, fact: months ? `${r.skill} ${fmtYears(months)}${where}` : `${r.skill} (listed in skills)`, months };\n    if (months >= r.min_years * 12) return { m: 1, fact: `${r.skill} ${fmtYears(months)}${where}`, months, extra: months / (r.min_years * 12) - 1 };\n    if (months > 0) return { m: Math.min(0.8, months / (r.min_years * 12)), fact: `${r.skill} ${fmtYears(months)}${where}`, gap: `${r.skill} ${fmtYears(months)}, needs ${r.min_years}`, months };\n    return { m: 0.3, fact: `${r.skill} listed`, gap: `${r.skill} listed, but no job with dates shows it` };\n  }\n  if (r.type === \"skill_any\") {\n    const tries = r.skills.map((s) => checkRequirement({ ...r, type: \"skill\", skill: s }, c)).sort((a, b) => b.m - a.m || (b.months || 0) - (a.months || 0));\n    const best = tries[0];\n    return best.m > 0 ? best : { m: 0, gap: `none of ${r.skills.join(\" / \")}` };\n  }\n  if (r.type === \"language\") {\n    const l = (p.languages || []).find((x) => x.name === r.language);\n    if (!l) return { m: 0, gap: `no ${r.language}` };\n    const have = LEVEL_RANK[l.level] || 0, need = LEVEL_RANK[r.min_level] || 2;\n    if (have >= need) return { m: 1, fact: `${r.language}: ${l.as_written || LEVEL_WORDS[l.level]}` };\n    if (l.level === \"basic\") return { m: 0, gap: `${r.language} only basic` };\n    return { m: 0.5, fact: `${r.language}: ${l.as_written || LEVEL_WORDS[l.level]}`, gap: `${r.language} ${LEVEL_WORDS[l.level]}, wanted ${r.min_level}` };\n  }\n  if (r.type === \"keyword\") {\n    return textHasPhrase(c.text, r.phrase) ? { m: 1, fact: `CV mentions \"${r.phrase}\"` } : { m: 0, gap: `\"${r.phrase}\" not in CV` };\n  }\n  if (r.type === \"place\") {\n    const ok = r.countries.some((k) => normText(p.country).trim() === normText(k).trim());\n    return ok ? { m: 1, fact: `${p.city ? p.city + \", \" : \"\"}${p.country}` } : { m: 0, gap: `based in ${p.country || \"unknown\"}` };\n  }\n  if (r.type === \"total_years\") {\n    const t = p.total_months || 0;\n    if (t >= r.min_years * 12) return { m: 1, fact: `${fmtYears(t)} of work`, months: t };\n    return t ? { m: Math.min(0.8, t / (r.min_years * 12)), fact: `${fmtYears(t)} of work`, gap: `${fmtYears(t)} of work, needs ${r.min_years}` } : { m: 0, gap: \"no dated jobs\" };\n  }\n  return { m: 0, gap: \"unknown requirement\" };\n}\n\nfunction scoreCandidate(reqs, c) {\n  const checks = reqs.map((r) => ({ r, ...checkRequirement(r, c) }));\n  const musts = checks.filter((x) => x.r.must), nice = checks.filter((x) => !x.r.must);\n  const avg = (a) => (a.length ? a.reduce((s, x) => s + x.m, 0) / a.length : null);\n  const mAvg = avg(musts) ?? 1, nAvg = avg(nice);\n  const depthParts = checks.filter((x) => x.r.must && x.m === 1 && x.extra !== undefined).map((x) => Math.min(1, x.extra));\n  // experience backed by dated jobs counts; a skill only listed in a \"Skills\" section adds no depth\n  const depthMonths = checks.filter((x) => (x.r.type === \"skill\" || x.r.type === \"skill_any\") && x.m > 0).map((x) => Math.min(1, (x.months || 0) / 96));\n  const depth = depthParts.length ? avg(depthParts.map((m) => ({ m }))) : depthMonths.length ? avg(depthMonths.map((m) => ({ m }))) : 0.5;\n  const score = Math.round(75 * mAvg + 15 * (nAvg === null ? mAvg : nAvg) + 10 * depth);\n  const excluded = musts.some((x) => x.m === 0);\n  const strong = !excluded && musts.every((x) => x.m === 1);\n  return { score: excluded ? 0 : score, label: excluded ? \"no\" : strong ? \"strong\" : \"close\", checks };\n}\n\nfunction money(c) {\n  const p = c.profile, bits = [];\n  if (p.city || p.country) bits.push([p.city, p.country].filter(Boolean).join(\", \"));\n  if (p.rate) bits.push(`$${p.rate}/hr`);\n  if (p.availability) bits.push(p.availability);\n  return bits.join(\" · \");\n}\n\nfunction reasonLines(result, c, { budgetMax = null } = {}) {\n  const musts = result.checks.filter((x) => x.r.must), nice = result.checks.filter((x) => !x.r.must);\n  const l1 = musts.map((x) => (x.m === 1 ? \"✓ \" : \"~ \") + (x.fact || x.gap)).join(\" · \") || \"Matches the request\";\n  const parts = [];\n  const gaps = musts.filter((x) => x.m < 1).map((x) => x.gap);\n  if (gaps.length) parts.push(\"Short on: \" + gaps.join(\", \"));\n  const niceHave = nice.filter((x) => x.m >= 1).map((x) => x.fact.split(\" (\")[0]);\n  const niceNone = nice.filter((x) => x.m === 0).map((x) => (x.r.skill || (x.r.skills || []).join(\"/\") || x.r.language || x.r.phrase));\n  const nicePart = nice.filter((x) => x.m > 0 && x.m < 1).map((x) => x.gap);\n  if (niceHave.length) parts.push(\"Bonus: \" + niceHave.join(\", \"));\n  if (nicePart.length) parts.push(nicePart.join(\", \"));\n  if (niceNone.length && parts.length < 3) parts.push(\"No \" + niceNone.join(\", \"));\n  const m = money(c);\n  if (m) parts.push(m + (budgetMax && c.profile.rate && c.profile.rate > budgetMax ? \" ⚠ above budget\" : \"\"));\n  return [truncate(l1, 170), truncate(parts.join(\" · \"), 170)];\n}\n\nconst truncate = (s, n) => (s.length > n ? s.slice(0, n - 1) + \"…\" : s);\n\nfunction cvLabel(c) {\n  const d = c.cv_date || (c.profile && c.profile.cv_date);\n  const when = d ? ` (CV dated ${monthName(d)})` : c.received_at ? ` (received ${String(c.received_at).slice(0, 10)})` : \"\";\n  return `${c.cv_file}${when}${c.read_by_ocr ? \" · read from a scan\" : \"\"}`;\n}\n\nfunction monthName(ym) {\n  const [y, m] = String(ym).split(\"-\");\n  return [\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\", \"Jul\", \"Aug\", \"Sep\", \"Oct\", \"Nov\", \"Dec\"][Number(m) - 1] + \" \" + y;\n}\n\nfunction search(reqs, candidates, { mode = \"ask\", limit = 5, budgetMax = null } = {}) {\n  if (!reqs.length) return { matches: [], close: [], no_match: true, message: \"I couldn't find any requirement in that question. Try e.g. “who has 3+ years of GoHighLevel and speaks Arabic?”\", understood: \"\" };\n  const scored = candidates.map((c) => ({ c, ...scoreCandidate(reqs, c) }))\n    .filter((x) => x.label !== \"no\")\n    .sort((a, b) => b.score - a.score || (b.c.cv_date || \"\").localeCompare(a.c.cv_date || \"\") || a.c.full_name.localeCompare(b.c.full_name));\n  const toOut = (x, i) => {\n    const [r1, r2] = reasonLines(x, x.c, { budgetMax });\n    return { rank: i + 1, candidate_id: x.c.candidate_id, version_id: x.c.version_id, name: x.c.full_name, score: x.score, label: x.label, reason1: r1, reason2: r2, cv: cvLabel(x.c), cv_file: x.c.cv_file };\n  };\n  const strong = scored.filter((x) => x.label === \"strong\");\n  const close = scored.filter((x) => x.label === \"close\");\n  const understood = describeQuery(reqs);\n  let matches, closeOut;\n  if (mode === \"shortlist\") {\n    matches = [...strong, ...close].slice(0, limit).map(toOut);\n    closeOut = [];\n  } else {\n    matches = strong.slice(0, limit).map(toOut);\n    closeOut = close.slice(0, 3).map((x, i) => toOut(x, i));\n  }\n  const no_match = strong.length === 0 && (mode === \"ask\" || close.length === 0);\n  let message;\n  if (no_match) message = \"No good match in the CV bank. \" + closestHint(reqs, candidates);\n  else if (mode === \"ask\") message = `${strong.length} ${strong.length === 1 ? \"person matches\" : \"people match\"}${strong.length > limit ? `, here are the top ${limit}` : \"\"}.`;\n  else message = strong.length >= limit ? `Top ${limit} strong matches.` : `${strong.length} strong match${strong.length === 1 ? \"\" : \"es\"}${matches.length > strong.length ? `, plus ${matches.length - strong.length} close match${matches.length - strong.length === 1 ? \"\" : \"es\"} (marked)` : \"\"}.`;\n  return { matches, close: closeOut, no_match, message, understood, total_strong: strong.length };\n}\n\nfunction closestHint(reqs, candidates) {\n  const hints = [];\n  for (const r of reqs.filter((x) => x.must)) {\n    const have = candidates.map((c) => ({ c, ...checkRequirement({ ...r, min_years: 0 }, c) })).filter((x) => x.m > 0);\n    if (!have.length) {\n      hints.push(r.type === \"keyword\" ? `No CV mentions \"${r.phrase}\".` : r.type === \"skill\" ? `No CV mentions ${r.skill}.` : r.type === \"skill_any\" ? `No CV mentions ${r.skills.join(\" or \")}.` : r.type === \"language\" ? `Nobody lists ${r.language}.` : `Nobody is based in ${(r.countries || []).join(\"/\")}.`);\n    } else if (r.type === \"skill\" && r.min_years) {\n      const best = candidates.map((c) => ({ c, m: (c.profile.skill_months || {})[r.skill] || 0 })).sort((a, b) => b.m - a.m)[0];\n      if (best && best.m < r.min_years * 12) hints.push(`The most ${r.skill} experience in the CV bank is ${fmtYears(best.m)} (${best.c.full_name}).`);\n    }\n  }\n  return hints.join(\" \") || \"Some people meet part of it, but nobody meets every must-have.\";\n}\n\nfunction sqlSaveShortlist(roleId, items) {\n  // (a statement can't see rows it inserts itself, so new rows come from \"ins\" and old ones from the table)\n  const values = items.map((it) => `(${sqlText(roleId)}::uuid, ${sqlText(it.candidate_id)}::uuid, ${sqlText(it.version_id)}::uuid, ${Number(it.rank)}, ${Number(it.score)},\n    ${sqlText(it.label)}, ${sqlText(it.reason1)}, ${sqlText(it.reason2)}, ${sqlText(it.cv)})`).join(\",\\n  \");\n  const cols = \"id, rank, score, label, reason1, reason2, cv_label, status, decided_by, approval_token, candidate_id\";\n  return `with ins as (\n  ${items.length ? `insert into shortlist_items (role_id, candidate_id, version_id, rank, score, label, reason1, reason2, cv_label) values\n  ${values}\n  on conflict (role_id, candidate_id) do nothing returning ${cols}` : `select ${cols} from shortlist_items where false`}\n), allrows as (\n  select ${cols} from shortlist_items where role_id = ${sqlText(roleId)}::uuid\n  union all select ${cols} from ins\n)\nselect coalesce((select json_agg(x order by x.rank) from (\n  select a.id, a.rank, a.score, a.label, a.reason1, a.reason2, a.cv_label, a.status, a.decided_by, a.approval_token, c.full_name as name\n  from allrows a join candidates c on c.id = a.candidate_id) x), '[]'::json) as items,\n  (select row_to_json(r) from (select id, title, client_company, understood, slack_channel, shortlist_ts, jd from roles where id = ${sqlText(roleId)}::uuid) r) as role`;\n}\n\n// ===== this step =====\nconst role = $('JD: what happened? (Code in JavaScript)').first().json.role;\nconst row = $input.first().json;\nconst r = search(role.requirements || [], row.candidates || [], { mode: 'shortlist', budgetMax: role.jd && role.jd.budget_max });\nreturn [{ json: { r, unreadable: row.unreadable, sql: sqlSaveShortlist(role.id, r.matches) } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2480,
+        -624
+      ],
+      "id": "1a129a92-aca5-42c4-9e50-6f1ee9eb80ac",
+      "name": "Pick the top 5 (Code in JavaScript)"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "{{ $json.sql }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        1136,
+        -256
+      ],
+      "id": "779968d9-8875-4498-af36-9d3fa3d10cf9",
+      "name": "Reject the JD (once) (Execute a SQL query)",
+      "credentials": {
+        "postgres": {
+          "id": "qy9GPRfPZaw8ItZb",
+          "name": "AA-RC Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Helpers this step uses (from lib/, tested in tests/)\nfunction jdMarkdown(jd) {\n  const li = (a) => a.map((x) => \"• \" + (typeof x === \"string\" ? x : x.text)).join(\"\\n\");\n  return [\n    `*${jd.title}* — ${jd.client_company || \"Client\"} (remote${jd.employment ? \", \" + jd.employment : \"\"})`,\n    jd.summary,\n    `*What you'll do*\\n${li(jd.responsibilities)}`,\n    `*Must have*\\n${li(jd.must_haves)}`,\n    jd.nice_to_haves.length ? `*Nice to have*\\n${li(jd.nice_to_haves)}` : null,\n    `*Hours:* ${jd.hours || \"—\"}\\n*Pay:* ${jd.pay || \"—\"}${jd.start_date ? `\\n*Start:* ${jd.start_date}` : \"\"}`,\n  ].filter(Boolean).join(\"\\n\\n\");\n}\n\nconst section = (text) => ({ type: \"section\", text: { type: \"mrkdwn\", text: String(text).slice(0, 2990) } });\n\nconst context = (text) => ({ type: \"context\", elements: [{ type: \"mrkdwn\", text: String(text).slice(0, 2990) }] });\n\nconst btn = (text, action_id, value, style, extra = {}) => ({ type: \"button\", text: { type: \"plain_text\", text, emoji: true }, action_id, value, ...(style ? { style } : {}), ...extra });\n\nfunction chunks(md) {\n  const out = []; let cur = \"\";\n  for (const para of md.split(\"\\n\\n\")) {\n    if ((cur + \"\\n\\n\" + para).length > 2800) { out.push(cur); cur = para; } else cur = cur ? cur + \"\\n\\n\" + para : para;\n  }\n  if (cur) out.push(cur);\n  return out;\n}\n\nfunction jdBlocks(role, { decided = null, portalUrl = \"\" } = {}) {\n  const jd = role.jd;\n  const blocks = [\n    { type: \"header\", text: { type: \"plain_text\", text: `📝 Job description: ${jd.title}`.slice(0, 150) } },\n    context(`From call notes *${role.transcript_file || \"pasted text\"}* · Client: *${jd.client_company || \"?\"}* · JD goes to ${jd.client_email || \"no email found\"} after approval`),\n    ...chunks(jdMarkdown(jd)).map(section),\n  ];\n  const warnings = role.warnings || [];\n  if (warnings.length) blocks.push(section(\"⚠️ *Check before approving*\\n\" + warnings.map((w) => \"• \" + w).join(\"\\n\")));\n  if ((jd.not_required || []).length) blocks.push(context(\"Client said NOT to screen for: \" + jd.not_required.join(\"; \")));\n  blocks.push(context(`🔎 After approval I'll shortlist people with: ${role.understood || \"—\"}`));\n  if (decided) {\n    blocks.push(section(decided.text));\n  } else {\n    blocks.push({\n      type: \"actions\", block_id: \"jd_actions\",\n      elements: [\n        btn(\"✅ Approve & send to client\", \"jd_approve\", `${role.id}|${role.approval_token}`, \"primary\"),\n        btn(\"❌ Reject\", \"jd_reject\", `${role.id}|${role.approval_token}`, \"danger\", {\n          confirm: { title: { type: \"plain_text\", text: \"Reject this JD?\" }, text: { type: \"mrkdwn\", text: \"Nothing is sent. You can paste improved call notes in the portal.\" }, confirm: { type: \"plain_text\", text: \"Reject\" }, deny: { type: \"plain_text\", text: \"Cancel\" } },\n        }),\n        ...(portalUrl ? [btn(\"✏️ Edit in portal\", \"open_portal\", \"x\", null, { url: `${portalUrl.replace(/\\/$/, \"\")}/#roles` })] : []),\n      ],\n    });\n  }\n  return blocks;\n}\n\n// ===== this step =====\nconst r = $input.first().json;\nconst a = $(\"Check it's really Slack (Code in JavaScript)\").first().json.a;\nif (!r.changed) return [{ json: { changed: false, response_url: a.response_url, eph: { response_type: 'ephemeral', replace_original: false, text: 'Already handled by someone else.' } } }];\nreturn [{ json: { changed: true, update: { channel: a.channel, ts: a.ts, text: 'JD rejected', blocks: jdBlocks(r.role, { decided: { text: '❌ *Rejected by <@' + a.user_id + '>*. Nothing was sent to the client. Fix the notes and add the role again in the portal.' } }) } } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1360,
+        -256
+      ],
+      "id": "3dcfe90a-927c-413b-9910-a23efd82d3fa",
+      "name": "Reject: what happened? (Code in JavaScript)"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "d1d23008-dc0c-4e88-9c9c-adf25c576286",
+              "leftValue": "={{ $json.changed }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1568,
+        -256
+      ],
+      "id": "0bd15e70-886e-45c5-bd55-09c0f99b4f1a",
+      "name": "Rejected now? (If)"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Load settings (Execute a SQL query)').first().json.slack_api_base }}/chat.update",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.update) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1824,
+        -192
+      ],
+      "id": "7bf7e95f-e542-4a34-bd77-df31eba50414",
+      "name": "Slack: mark JD rejected (HTTP Request)",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "vNuECwHZd8NfVuYD",
+          "name": "AA-RC Slack bot token"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "{{ $json.sql }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        1152,
+        0
+      ],
+      "id": "e190173b-22bb-4d35-95c6-4a53991cbc74",
+      "name": "Load candidate + role (Execute a SQL query)",
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "qy9GPRfPZaw8ItZb",
+          "name": "AA-RC Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Helpers this step uses (from lib/, tested in tests/)\nfunction cleanText(v, max = 500) {\n  if (v === undefined || v === null) return null;\n  if (Array.isArray(v)) v = v.join(\", \");\n  const s = String(v).replace(/[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F]/g, \"\").replace(/[ \\t]+/g, \" \").trim();\n  if (!s) return null;\n  return s.length > max ? s.slice(0, max) : s;\n}\n\nfunction escapeHtml(s) {\n  return String(s ?? \"\").replace(/&/g, \"&amp;\").replace(/</g, \"&lt;\").replace(/>/g, \"&gt;\").replace(/\"/g, \"&quot;\").replace(/'/g, \"&#39;\");\n}\n\nfunction sqlText(v) {\n  if (v === undefined || v === null) return \"null\";\n  return \"'\" + String(v).replace(/\\u0000/g, \"\").replace(/'/g, \"''\") + \"'\";\n}\n\nfunction addMinutes(date, minutes) {\n  return new Date(new Date(date).getTime() + minutes * 60000);\n}\n\nfunction firstName(fullName) {\n  const n = cleanText(fullName, 120);\n  if (!n) return \"there\";\n  return n.split(\" \")[0];\n}\n\nfunction splitName(fullName) {\n  const n = cleanText(fullName, 120) || \"\";\n  const parts = n.split(\" \");\n  return { first: parts[0] || \"\", last: parts.slice(1).join(\" \") };\n}\n\nfunction highlightPhrase(reason1) {\n  return String(reason1 || \"\").split(\" · \").filter((x) => x.startsWith(\"✓ \")).map((x) => x.slice(2))\n    .map((f) => {\n      let m = f.match(/^(.+?) ([\\d.]+) yrs? \\(since \\d{4}, latest at ([^)]+)\\)/);\n      if (m) return `${m[2]} years of ${m[1]} (most recently at ${m[3]})`;\n      m = f.match(/^(.+?) ([\\d.]+) yrs?$/);\n      if (m) return `${m[2]} years of ${m[1]}`;\n      m = f.match(/^(\\w+): (.+)$/);\n      if (m) return `${m[1]} (${m[2].toLowerCase()})`;\n      return f.replace(/ \\(listed in skills\\)$/, \"\");\n    }).slice(0, 3);\n}\n\nfunction sentenceList(a) {\n  if (a.length <= 1) return a.join(\"\");\n  return a.slice(0, -1).join(\", \") + \" and \" + a[a.length - 1];\n}\n\nconst wrap = (html) => `<div style=\"font:15px/1.55 Arial,sans-serif;color:#1d2433;max-width:600px\">${html}</div>`;\n\nfunction planOutreach({ role, cand, pipelineId, settings, now = new Date() }) {\n  const days = String(settings.outreach_days || \"0,2,5\").split(\",\").map((x) => Number(x.trim())).filter((x) => Number.isFinite(x) && x >= 0).slice(0, 3);\n  while (days.length < 3) days.push((days[days.length - 1] || 0) + 3);\n  const hi = highlightPhrase(cand.reason1);\n  const jd = role.jd || {};\n  const me = escapeHtml(settings.recruiter_name || \"Sam\"), agency = escapeHtml(settings.agency_name || \"our agency\");\n  const name = escapeHtml(firstName(cand.name));\n  const title = escapeHtml(role.title);\n  const why = hi.length ? `Your CV stood out because of your ${escapeHtml(sentenceList(hi))}.` : \"Your CV is a strong fit for what the client needs.\";\n  const facts = [jd.hours && `Hours: ${escapeHtml(jd.hours)}`, jd.pay && `Pay: ${escapeHtml(jd.pay)}`, jd.employment && `Type: ${escapeHtml(jd.employment)}`].filter(Boolean);\n  const sign = `<p>Best,<br>${me}<br>${agency}</p>`;\n  const mails = [\n    {\n      kind: \"outreach_1\", subject: `Remote ${role.title} role with a US company`,\n      html: wrap(`<p>Hi ${name},</p><p>I'm ${me}, a recruiter at ${agency}. One of our US clients is hiring a remote <b>${title}</b>, and I think you could be a great fit. ${why}</p>\n${facts.length ? `<ul>${facts.map((f) => `<li>${f}</li>`).join(\"\")}</ul>` : \"\"}<p>Would you like to hear more? Just reply to this email and I'll send the full details and set up a short call.</p>${sign}`),\n    },\n    {\n      kind: \"outreach_2\", subject: `Re: Remote ${role.title} role with a US company`,\n      html: wrap(`<p>Hi ${name},</p><p>Just checking you saw my note about the remote <b>${title}</b> role. The client is interviewing this month and your background matches well. A one-line reply is enough, and I'll take it from there.</p>${sign}`),\n    },\n    {\n      kind: \"outreach_3\", subject: `Last note: ${role.title} role`,\n      html: wrap(`<p>Hi ${name},</p><p>I don't want to fill your inbox, so this is my last email about the <b>${title}</b> role. If you're interested, reply \"yes\" and I'll send the details. If not, no reply is needed, and I won't email you about it again.</p>${sign}`),\n    },\n  ];\n  return mails.map((m, i) => ({\n    ...m, to_email: cand.email, send_at: addMinutes(now, days[i] * 1440).toISOString(),\n    dedupe_key: `outreach:${role.id}:${cand.candidate_id}:${i + 1}`, pipeline_id: pipelineId,\n  }));\n}\n\nconst slug = (s) => String(s || \"\").toLowerCase().normalize(\"NFKD\").replace(/[^a-z0-9]+/g, \"-\").replace(/^-|-$/g, \"\").slice(0, 40);\n\nfunction candidateContactBody(c, role, locationId) {\n  const { first, last } = splitName(c.name);\n  const body = {\n    locationId, email: c.email || undefined, phone: c.phone || undefined,\n    firstName: first || undefined, lastName: last || undefined, name: c.name,\n    source: \"AA Recruiting Copilot\",\n    tags: [\"AA-rc-candidate\", `AA-rc-role-${slug(role.slug || role.title)}`],\n  };\n  for (const k of Object.keys(body)) if (body[k] === undefined) delete body[k];\n  return body;\n}\n\nfunction sqlDecideCandidate(itemId, token, decision, user, mails) {\n  const approve = decision === \"approve\";\n  const msgValues = (mails || []).map((m) => `(${sqlText(m.kind)}, ${sqlText(m.to_email)}, ${sqlText(m.subject)}, ${sqlText(m.html)}, ${sqlText(m.send_at)}::timestamptz, ${sqlText(m.dedupe_key)})`).join(\",\\n    \");\n  return `with s as (\n  update shortlist_items set status = ${approve ? \"'approved'\" : \"'skipped'\"}, decided_by = ${sqlText(user)}, decided_at = now()\n  where id = ${sqlText(itemId)}::uuid and approval_token = ${sqlText(token)} and status = 'proposed'\n  returning id, role_id, candidate_id\n)${approve ? `, p as (\n  insert into pipeline (candidate_id, role_id, stage, to_email)\n  select candidate_id, role_id, 'Outreach Approved', ${sqlText((mails && mails[0] && mails[0].to_email) || null)} from s\n  on conflict (candidate_id, role_id) do update set stage = pipeline.stage\n  returning id\n), m as (\n  insert into messages (pipeline_id, role_id, kind, to_email, subject, body_html, send_at, dedupe_key)\n  select p.id, s.role_id, v.kind, v.to_email, v.subject, v.body_html, v.send_at, v.dedupe_key\n  from p, s, (values\n    ${msgValues}\n  ) as v(kind, to_email, subject, body_html, send_at, dedupe_key)\n  on conflict (dedupe_key) do nothing returning id\n)` : \"\"}, a as (insert into activity (role_id, candidate_id, text) select role_id, candidate_id, ${sqlText((approve ? \"Outreach approved by \" : \"Skipped by \") + user)} from s)\nselect (select count(*) from s)::int = 1 as changed${approve ? \", (select id from p) as pipeline_id, (select count(*) from m)::int as queued\" : \"\"}`;\n}\n\n// ===== this step =====\nconst c = $input.first().json || {};\nconst a = $(\"Check it's really Slack (Code in JavaScript)\").first().json.a;\nconst s = $('Load settings (Execute a SQL query)').first().json;\nconst say = (t) => [{ json: { ok: false, response_url: a.response_url, eph: { response_type: 'ephemeral', replace_original: false, text: t } } }];\nif (!c.item_id) return say('This shortlist entry no longer exists.');\nif (c.approval_token !== a.token) return say('⛔ This button is not valid.');\nif (c.status !== 'proposed') return say(c.status === 'approved' ? 'Already approved by <@' + c.decided_by + '>.' : 'Already skipped by <@' + c.decided_by + '>.');\nif (c.role_status !== 'open') return say('The role is ' + c.role_status + ', so outreach is not allowed.');\nif (a.action === 'cand_skip') return [{ json: { ok: true, approve: false, c, sql: sqlDecideCandidate(c.item_id, a.token, 'skip', a.user_id, []) } }];\nif (!c.email) return say(\"⚠️ \" + c.name + \"'s CV has no email address, so no email sequence can start. Contact them another way, or upload a CV with an email.\");\nconst mails = planOutreach({ role: { id: c.role_id, title: c.title, jd: c.jd }, cand: { candidate_id: c.candidate_id, name: c.name, email: c.email, reason1: c.reason1 }, settings: s });\nreturn [{ json: { ok: true, approve: true, c, sql: sqlDecideCandidate(c.item_id, a.token, 'approve', a.user_id, mails),\n  contact: candidateContactBody({ name: c.name, email: c.email, phone: c.phone }, { slug: c.slug, title: c.title }, s.ghl_location_id) } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1376,
+        0
+      ],
+      "id": "57db370d-ca43-4e04-8f4d-3f387211b5b6",
+      "name": "Can we start outreach? (Code in JavaScript)"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "1ab4d4de-df2e-4aba-aec9-d472975fbba7",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1600,
+        0
+      ],
+      "id": "9b00d031-e82c-4fb3-904e-3d1fd196d22f",
+      "name": "Allowed? (If)"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.response_url }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.eph) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1824,
+        288
+      ],
+      "id": "5768790a-92eb-48c4-be88-f83a83b4dcc3",
+      "name": "Slack: tell why not (HTTP Request)",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "{{ $json.sql }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        1808,
+        -16
+      ],
+      "id": "d95da6f9-af0f-4aca-b501-feac873a78a8",
+      "name": "Approve or skip (once) (Execute a SQL query)",
+      "credentials": {
+        "postgres": {
+          "id": "qy9GPRfPZaw8ItZb",
+          "name": "AA-RC Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const d = $('Can we start outreach? (Code in JavaScript)').first().json;\nconst r = $input.first().json;\nconst a = $(\"Check it's really Slack (Code in JavaScript)\").first().json.a;\nif (!r.changed) return [{ json: { route: 'already', response_url: a.response_url, eph: { response_type: 'ephemeral', replace_original: false, text: 'Already handled by someone else.' } } }];\nreturn [{ json: { route: d.approve ? 'ghl' : 'refresh', pipeline_id: r.pipeline_id || null } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2032,
+        -16
+      ],
+      "id": "f3b795c3-89d1-419e-b212-3bea52216503",
+      "name": "Candidate: what happened? (Code in JavaScript)"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.route === 'ghl' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    },
+                    "id": "b56581cc-d5b8-4f86-918b-d7fcf28b979d"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Approved: add to GHL"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "75bffc89-07fc-4ad5-8d29-8236740fc8bb",
+                    "leftValue": "={{ $json.route === 'refresh' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Skipped"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "Already handled"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        2256,
+        -32
+      ],
+      "id": "9bf38307-3ff9-483d-91d2-30ef31bddd80",
+      "name": "Approved or skipped? (Switch)"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Helpers this step uses (from lib/, tested in tests/)\nfunction sqlText(v) {\n  if (v === undefined || v === null) return \"null\";\n  return \"'\" + String(v).replace(/\\u0000/g, \"\").replace(/'/g, \"''\") + \"'\";\n}\n\nfunction sqlLoadShortlistBody(roleId) {\n  return `select coalesce((select json_agg(x order by x.rank) from (\n  select s.id, s.rank, s.score, s.label, s.reason1, s.reason2, s.cv_label, s.status, s.decided_by, s.approval_token, c.full_name as name\n  from shortlist_items s join candidates c on c.id = s.candidate_id where s.role_id = ${sqlText(roleId)}::uuid) x), '[]'::json) as items,\n  (select row_to_json(r) from (select id, title, client_company, understood, slack_channel, shortlist_ts, jd from roles where id = ${sqlText(roleId)}::uuid) r) as role`;\n}\n\nconst sqlLoadShortlist = (roleId) => sqlLoadShortlistBody(roleId);\n\n// ===== this step =====\nreturn [{ json: { sql: sqlLoadShortlist($('Can we start outreach? (Code in JavaScript)').first().json.c.role_id) } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3888,
+        -16
+      ],
+      "id": "fcfde344-3051-4509-8e9e-d5933dd2fe3b",
+      "name": "Reload the shortlist (Code in JavaScript)"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "{{ $json.sql }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        4112,
+        -16
+      ],
+      "id": "685bd2ec-09ff-4ec6-9e46-101220c689fb",
+      "name": "Load the shortlist (Execute a SQL query)",
+      "credentials": {
+        "postgres": {
+          "id": "qy9GPRfPZaw8ItZb",
+          "name": "AA-RC Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Helpers this step uses (from lib/, tested in tests/)\nconst section = (text) => ({ type: \"section\", text: { type: \"mrkdwn\", text: String(text).slice(0, 2990) } });\n\nconst context = (text) => ({ type: \"context\", elements: [{ type: \"mrkdwn\", text: String(text).slice(0, 2990) }] });\n\nconst btn = (text, action_id, value, style, extra = {}) => ({ type: \"button\", text: { type: \"plain_text\", text, emoji: true }, action_id, value, ...(style ? { style } : {}), ...extra });\n\nfunction itemText(it) {\n  const tag = it.label === \"close\" ? \"⚠️ close match\" : \"✅ strong match\";\n  return `*${it.rank}. ${it.name}* — *${it.score}/100* ${tag}\\n${it.reason1}\\n${it.reason2}\\n📄 _${it.cv_label || it.cv}_`;\n}\n\nfunction shortlistBlocks(role, items, { message = \"\", understood = \"\", portalUrl = \"\" } = {}) {\n  const blocks = [\n    { type: \"header\", text: { type: \"plain_text\", text: `⭐ Shortlist: ${role.title}`.slice(0, 150) } },\n    context(`${role.client_company || \"\"} · searched for: ${understood || role.understood || \"—\"}`),\n  ];\n  if (!items.length) {\n    blocks.push(section(`*No good match in the CV bank for this role.* ${message}\\nNothing will be sent to anyone. Add CVs or loosen a must-have in the portal, then re-run.`));\n    return blocks;\n  }\n  if (message) blocks.push(section(message));\n  for (const it of items) {\n    blocks.push(section(itemText(it)));\n    if (it.status === \"approved\") blocks.push(context(`✅ Approved by <@${it.decided_by}> — added to GoHighLevel, outreach email 1 goes out within 2 minutes`));\n    else if (it.status === \"skipped\") blocks.push(context(`⏭️ Skipped by <@${it.decided_by}>`));\n    else blocks.push({ type: \"actions\", block_id: `cand_${it.id}`, elements: [\n      btn(\"✉️ Approve outreach\", \"cand_approve\", `${it.id}|${it.approval_token}`, \"primary\"),\n      btn(\"Skip\", \"cand_skip\", `${it.id}|${it.approval_token}`),\n    ] });\n    blocks.push({ type: \"divider\" });\n  }\n  blocks.push(context(\"Score = must-haves (75) + nice-to-haves (15) + extra experience (10). Every line comes from the CV named under it.\" + (portalUrl ? ` · <${portalUrl.replace(/\\/$/, \"\")}/#roles|Open in portal>` : \"\")));\n  return blocks;\n}\n\n// ===== this step =====\nconst s = $('Load settings (Execute a SQL query)').first().json;\nconst a = $(\"Check it's really Slack (Code in JavaScript)\").first().json.a;\nconst role = $input.first().json.role;\nreturn [{ json: { update: { channel: a.channel, ts: a.ts, text: 'Shortlist for ' + role.title, blocks: shortlistBlocks(role, $input.first().json.items || [], { understood: role.understood, portalUrl: s.portal_url }) } } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4336,
+        -16
+      ],
+      "id": "91ceb984-67aa-461f-b633-4e69b673497a",
+      "name": "Rebuild the shortlist message (Code in JavaScript)"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Load settings (Execute a SQL query)').first().json.slack_api_base }}/chat.update",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.update) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        4560,
+        -16
+      ],
+      "id": "ed3d2772-3839-4a64-8f2e-e77689f359a2",
+      "name": "Slack: update the shortlist (HTTP Request)",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "vNuECwHZd8NfVuYD",
+          "name": "AA-RC Slack bot token"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.response_url }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.eph) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2480,
+        80
+      ],
+      "id": "c050c946-9428-48c5-83f6-5237a8b8b4f1",
+      "name": "Slack: already handled (HTTP Request)",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.url }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2864,
+        -224
+      ],
+      "id": "34b650ec-9a50-4f5f-ac84-53e49527f7f1",
+      "name": "Send to GHL workflow (HTTP Request)",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "function sqlText(v) {\n  if (v === undefined || v === null) return \"null\";\n  return \"'\" + String(v).replace(/\\u0000/g, \"\").replace(/'/g, \"''\") + \"'\";\n}\nconst b = $('Build GHL data (Code in JavaScript)').first().json;\nconst c = $('Can we start outreach? (Code in JavaScript)').first().json.c;\nconst pid = $('Candidate: what happened? (Code in JavaScript)').first().json.pipeline_id;\nconst o = $input.first().json;\nif (b.url && !o.error) {\n  return [{ json: { sql: `insert into activity (role_id, candidate_id, text) values (${sqlText(c.role_id)}::uuid, ${sqlText(c.candidate_id)}::uuid, 'Sent to GoHighLevel: Outreach Approved') returning id` } }];\n}\nconst why = !b.url ? 'the ghl_sync_url setting is empty' : (o.error.message || JSON.stringify(o.error)).slice(0, 300);\nreturn [{ json: { sql: `insert into alerts (alert_key, level, title, details) values (${sqlText('ghl:' + pid)}, 'error', 'Candidate not sent to GoHighLevel', left(${sqlText(c.name + ' (' + c.title + '): ' + why + '. Outreach emails still go out; add them to the pipeline by hand.')}, 800)) on conflict (alert_key) do nothing returning alert_key` } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3088,
+        -224
+      ],
+      "id": "246c49f5-f89c-4f3c-a286-fa9a12479793",
+      "name": "GHL: what happened? (Code in JavaScript)"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "{{ $json.sql }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        3312,
+        -224
+      ],
+      "id": "25a6a14f-36e2-4eb3-9e5c-a78bcf457c22",
+      "name": "Log GHL result (Execute a SQL query)",
+      "credentials": {
+        "postgres": {
+          "id": "qy9GPRfPZaw8ItZb",
+          "name": "AA-RC Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Builds the data for the GHL workflow \"AA-RC Sync from n8n\" (Inbound Webhook).\n// n8n does not call the GHL API (the sandbox token has no scopes): GHL creates the contact and the card itself.\nconst s = $('Load settings (Execute a SQL query)').first().json;\nconst c = $('Can we start outreach? (Code in JavaScript)').first().json.c;\nconst parts = String(c.name || '').trim().split(/\\s+/);\nconst t = (v) => (v === undefined || v === null ? '' : String(v));\nreturn [{ json: { url: t(s.ghl_sync_url).trim(), body: {\n  event: 'stage_change', stage: 'Outreach Approved',\n  email: t(c.email), first_name: t(parts[0]), last_name: parts.slice(1).join(' '), full_name: t(c.name), phone: t(c.phone),\n  role: t(c.title), client: t(c.client_company),\n  opportunity_name: ('AA-' + t(c.name) + ' → ' + t(c.title) + (c.client_company ? ' (' + c.client_company + ')' : '')).slice(0, 120),\n  tag: 'AA-rc-candidate', source: 'AA Recruiting Copilot' } } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2640,
+        -224
+      ],
+      "id": "62850059-bd9a-4548-9ffa-07e29f8daa85",
+      "name": "Build GHL data (Code in JavaScript)"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Keep the raw request (Code in JavaScript)": {
+      "main": [
+        [
+          {
+            "node": "Load settings (Execute a SQL query)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load settings (Execute a SQL query)": {
+      "main": [
+        [
+          {
+            "node": "Check it's really Slack (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check it's really Slack (Code in JavaScript)": {
+      "main": [
+        [
+          {
+            "node": "Which button? (Switch)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack buttons (Webhook)": {
+      "main": [
+        [
+          {
+            "node": "Keep the raw request (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Which button? (Switch)": {
+      "main": [
+        [
+          {
+            "node": "Approve the JD (once) (Execute a SQL query)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reject the JD (once) (Execute a SQL query)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Load candidate + role (Execute a SQL query)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Slack: tell the clicker (HTTP Request)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ignore (No Operation, do nothing)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approve the JD (once) (Execute a SQL query)": {
+      "main": [
+        [
+          {
+            "node": "JD: what happened? (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "JD: what happened? (Code in JavaScript)": {
+      "main": [
+        [
+          {
+            "node": "JD approved now? (If)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "JD approved now? (If)": {
+      "main": [
+        [
+          {
+            "node": "Slack: mark JD approved (HTTP Request)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Slack: already handled (JD) (HTTP Request)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack: mark JD approved (HTTP Request)": {
+      "main": [
+        [
+          {
+            "node": "Queue the JD email to the client (Execute a SQL query)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Queue the JD email to the client (Execute a SQL query)": {
+      "main": [
+        [
+          {
+            "node": "Load the CV bank (Execute a SQL query)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load the CV bank (Execute a SQL query)": {
+      "main": [
+        [
+          {
+            "node": "Pick the top 5 (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save the shortlist (Execute a SQL query)": {
+      "main": [
+        [
+          {
+            "node": "Build the shortlist message (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build the shortlist message (Code in JavaScript)": {
+      "main": [
+        [
+          {
+            "node": "Slack: post the shortlist (HTTP Request)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack: post the shortlist (HTTP Request)": {
+      "main": [
+        [
+          {
+            "node": "Check Slack + save shortlist id (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Slack + save shortlist id (Code in JavaScript)": {
+      "main": [
+        [
+          {
+            "node": "Save shortlist message id (Execute a SQL query)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick the top 5 (Code in JavaScript)": {
+      "main": [
+        [
+          {
+            "node": "Save the shortlist (Execute a SQL query)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reject the JD (once) (Execute a SQL query)": {
+      "main": [
+        [
+          {
+            "node": "Reject: what happened? (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reject: what happened? (Code in JavaScript)": {
+      "main": [
+        [
+          {
+            "node": "Rejected now? (If)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rejected now? (If)": {
+      "main": [
+        [
+          {
+            "node": "Slack: mark JD rejected (HTTP Request)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Slack: already handled (JD) (HTTP Request)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load candidate + role (Execute a SQL query)": {
+      "main": [
+        [
+          {
+            "node": "Can we start outreach? (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Can we start outreach? (Code in JavaScript)": {
+      "main": [
+        [
+          {
+            "node": "Allowed? (If)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Allowed? (If)": {
+      "main": [
+        [
+          {
+            "node": "Approve or skip (once) (Execute a SQL query)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Slack: tell why not (HTTP Request)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approve or skip (once) (Execute a SQL query)": {
+      "main": [
+        [
+          {
+            "node": "Candidate: what happened? (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Candidate: what happened? (Code in JavaScript)": {
+      "main": [
+        [
+          {
+            "node": "Approved or skipped? (Switch)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approved or skipped? (Switch)": {
+      "main": [
+        [
+          {
+            "node": "Build GHL data (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reload the shortlist (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Slack: already handled (HTTP Request)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reload the shortlist (Code in JavaScript)": {
+      "main": [
+        [
+          {
+            "node": "Load the shortlist (Execute a SQL query)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load the shortlist (Execute a SQL query)": {
+      "main": [
+        [
+          {
+            "node": "Rebuild the shortlist message (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rebuild the shortlist message (Code in JavaScript)": {
+      "main": [
+        [
+          {
+            "node": "Slack: update the shortlist (HTTP Request)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send to GHL workflow (HTTP Request)": {
+      "main": [
+        [
+          {
+            "node": "GHL: what happened? (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GHL: what happened? (Code in JavaScript)": {
+      "main": [
+        [
+          {
+            "node": "Log GHL result (Execute a SQL query)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build GHL data (Code in JavaScript)": {
+      "main": [
+        [
+          {
+            "node": "Send to GHL workflow (HTTP Request)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log GHL result (Execute a SQL query)": {
+      "main": [
+        [
+          {
+            "node": "Reload the shortlist (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "AG4UIECo3uGZlSG1",
+    "timezone": "Asia/Beirut",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "d85d6fc0-e5de-49dd-a898-34e67d52a909",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c3005fb383106b154c0cabcf7e6068a406c213ecf488ca0f944eb6a0246db863"
+  },
+  "nodeGroups": [],
+  "id": "x57ehaEAtR0FJdRd",
+  "tags": []
+}

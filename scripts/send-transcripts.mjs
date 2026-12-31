@@ -13,6 +13,8 @@ const files = args.length ? args : fs.readdirSync("data/transcripts").sort().map
 for (const f of files) {
   const res = await fetch(url, { method: "POST", headers: { "X-AA-Secret": secret, "Content-Type": "application/json" },
     body: JSON.stringify({ file_name: path.basename(f), transcript: fs.readFileSync(f, "utf8") }) });
-  const j = await res.json().catch(() => ({ error: `HTTP ${res.status}` }));
+  const raw = await res.text();
+  let j; try { j = JSON.parse(raw); } catch { j = {}; }
+  if (!j.ok && !j.duplicate && !j.error) j.error = `HTTP ${res.status}: ${(j.message || raw || "empty answer").slice(0, 300)}`;
   console.log(path.basename(f).padEnd(50), j.duplicate ? "already a role" : j.ok ? `→ "${j.title}" sent to Slack for approval` : "FAILED: " + j.error, (j.warnings || []).length ? `(${j.warnings.length} warning(s))` : "");
 }

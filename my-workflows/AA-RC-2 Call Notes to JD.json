@@ -1,0 +1,666 @@
+{
+  "name": "AA-RC-2 Call Notes to JD",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "aa-rc-role",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "b65504b4-118d-4ab9-8a6a-57be5a3081ec",
+      "name": "Call notes (Webhook)",
+      "webhookId": "52922267-b603-478d-b3cb-c56010cfb012",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "Eh3axdnXwADc4lNI",
+          "name": "AA-RC Webhook Secret"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "select * from app_settings",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        224,
+        0
+      ],
+      "id": "1098600c-44ff-4565-8642-9710fb8ad45c",
+      "name": "Load settings (Execute a SQL query)",
+      "executeOnce": true,
+      "credentials": {
+        "postgres": {
+          "id": "qy9GPRfPZaw8ItZb",
+          "name": "AA-RC Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Helpers this step uses (from lib/, tested in tests/)\nfunction hashText(str) {\n  const run = (seed) => {\n    let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;\n    for (let i = 0; i < str.length; i++) {\n      const ch = str.charCodeAt(i);\n      h1 = Math.imul(h1 ^ ch, 2654435761);\n      h2 = Math.imul(h2 ^ ch, 1597334677);\n    }\n    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);\n    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);\n    return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16).padStart(14, \"0\");\n  };\n  return run(1) + run(7).slice(0, 12);\n}\n\nfunction cleanText(v, max = 500) {\n  if (v === undefined || v === null) return null;\n  if (Array.isArray(v)) v = v.join(\", \");\n  const s = String(v).replace(/[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F]/g, \"\").replace(/[ \\t]+/g, \" \").trim();\n  if (!s) return null;\n  return s.length > max ? s.slice(0, max) : s;\n}\n\nfunction sqlText(v) {\n  if (v === undefined || v === null) return \"null\";\n  return \"'\" + String(v).replace(/\\u0000/g, \"\").replace(/'/g, \"''\") + \"'\";\n}\n\nfunction normText(s) {\n  return \" \" + String(s || \"\").toLowerCase()\n    .normalize(\"NFKD\").replace(/[\\u0300-\\u036f]/g, \"\")\n    .replace(/[^a-z0-9+#.&]+/g, \" \")\n    .replace(/\\.(\\s|$)/g, \" \")\n    .replace(/\\s+/g, \" \").trim() + \" \";\n}\n\nconst JD_PROMPT = `You are a recruiter at a remote-staffing agency. Turn this client call transcript into a job description (JSON).\nRules:\n- Use only what the client said. Do not invent duties, tools, pay or benefits.\n- If the client changes their mind, use their FINAL answer (e.g. \"two years... actually three\" -> 3).\n- If the client says NOT to screen for something, put it in \"not_required\", never in must_haves or nice_to_haves.\n- must_haves: things the client said are required. nice_to_haves: \"nice to have\", \"bonus\", \"plus\", \"would help\".\n- Each requirement: \"text\" (short, for the JD), \"term\" (the skill/language/tool name only, e.g. \"GoHighLevel\", \"Arabic\", \"Zendesk\"),\n  \"kind\" (skill | language | other), \"min_years\" (number, 0 if not given), \"level\" (native | fluent | any; languages only),\n  \"quote\" (the client's exact words from the transcript that support it, 3-25 words, copied exactly).\n- If the client accepts any one of several tools (e.g. \"Zapier or Make, I don't care which\"), make ONE requirement and write all of them in \"term\" joined by \" or \" (e.g. \"Zapier or Make\").\n- Things that are not candidate requirements (hours, budget, start date) go in their own fields, not in requirements.\n- responsibilities: 4-6 short bullets in plain English.`;\n\nconst REQ = {\n  type: \"OBJECT\",\n  properties: {\n    text: { type: \"STRING\" }, term: { type: \"STRING\" }, kind: { type: \"STRING\", enum: [\"skill\", \"language\", \"other\"] },\n    min_years: { type: \"NUMBER\" }, level: { type: \"STRING\", enum: [\"native\", \"fluent\", \"any\"] }, quote: { type: \"STRING\" },\n  },\n  required: [\"text\", \"term\", \"kind\", \"min_years\", \"quote\"],\n};\n\nconst JD_SCHEMA = {\n  type: \"OBJECT\",\n  properties: {\n    title: { type: \"STRING\" }, client_company: { type: \"STRING\" }, client_contact: { type: \"STRING\" }, client_email: { type: \"STRING\" },\n    summary: { type: \"STRING\" }, responsibilities: { type: \"ARRAY\", items: { type: \"STRING\" } },\n    must_haves: { type: \"ARRAY\", items: REQ }, nice_to_haves: { type: \"ARRAY\", items: REQ },\n    not_required: { type: \"ARRAY\", items: { type: \"STRING\" } },\n    hours: { type: \"STRING\" }, employment: { type: \"STRING\" }, pay: { type: \"STRING\" }, start_date: { type: \"STRING\" },\n    budget_max_usd_per_hour: { type: \"NUMBER\" },\n  },\n  required: [\"title\", \"client_company\", \"summary\", \"responsibilities\", \"must_haves\", \"nice_to_haves\", \"hours\", \"pay\"],\n};\n\nfunction geminiJdRequest(transcript) {\n  return {\n    contents: [{ role: \"user\", parts: [{ text: JD_PROMPT + \"\\n\\nTranscript:\\n<<<\\n\" + String(transcript).slice(0, 40000) + \"\\n>>>\" }] }],\n    generationConfig: { temperature: 0.2, responseMimeType: \"application/json\", responseSchema: JD_SCHEMA },\n  };\n}\n\nfunction transcriptMeta(fileName, transcript) {\n  const email = (String(transcript).match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}/) || [])[0] || null;\n  return { transcript_hash: hashText(normText(transcript)), client_email_in_text: email ? email.toLowerCase() : null, file_name: cleanText(fileName, 200) };\n}\n\nconst sqlFindRoleByHash = (hash) => `select id, title, status from roles where transcript_hash = ${sqlText(hash)}`;\n\n// ===== this step =====\nconst b = $('Call notes (Webhook)').first().json.body || {};\nconst transcript = String(b.transcript || b.text || '').replace(/\\r\\n/g, '\\n').trim().slice(0, 40000);\nconst file_name = cleanText(b.file_name, 200) || 'pasted call notes';\nif (transcript.length < 200) return [{ json: { ok: false, code: 400, body: { ok: false, error: 'The call notes are missing or too short (paste the whole transcript).' } } }];\nconst meta = transcriptMeta(file_name, transcript);\nreturn [{ json: { ok: true, meta, transcript, sql_find: sqlFindRoleByHash(meta.transcript_hash), jd_body: geminiJdRequest(transcript) } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "517dcc52-9a98-4fee-8dc5-240a90ee1e14",
+      "name": "Check the call notes (Code in JavaScript)"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "fe8a82df-9309-41d0-9e8a-0304a56a6088",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        672,
+        0
+      ],
+      "id": "95fd1931-fefe-490f-9d01-c7602f3b8280",
+      "name": "Notes OK? (If)"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "{{ $json.sql_find }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        848,
+        -192
+      ],
+      "id": "f17a9cd4-de1f-4d2b-ba32-c76db1548455",
+      "name": "Already have this role? (Execute a SQL query)",
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "qy9GPRfPZaw8ItZb",
+          "name": "AA-RC Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "895ccfd4-c3b7-4958-92a0-f0ffb4777a1f",
+              "leftValue": "={{ !$json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1072,
+        -192
+      ],
+      "id": "2fbd573c-0123-4c56-9346-f947a6e65279",
+      "name": "New notes? (If)"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { code: 200, body: { ok: true, duplicate: true, role_id: $json.id, title: $json.title, status: $json.status, note: 'These call notes were already turned into a job description. Nothing new was created.' } } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1296,
+        -96
+      ],
+      "id": "eafe7330-feba-4801-a0ba-45da668fcfb5",
+      "name": "Already have it (Code in JavaScript)"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "responseCode": "={{ $json.code || 200 }}"
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        3280,
+        -32
+      ],
+      "id": "0d35bae0-c706-4472-b764-1e37115df2b5",
+      "name": "Answer (Respond to Webhook)"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Load settings (Execute a SQL query)').first().json.gemini_api_base }}/models/{{ $('Load settings (Execute a SQL query)').first().json.gemini_model }}:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($('Check the call notes (Code in JavaScript)').first().json.jd_body) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1296,
+        -304
+      ],
+      "id": "b270949d-e704-4e04-b11d-4dc42b014368",
+      "name": "Gemini: write the JD (HTTP Request)",
+      "executeOnce": false,
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "1SpvFffNw8pXsfh9",
+          "name": "AA-RC Gemini key"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Helpers this step uses (from lib/, tested in tests/)\nfunction hashText(str) {\n  const run = (seed) => {\n    let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;\n    for (let i = 0; i < str.length; i++) {\n      const ch = str.charCodeAt(i);\n      h1 = Math.imul(h1 ^ ch, 2654435761);\n      h2 = Math.imul(h2 ^ ch, 1597334677);\n    }\n    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);\n    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);\n    return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16).padStart(14, \"0\");\n  };\n  return run(1) + run(7).slice(0, 12);\n}\n\nfunction cleanText(v, max = 500) {\n  if (v === undefined || v === null) return null;\n  if (Array.isArray(v)) v = v.join(\", \");\n  const s = String(v).replace(/[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F]/g, \"\").replace(/[ \\t]+/g, \" \").trim();\n  if (!s) return null;\n  return s.length > max ? s.slice(0, max) : s;\n}\n\nfunction sqlText(v) {\n  if (v === undefined || v === null) return \"null\";\n  return \"'\" + String(v).replace(/\\u0000/g, \"\").replace(/'/g, \"''\") + \"'\";\n}\n\nfunction stripNul(v) {\n  if (typeof v === \"string\") return v.replace(/\\u0000/g, \"\");\n  if (Array.isArray(v)) return v.map(stripNul);\n  if (v && typeof v === \"object\") {\n    const o = {};\n    for (const [k, x] of Object.entries(v)) if (x !== undefined) o[k] = stripNul(x);\n    return o;\n  }\n  return v;\n}\n\nfunction sqlJson(obj) {\n  return sqlText(JSON.stringify(stripNul(obj ?? null))) + \"::jsonb\";\n}\n\nfunction geminiText(resp) {\n  const c = resp && resp.candidates && resp.candidates[0];\n  // Newer \"thinking\" models (Gemini 3.x) may add thought parts and a thoughtSignature: keep only the answer text.\n  const t = c && c.content && c.content.parts && c.content.parts.filter((p) => !p.thought).map((p) => p.text || \"\").join(\"\");\n  if (!t) {\n    const why = (resp && resp.promptFeedback && resp.promptFeedback.blockReason) || (c && c.finishReason) || (resp && resp.error && resp.error.message) || \"empty answer\";\n    throw new Error(\"Gemini gave no answer: \" + why);\n  }\n  return t;\n}\n\nfunction geminiJson(resp) {\n  const t = geminiText(resp).trim().replace(/^```(?:json)?\\s*|\\s*```$/g, \"\");\n  try { return JSON.parse(t); } catch (e) { throw new Error(\"Gemini answer was not valid JSON\"); }\n}\n\nconst SKILLS = {\n  \"GoHighLevel\": [\"gohighlevel\", \"go high level\", \"go highlevel\", \"highlevel\", \"high level crm\", \"ghl\", \"leadconnector\"],\n  \"Zapier\": [\"zapier\"],\n  \"Make\": [\"make.com\", \"integromat\"],\n  \"n8n\": [\"n8n\"],\n  \"ClickFunnels\": [\"clickfunnels\", \"click funnels\"],\n  \"Kajabi\": [\"kajabi\"],\n  \"ActiveCampaign\": [\"activecampaign\", \"active campaign\"],\n  \"HubSpot\": [\"hubspot\", \"hub spot\"],\n  \"Twilio\": [\"twilio\"],\n  \"Webhooks\": [\"webhooks\", \"webhook\", \"rest apis\", \"rest api\"],\n  \"Email marketing\": [\"email marketing\", \"drip campaigns\", \"newsletters\", \"email sequences\"],\n  \"WordPress\": [\"wordpress\"],\n  \"Customer Success\": [\"customer success\", \"customer success manager\", \"csm\"],\n  \"Zendesk\": [\"zendesk\"],\n  \"Intercom\": [\"intercom\"],\n  \"Salesforce\": [\"salesforce\", \"sfdc\"],\n  \"Freshdesk\": [\"freshdesk\"],\n  \"Onboarding\": [\"onboarding\", \"onboarded\"],\n  \"Account management\": [\"account management\", \"account manager\", \"book of accounts\"],\n  \"Gainsight\": [\"gainsight\"],\n  \"Jira\": [\"jira\"],\n  \"React\": [\"react\", \"react.js\", \"reactjs\", \"react js\"],\n  \"Node.js\": [\"node.js\", \"nodejs\", \"node js\"],\n  \"TypeScript\": [\"typescript\"],\n  \"PostgreSQL\": [\"postgresql\", \"postgres\", \"psql\"],\n  \"AWS\": [\"aws\", \"amazon web services\"],\n  \"Python\": [\"python\"],\n  \"Django\": [\"django\"],\n  \"Next.js\": [\"next.js\", \"nextjs\"],\n  \"Docker\": [\"docker\"],\n  \"MongoDB\": [\"mongodb\", \"mongo\"],\n  \"GraphQL\": [\"graphql\"],\n  \"Vue.js\": [\"vue.js\", \"vuejs\", \"vue\"],\n  \"PHP\": [\"php\"],\n  \"Laravel\": [\"laravel\"],\n  \"JavaScript\": [\"javascript\"],\n  \"Meta Ads\": [\"meta ads\", \"meta ad\", \"facebook ads\", \"facebook ad\", \"facebook & instagram ads\", \"facebook and instagram ads\", \"fb ads\", \"instagram ads\", \"meta advertising\"],\n  \"Google Ads\": [\"google ads\", \"google ad\", \"google adwords\", \"adwords\", \"local services ads\"],\n  \"TikTok Ads\": [\"tiktok ads\", \"tik tok ads\"],\n  \"Google Analytics\": [\"google analytics\", \"ga4\"],\n  \"Looker Studio\": [\"looker studio\", \"google data studio\", \"data studio\"],\n  \"Copywriting\": [\"copywriting\", \"ad copy\", \"copywriter\"],\n  \"Shopify\": [\"shopify\"],\n  \"LinkedIn Ads\": [\"linkedin ads\"],\n  \"Executive Assistant\": [\"executive assistant\", \"exec assistant\", \"executive assistants\"],\n  \"QuickBooks Online\": [\"quickbooks online\", \"quickbooks\", \"qbo\", \"quick books\"],\n  \"Xero\": [\"xero\"],\n  \"Calendar management\": [\"calendar management\", \"managed calendars\", \"calendars across\"],\n  \"Google Workspace\": [\"google workspace\", \"g suite\", \"gsuite\"],\n  \"Microsoft Office\": [\"microsoft office\", \"ms office\", \"excel\"],\n  \"Bookkeeping\": [\"bookkeeping\", \"bookkeeper\", \"keep our books\", \"kept the books\"],\n  \"Data entry\": [\"data entry\"],\n  \"Clio\": [\"clio\"],\n};\n\nconst LANGUAGES = {\n  \"English\": [\"english\"], \"Arabic\": [\"arabic\", \"arabe\"], \"French\": [\"french\", \"français\", \"francais\"],\n  \"Spanish\": [\"spanish\", \"español\", \"espanol\", \"castellano\"], \"Portuguese\": [\"portuguese\", \"português\", \"portugues\"],\n  \"Tagalog\": [\"tagalog\", \"filipino\"], \"Urdu\": [\"urdu\"], \"Hindi\": [\"hindi\"], \"Malayalam\": [\"malayalam\"],\n  \"Swahili\": [\"swahili\", \"kiswahili\"], \"Zulu\": [\"zulu\", \"isizulu\"], \"Polish\": [\"polish\"], \"Romanian\": [\"romanian\"],\n  \"Twi\": [\"twi\"], \"German\": [\"german\", \"deutsch\"], \"Italian\": [\"italian\"], \"Turkish\": [\"turkish\"], \"Russian\": [\"russian\"],\n  \"Mandarin\": [\"mandarin\", \"chinese\"], \"Japanese\": [\"japanese\"], \"Dutch\": [\"dutch\"], \"Bengali\": [\"bengali\"],\n};\n\nfunction normText(s) {\n  return \" \" + String(s || \"\").toLowerCase()\n    .normalize(\"NFKD\").replace(/[\\u0300-\\u036f]/g, \"\")\n    .replace(/[^a-z0-9+#.&]+/g, \" \")\n    .replace(/\\.(\\s|$)/g, \" \")\n    .replace(/\\s+/g, \" \").trim() + \" \";\n}\n\nconst ALIAS_INDEX = (() => {\n  const idx = [];\n  for (const [name, aliases] of Object.entries(SKILLS)) for (const a of [name, ...aliases]) idx.push([normText(a).trim(), name]);\n  return idx.sort((x, y) => y[0].length - x[0].length);\n})();\n\nfunction canonicalSkill(term) {\n  const t = normText(term).trim();\n  if (!t) return null;\n  for (const [a, name] of ALIAS_INDEX) if (a === t) return name;\n  return null;\n}\n\nfunction canonicalLanguage(term) {\n  const t = normText(term).trim();\n  for (const [name, aliases] of Object.entries(LANGUAGES)) if (t === normText(name).trim() || aliases.some((a) => normText(a).trim() === t)) return name;\n  return null;\n}\n\nconst COMMON = new Set((\"a an the and or with who whom has have having had is are be been worked work working works experience experienced experiences \" +\n  \"years year yrs yr of in on at as for to from by any anyone someone somebody everyone people person persons candidate candidates developer developers \" +\n  \"dev devs engineer engineers specialist specialists expert experts buyer buyers manager managers assistant assistants list find show give me us our \" +\n  \"that also both plus least more than over above or more minimum min do does did know knows knowing use uses using used run runs running ran \" +\n  \"can could should would good strong solid real hands hand background skills skill knowledge speak speaks speaking spoken fluent native language \" +\n  \"languages based located living live lives clients client set up setup done do please need want looking look all every top best which what \" +\n  \"who's whos whose with? job jobs role roles media people? ideally preferably bonus nice\").split(/\\s+/));\n\nconst COUNTRIES = [\"Lebanon\", \"Egypt\", \"Jordan\", \"Morocco\", \"Philippines\", \"Mexico\", \"Colombia\", \"Argentina\", \"Peru\", \"Chile\", \"Brazil\", \"Pakistan\",\n  \"India\", \"Kenya\", \"South Africa\", \"Poland\", \"Romania\", \"Ghana\", \"Nigeria\", \"Ukraine\", \"Tunisia\", \"United Arab Emirates\", \"Saudi Arabia\", \"Turkey\"];\n\nconst REGIONS = {\n  \"latam\": [\"Mexico\", \"Colombia\", \"Argentina\", \"Peru\", \"Chile\", \"Brazil\"], \"latin america\": [\"Mexico\", \"Colombia\", \"Argentina\", \"Peru\", \"Chile\", \"Brazil\"],\n  \"middle east\": [\"Lebanon\", \"Egypt\", \"Jordan\", \"United Arab Emirates\", \"Saudi Arabia\"], \"mena\": [\"Lebanon\", \"Egypt\", \"Jordan\", \"Morocco\", \"Tunisia\"],\n  \"africa\": [\"Kenya\", \"South Africa\", \"Ghana\", \"Nigeria\", \"Egypt\", \"Morocco\"], \"europe\": [\"Poland\", \"Romania\", \"Ukraine\"],\n  \"asia\": [\"Philippines\", \"India\", \"Pakistan\"],\n};\n\nfunction canonicalPlace(term) {\n  const t = normText(term).trim();\n  if (REGIONS[t]) return REGIONS[t];\n  const c = COUNTRIES.find((x) => normText(x).trim() === t || (t === \"the philippines\" && x === \"Philippines\") || (t === \"uae\" && x === \"United Arab Emirates\"));\n  return c ? [c] : null;\n}\n\nfunction makeRequirement({ term, kind, min_years = 0, level = \"any\", must = true }) {\n  const t = cleanText(term, 80);\n  if (!t) return null;\n  const yrs = Math.max(0, Math.min(40, Number(min_years) || 0));\n  const lang = canonicalLanguage(t);\n  if (lang && kind !== \"skill\") return { type: \"language\", language: lang, min_level: level === \"native\" ? \"native\" : level === \"fluent\" ? \"fluent\" : \"professional\", must: !!must, term: t };\n  const place = kind === \"place\" ? canonicalPlace(t) : null;\n  if (place) return { type: \"place\", countries: place, must: !!must, term: t };\n  if (kind === \"total_experience\") return yrs ? { type: \"total_years\", min_years: yrs, must: !!must, term: t } : null;\n  // \"Zapier or Make\", \"Zendesk/Freshdesk\": any one of them is enough\n  const alts = t.split(/\\s+or\\s+|\\s*\\/\\s*|,\\s*/i).map((x) => canonicalSkill(x.trim())).filter(Boolean);\n  if (alts.length >= 2) return { type: \"skill_any\", skills: [...new Set(alts)], min_years: yrs, must: !!must, term: t };\n  const words = normText(t).trim().split(\" \").filter((w) => !COMMON.has(w));\n  const skill = canonicalSkill(t) || (words.length ? canonicalSkill(words.join(\" \")) : null);\n  if (skill) return { type: \"skill\", skill, min_years: yrs, must: !!must, term: t };\n  if (!words.length) return null; // \"developers\", \"people\"... not a requirement\n  return { type: \"keyword\", phrase: words.join(\" \"), min_years: 0, must: !!must, term: t, years_ignored: yrs > 0 };\n}\n\nfunction describeQuery(reqs) {\n  return reqs.map((r) => {\n    const opt = r.must ? \"\" : \" (nice to have)\";\n    if (r.type === \"skill\") return `${r.skill}${r.min_years ? ` ≥ ${r.min_years} yrs` : \"\"}${opt}`;\n    if (r.type === \"skill_any\") return `${r.skills.join(\" or \")}${r.min_years ? ` ≥ ${r.min_years} yrs` : \"\"}${opt}`;\n    if (r.type === \"language\") return `${r.min_level === \"professional\" ? \"speaks \" : r.min_level + \" \"}${r.language}${opt}`;\n    if (r.type === \"place\") return `based in ${r.countries.join(\" / \")}${opt}`;\n    if (r.type === \"total_years\") return `${r.min_years}+ years of work overall${opt}`;\n    return `\"${r.phrase}\" written in the CV${opt}`;\n  }).join(\" · \");\n}\n\nconst yrs = (months) => Math.round((months / 12) * 10) / 10;\n\nfunction quoteFound(quote, transcript) {\n  const q = normText(quote).trim().split(\" \").filter(Boolean);\n  if (q.length < 2) return false;\n  const t = normText(transcript).trim().split(\" \");\n  if (normText(transcript).includes(\" \" + q.join(\" \") + \" \")) return true;\n  for (let i = 0; i < t.length; i++) {\n    if (t[i] !== q[0] && t[i] !== q[1]) continue;\n    let k = 0, j = i;\n    const end = Math.min(t.length, i + Math.ceil(q.length * 1.6) + 3);\n    for (; j < end && k < q.length; j++) if (t[j] === q[k]) k++;\n    if (k / q.length >= 0.85) return true;\n  }\n  return false;\n}\n\nfunction transcriptMeta(fileName, transcript) {\n  const email = (String(transcript).match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}/) || [])[0] || null;\n  return { transcript_hash: hashText(normText(transcript)), client_email_in_text: email ? email.toLowerCase() : null, file_name: cleanText(fileName, 200) };\n}\n\nfunction validateJd(raw, transcript) {\n  const r = raw && typeof raw === \"object\" ? raw : {};\n  const warnings = [];\n  const title = cleanText(r.title, 120);\n  if (!title) throw new Error(\"The AI did not return a job title\");\n  const check = (list, must) => (Array.isArray(list) ? list : []).map((x) => {\n    const found = quoteFound(x.quote, transcript);\n    if (!found) warnings.push(`“${cleanText(x.text, 120)}” — I couldn't find this in the call notes. Check it before approving.`);\n    const req = makeRequirement({ term: x.term, kind: x.kind === \"language\" ? \"language\" : x.kind === \"skill\" ? \"skill\" : \"other\", min_years: x.min_years, level: x.level || \"any\", must });\n    return { text: cleanText(x.text, 200), quote: cleanText(x.quote, 300), quote_found: found, req };\n  }).filter((x) => x.text);\n  const must = check(r.must_haves, true), nice = check(r.nice_to_haves, false);\n  // Every CV in the bank is written in English, and \"fluent\" vs \"B2\" on a CV says little: English is\n  // scored as a bonus (never filters anyone out) and checked properly at interview.\n  const searchable = [...must, ...nice].filter((x) => x.req && x.quote_found)\n    .map((x) => (x.req.type === \"language\" && x.req.language === \"English\" ? { ...x.req, must: false } : x.req));\n  let email = cleanText(r.client_email, 200);\n  const inText = transcriptMeta(\"\", transcript).client_email_in_text;\n  if (email && !String(transcript).toLowerCase().includes(email.toLowerCase())) { warnings.push(`Client email ${email} is not in the call notes; using ${inText || \"none\"}.`); email = inText; }\n  if (!email) email = inText;\n  if (!email) warnings.push(\"No client email in the call notes: the JD can't be emailed to the client until you add one in the portal.\");\n  const budget = Number(r.budget_max_usd_per_hour);\n  const jd = {\n    title, client_company: cleanText(r.client_company, 120), client_contact: cleanText(r.client_contact, 120), client_email: email ? email.toLowerCase() : null,\n    summary: cleanText(r.summary, 700), responsibilities: (r.responsibilities || []).map((x) => cleanText(x, 200)).filter(Boolean).slice(0, 7),\n    must_haves: must, nice_to_haves: nice, not_required: (r.not_required || []).map((x) => cleanText(x, 160)).filter(Boolean),\n    hours: cleanText(r.hours, 200), employment: cleanText(r.employment, 120), pay: cleanText(r.pay, 120), start_date: cleanText(r.start_date, 80),\n    budget_max: Number.isFinite(budget) && budget > 0 ? budget : null,\n  };\n  return { jd, requirements: searchable, warnings, understood: describeQuery(searchable) };\n}\n\nfunction roleSlug(jd) {\n  return (String(jd.client_company || \"\") + \"-\" + String(jd.title || \"\")).toLowerCase().normalize(\"NFKD\").replace(/[^a-z0-9]+/g, \"-\").replace(/^-|-$/g, \"\").slice(0, 60);\n}\n\nfunction sqlCreateRole({ meta, jd, requirements, warnings, understood, slug, transcript }) {\n  return `with ins as (\n  insert into roles (slug, title, client_company, client_email, transcript_file, transcript_hash, transcript, jd, requirements, warnings, understood)\n  values (${sqlText(slug)}, ${sqlText(jd.title)}, ${sqlText(jd.client_company)}, ${sqlText(jd.client_email)}, ${sqlText(meta.file_name)},\n          ${sqlText(meta.transcript_hash)}, ${sqlText(transcript)}, ${sqlJson(jd)}, ${sqlJson(requirements)}, ${sqlJson(warnings)}, ${sqlText(understood)})\n  on conflict (transcript_hash) do nothing\n  returning *, true as is_new\n)\nselect * from ins\nunion all\nselect r.*, false as is_new from roles r where r.transcript_hash = ${sqlText(meta.transcript_hash)} and not exists (select 1 from ins)`;\n}\n\n// ===== this step =====\nconst c = $('Check the call notes (Code in JavaScript)').first().json;\nconst v = validateJd(geminiJson($input.first().json), c.transcript);\nreturn [{ json: { ...v, sql: sqlCreateRole({ meta: c.meta, jd: v.jd, requirements: v.requirements, warnings: v.warnings, understood: v.understood, slug: roleSlug(v.jd), transcript: c.transcript }) } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1536,
+        -496
+      ],
+      "id": "7d87ec9d-e219-4794-b009-c433b14a0b84",
+      "name": "Check the JD (quotes from the call) (Code in JavaScript)"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "{{ $json.sql }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        1744,
+        -496
+      ],
+      "id": "d0f8b116-b6f7-40da-a94b-b6365adcb340",
+      "name": "Save role (waiting for approval) (Execute a SQL query)",
+      "credentials": {
+        "postgres": {
+          "id": "qy9GPRfPZaw8ItZb",
+          "name": "AA-RC Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Helpers this step uses (from lib/, tested in tests/)\nfunction jdMarkdown(jd) {\n  const li = (a) => a.map((x) => \"• \" + (typeof x === \"string\" ? x : x.text)).join(\"\\n\");\n  return [\n    `*${jd.title}* — ${jd.client_company || \"Client\"} (remote${jd.employment ? \", \" + jd.employment : \"\"})`,\n    jd.summary,\n    `*What you'll do*\\n${li(jd.responsibilities)}`,\n    `*Must have*\\n${li(jd.must_haves)}`,\n    jd.nice_to_haves.length ? `*Nice to have*\\n${li(jd.nice_to_haves)}` : null,\n    `*Hours:* ${jd.hours || \"—\"}\\n*Pay:* ${jd.pay || \"—\"}${jd.start_date ? `\\n*Start:* ${jd.start_date}` : \"\"}`,\n  ].filter(Boolean).join(\"\\n\\n\");\n}\n\nconst section = (text) => ({ type: \"section\", text: { type: \"mrkdwn\", text: String(text).slice(0, 2990) } });\n\nconst context = (text) => ({ type: \"context\", elements: [{ type: \"mrkdwn\", text: String(text).slice(0, 2990) }] });\n\nconst btn = (text, action_id, value, style, extra = {}) => ({ type: \"button\", text: { type: \"plain_text\", text, emoji: true }, action_id, value, ...(style ? { style } : {}), ...extra });\n\nfunction chunks(md) {\n  const out = []; let cur = \"\";\n  for (const para of md.split(\"\\n\\n\")) {\n    if ((cur + \"\\n\\n\" + para).length > 2800) { out.push(cur); cur = para; } else cur = cur ? cur + \"\\n\\n\" + para : para;\n  }\n  if (cur) out.push(cur);\n  return out;\n}\n\nfunction jdBlocks(role, { decided = null, portalUrl = \"\" } = {}) {\n  const jd = role.jd;\n  const blocks = [\n    { type: \"header\", text: { type: \"plain_text\", text: `📝 Job description: ${jd.title}`.slice(0, 150) } },\n    context(`From call notes *${role.transcript_file || \"pasted text\"}* · Client: *${jd.client_company || \"?\"}* · JD goes to ${jd.client_email || \"no email found\"} after approval`),\n    ...chunks(jdMarkdown(jd)).map(section),\n  ];\n  const warnings = role.warnings || [];\n  if (warnings.length) blocks.push(section(\"⚠️ *Check before approving*\\n\" + warnings.map((w) => \"• \" + w).join(\"\\n\")));\n  if ((jd.not_required || []).length) blocks.push(context(\"Client said NOT to screen for: \" + jd.not_required.join(\"; \")));\n  blocks.push(context(`🔎 After approval I'll shortlist people with: ${role.understood || \"—\"}`));\n  if (decided) {\n    blocks.push(section(decided.text));\n  } else {\n    blocks.push({\n      type: \"actions\", block_id: \"jd_actions\",\n      elements: [\n        btn(\"✅ Approve & send to client\", \"jd_approve\", `${role.id}|${role.approval_token}`, \"primary\"),\n        btn(\"❌ Reject\", \"jd_reject\", `${role.id}|${role.approval_token}`, \"danger\", {\n          confirm: { title: { type: \"plain_text\", text: \"Reject this JD?\" }, text: { type: \"mrkdwn\", text: \"Nothing is sent. You can paste improved call notes in the portal.\" }, confirm: { type: \"plain_text\", text: \"Reject\" }, deny: { type: \"plain_text\", text: \"Cancel\" } },\n        }),\n        ...(portalUrl ? [btn(\"✏️ Edit in portal\", \"open_portal\", \"x\", null, { url: `${portalUrl.replace(/\\/$/, \"\")}/#roles` })] : []),\n      ],\n    });\n  }\n  return blocks;\n}\n\n// ===== this step =====\nconst s = $('Load settings (Execute a SQL query)').first().json;\nconst role = $input.first().json;\nreturn [{ json: { role, msg: { channel: s.slack_channel, text: 'New job description to approve: ' + role.title, blocks: jdBlocks(role, { portalUrl: s.portal_url }) } } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1968,
+        -496
+      ],
+      "id": "9132d619-1090-4b20-b292-ccdef6a89b47",
+      "name": "Build the approval message (Code in JavaScript)"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Load settings (Execute a SQL query)').first().json.slack_api_base }}/chat.postMessage",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.msg) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2192,
+        -496
+      ],
+      "id": "4c69f37e-6b1c-4319-ba4b-604c24ebf4c4",
+      "name": "Slack: post JD for approval (HTTP Request)",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "vNuECwHZd8NfVuYD",
+          "name": "AA-RC Slack bot token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Helpers this step uses (from lib/, tested in tests/)\nfunction sqlText(v) {\n  if (v === undefined || v === null) return \"null\";\n  return \"'\" + String(v).replace(/\\u0000/g, \"\").replace(/'/g, \"''\") + \"'\";\n}\n\nfunction sqlSaveSlackTs(roleId, field, channel, ts) {\n  const col = field === \"shortlist\" ? \"shortlist_ts\" : \"slack_ts\";\n  return `update roles set ${col} = ${sqlText(ts)}, slack_channel = coalesce(slack_channel, ${sqlText(channel)}) where id = ${sqlText(roleId)}::uuid returning id`;\n}\n\n// ===== this step =====\nif ($json.ok === false) throw new Error('Slack refused to post the JD: ' + $json.error + ($json.error === 'not_in_channel' || $json.error === 'channel_not_found' ? ' (invite the bot to the channel: /invite @AA Recruiting Copilot)' : ''));\nconst role = $('Build the approval message (Code in JavaScript)').first().json.role;\nreturn [{ json: { sql: sqlSaveSlackTs(role.id, 'jd', $json.channel, $json.ts) } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2416,
+        -496
+      ],
+      "id": "d32c5e98-c80c-4d03-bd52-31c2e059d9b0",
+      "name": "Check Slack + save message id (Code in JavaScript)"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { code: 502, body: { ok: false, error: 'The AI (Gemini) could not write the JD: ' + (($json.error && ($json.error.message || $json.error.description)) || 'no answer') + '. Try again in a minute.' }, alert: '🚨 Could not write a JD for ' + $('Check the call notes (Code in JavaScript)').first().json.meta.file_name + ': Gemini failed.' } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1520,
+        -208
+      ],
+      "id": "fcd4cc48-3c2c-4181-b791-a8b82ad0bbf8",
+      "name": "AI failed (Code in JavaScript)"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Load settings (Execute a SQL query)').first().json.slack_api_base }}/chat.postMessage",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ channel: $('Load settings (Execute a SQL query)').first().json.slack_channel, text: $('AI failed (Code in JavaScript)').first().json.alert }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1712,
+        -304
+      ],
+      "id": "b20b664c-93cc-4a51-9267-da59c28d054f",
+      "name": "Alert: JD failed (HTTP Request)",
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "vNuECwHZd8NfVuYD",
+          "name": "AA-RC Slack bot token"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Load settings (Execute a SQL query)').first().json.alert_email }}",
+        "subject": "[AA-RC alert] Alert: JD failed",
+        "message": "={{ '<pre style=\"font:14px/1.5 monospace;white-space:pre-wrap\">' + String($('AI failed (Code in JavaScript)').first().json.alert).replace(/</g,'&lt;') + '</pre><p>Slack could not be reached, so this alert came by email.</p>' }}",
+        "options": {
+          "appendAttribution": false,
+          "senderName": "={{ $('Load settings (Execute a SQL query)').first().json.recruiter_name ? $('Load settings (Execute a SQL query)').first().json.recruiter_name + ' (' + $('Load settings (Execute a SQL query)').first().json.agency_name + ')' : 'Recruiting' }}"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2000,
+        -288
+      ],
+      "id": "911638d1-ffee-43c7-a615-0179f50ccaf2",
+      "name": "Alert: JD failed (email backup) (Send a message)",
+      "webhookId": "f8aea41e-13c7-4a86-8a25-1d14269389d3",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "1mln8Pff9hhE73rk",
+          "name": "AA-RC Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "{{ $json.sql }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        2704,
+        -384
+      ],
+      "id": "1499a05c-3a34-451c-bc0a-acd0859bcac7",
+      "name": "Save Slack message id (Execute a SQL query)",
+      "credentials": {
+        "postgres": {
+          "id": "qy9GPRfPZaw8ItZb",
+          "name": "AA-RC Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const r = $('Build the approval message (Code in JavaScript)').first().json.role;\nconst v = $('Check the JD (quotes from the call) (Code in JavaScript)').first().json;\nreturn [{ json: { code: 200, body: { ok: true, role_id: r.id, title: r.title, client: r.client_company, status: 'waiting for approval in Slack', warnings: v.warnings, searches_for: v.understood } } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2992,
+        -320
+      ],
+      "id": "ce8b44bc-ae61-4295-8e14-da4f234a142d",
+      "name": "Answer: sent for approval (Code in JavaScript)"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Call notes (Webhook)": {
+      "main": [
+        [
+          {
+            "node": "Load settings (Execute a SQL query)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load settings (Execute a SQL query)": {
+      "main": [
+        [
+          {
+            "node": "Check the call notes (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check the call notes (Code in JavaScript)": {
+      "main": [
+        [
+          {
+            "node": "Notes OK? (If)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notes OK? (If)": {
+      "main": [
+        [
+          {
+            "node": "Already have this role? (Execute a SQL query)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Answer (Respond to Webhook)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Already have this role? (Execute a SQL query)": {
+      "main": [
+        [
+          {
+            "node": "New notes? (If)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "New notes? (If)": {
+      "main": [
+        [
+          {
+            "node": "Gemini: write the JD (HTTP Request)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Already have it (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Already have it (Code in JavaScript)": {
+      "main": [
+        [
+          {
+            "node": "Answer (Respond to Webhook)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini: write the JD (HTTP Request)": {
+      "main": [
+        [
+          {
+            "node": "Check the JD (quotes from the call) (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI failed (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check the JD (quotes from the call) (Code in JavaScript)": {
+      "main": [
+        [
+          {
+            "node": "Save role (waiting for approval) (Execute a SQL query)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save role (waiting for approval) (Execute a SQL query)": {
+      "main": [
+        [
+          {
+            "node": "Build the approval message (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build the approval message (Code in JavaScript)": {
+      "main": [
+        [
+          {
+            "node": "Slack: post JD for approval (HTTP Request)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack: post JD for approval (HTTP Request)": {
+      "main": [
+        [
+          {
+            "node": "Check Slack + save message id (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI failed (Code in JavaScript)": {
+      "main": [
+        [
+          {
+            "node": "Answer (Respond to Webhook)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alert: JD failed (HTTP Request)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alert: JD failed (HTTP Request)": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Alert: JD failed (email backup) (Send a message)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Slack + save message id (Code in JavaScript)": {
+      "main": [
+        [
+          {
+            "node": "Save Slack message id (Execute a SQL query)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Slack message id (Execute a SQL query)": {
+      "main": [
+        [
+          {
+            "node": "Answer: sent for approval (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Answer: sent for approval (Code in JavaScript)": {
+      "main": [
+        [
+          {
+            "node": "Answer (Respond to Webhook)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "AG4UIECo3uGZlSG1",
+    "timezone": "Asia/Beirut",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "19acf10c-efd2-4751-9138-1054026e68f8",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c3005fb383106b154c0cabcf7e6068a406c213ecf488ca0f944eb6a0246db863"
+  },
+  "nodeGroups": [],
+  "id": "vUtngBw1fzlvyFGy",
+  "tags": []
+}

@@ -46,7 +46,7 @@
     {
       "parameters": {
         "operation": "executeQuery",
-        "query": "with s as (select * from app_settings),\nsilent as (\n  update pipeline pl set stage = 'Closed - No Response', stage_changed_at = now()\n  from s where pl.stage = 'Contacted' and pl.replied_at is null\n    and not exists (select 1 from messages m where m.pipeline_id = pl.id and m.status in ('pending','sending'))\n    and (select max(sent_at) from messages m where m.pipeline_id = pl.id) < now() - make_interval(days => coalesce(nullif(s.no_response_days, '')::int, 4))\n  returning pl.id, pl.ghl_opportunity_id, pl.candidate_id, pl.role_id\n),\nfound as (\n  select 'file-stuck:' || id as alert_key, 'error' as level, 'CV stuck while reading' as title, file_name || ' was received ' || to_char(received_at, 'YYYY-MM-DD HH24:MI') || ' and never finished. Upload it again.' as details\n    from cv_files where status = 'received' and received_at < now() - interval '15 minutes'\n  union all\n  select 'msg-stuck:' || id, 'error', 'Email stuck in sending', kind || ' to ' || coalesce(sent_to, to_email) || ' has been sending since ' || to_char(claimed_at, 'HH24:MI') || '. Check Gmail before resending.'\n    from messages where status = 'sending' and claimed_at < now() - interval '10 minutes'\n  union all\n  select 'msg-overdue:' || id, 'warn', 'Email overdue', kind || ' to ' || to_email || ' was due ' || to_char(send_at, 'YYYY-MM-DD HH24:MI') || ' and is still waiting.'\n    from messages where status = 'pending' and send_at < now() - interval '15 minutes'\n  union all\n  select 'sender-down:' || to_char(now(), 'YYYY-MM-DD-HH24'), 'error', 'Email sender not running', 'The Email Sender workflow last ran ' || coalesce(to_char((select last_run_at from heartbeats where name = 'sender'), 'YYYY-MM-DD HH24:MI'), 'never') || '. Check it is active in n8n.'\n    where coalesce((select last_run_at from heartbeats where name = 'sender'), 'epoch') < now() - interval '10 minutes'\n      and exists (select 1 from messages where status = 'pending')\n  union all\n  select 'jd-waiting:' || id, 'warn', 'JD waiting for approval', title || ' (' || coalesce(client_company, '') || ') has been waiting in Slack for over 24 hours.'\n    from roles where status = 'jd_pending' and created_at < now() - interval '24 hours'\n  union all\n  select 'closed-silent:' || id, 'info', 'No reply after the full sequence', 'Moved to Closed - No Response.' from silent\n),\nins as (insert into alerts (alert_key, level, title, details) select * from found on conflict (alert_key) do nothing returning *)\nselect alert_key, level, title, details, null::text as ghl_opportunity_id from ins\nunion all\nselect null, null, null, null, ghl_opportunity_id from silent where ghl_opportunity_id is not null",
+        "query": "with s as (select * from app_settings),\nsilent as (\n  update pipeline pl set stage = 'Closed - No Response', stage_changed_at = now()\n  from s where pl.stage = 'Contacted' and pl.replied_at is null\n    and not exists (select 1 from messages m where m.pipeline_id = pl.id and m.status in ('pending','sending'))\n    and (select max(sent_at) from messages m where m.pipeline_id = pl.id) < now() - make_interval(days => coalesce(nullif(s.no_response_days, '')::int, 4))\n  returning pl.id, pl.candidate_id, pl.role_id, pl.to_email\n),\nfound as (\n  select 'file-stuck:' || id as alert_key, 'error' as level, 'CV stuck while reading' as title, file_name || ' was received ' || to_char(received_at, 'YYYY-MM-DD HH24:MI') || ' and never finished. Upload it again.' as details\n    from cv_files where status = 'received' and received_at < now() - interval '15 minutes'\n  union all\n  select 'msg-stuck:' || id, 'error', 'Email stuck in sending', kind || ' to ' || coalesce(sent_to, to_email) || ' has been sending since ' || to_char(claimed_at, 'HH24:MI') || '. Check Gmail before resending.'\n    from messages where status = 'sending' and claimed_at < now() - interval '10 minutes'\n  union all\n  select 'msg-overdue:' || id, 'warn', 'Email overdue', kind || ' to ' || to_email || ' was due ' || to_char(send_at, 'YYYY-MM-DD HH24:MI') || ' and is still waiting.'\n    from messages where status = 'pending' and send_at < now() - interval '15 minutes'\n  union all\n  select 'sender-down:' || to_char(now(), 'YYYY-MM-DD-HH24'), 'error', 'Email sender not running', 'The Email Sender workflow last ran ' || coalesce(to_char((select last_run_at from heartbeats where name = 'sender'), 'YYYY-MM-DD HH24:MI'), 'never') || '. Check it is active in n8n.'\n    where coalesce((select last_run_at from heartbeats where name = 'sender'), 'epoch') < now() - interval '10 minutes'\n      and exists (select 1 from messages where status = 'pending')\n  union all\n  select 'jd-waiting:' || id, 'warn', 'JD waiting for approval', title || ' (' || coalesce(client_company, '') || ') has been waiting in Slack for over 24 hours.'\n    from roles where status = 'jd_pending' and created_at < now() - interval '24 hours'\n  union all\n  select 'closed-silent:' || sl.id, 'info', 'No reply after the full sequence', coalesce(c.full_name, 'A candidate') || ' (' || coalesce(r.title, '') || '): moved to Closed - No Response.'\n    from silent sl left join candidates c on c.id = sl.candidate_id left join roles r on r.id = sl.role_id\n),\nins as (insert into alerts (alert_key, level, title, details) select * from found on conflict (alert_key) do nothing returning *)\nselect alert_key, level, title, details, false as closed,\n  null::uuid as pipeline_id, null::uuid as role_id, null::uuid as candidate_id, null::text as name, null::text as email, null::text as phone, null::text as title_role, null::text as client_company\nfrom ins\nunion all\nselect null, null, null, null, true,\n  sl.id, sl.role_id, sl.candidate_id, c.full_name, coalesce(sl.to_email, c.emails[1]), c.phone_keys[1], r.title, r.client_company\nfrom silent sl left join candidates c on c.id = sl.candidate_id left join roles r on r.id = sl.role_id",
         "options": {}
       },
       "id": "27beb9ee-cef2-4280-b3a9-e64dcec4a51f",
@@ -193,9 +193,80 @@
       ],
       "id": "bcd55335-e13a-4022-a4da-91de5954a60c",
       "name": "Sort them (Code in JavaScript)"
+    },
+    {
+      "parameters": {
+        "jsCode": "// One item per candidate the watchdog just closed (no reply after the full sequence).\n// Builds the data for the GHL workflow \"AA-RC Sync from n8n\": same contact and card, new stage \"Closed - No Response\".\nconst s = $('Load settings (Execute a SQL query)').first().json;\nconst t = (v) => (v === undefined || v === null ? '' : String(v));\nreturn $input.all().filter((i) => i.json.closed === true).map((i) => {\n  const c = i.json;\n  const parts = t(c.name).trim().split(/\\s+/);\n  return { json: { c, url: t(s.ghl_sync_url).trim(), body: {\n    event: 'stage_change', stage: 'Closed - No Response',\n    email: t(c.email), first_name: t(parts[0]), last_name: parts.slice(1).join(' '), full_name: t(c.name), phone: t(c.phone),\n    role: t(c.title_role), client: t(c.client_company),\n    opportunity_name: ('AA-' + t(c.name) + ' → ' + t(c.title_role) + (c.client_company ? ' (' + c.client_company + ')' : '')).slice(0, 120),\n    tag: 'AA-rc-candidate', source: 'AA Recruiting Copilot' } } };\n});\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        656,
+        640
+      ],
+      "id": "fa886179-f761-4414-80ae-fcb586d95d95",
+      "name": "Build GHL data (Code in JavaScript)"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.url }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        640
+      ],
+      "id": "b347f9f2-a7ae-4a83-8e28-38547c9f503b",
+      "name": "Send to GHL workflow (HTTP Request)",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// GoHighLevel accepted → activity line. Failed or no URL → an alert (the database already says Closed - No Response).\nfunction sqlText(v) {\n  if (v === undefined || v === null) return \"null\";\n  return \"'\" + String(v).replace(/\\u0000/g, \"\").replace(/'/g, \"''\") + \"'\";\n}\nconst b = $('Build GHL data (Code in JavaScript)').item.json;\nconst c = b.c;\nconst o = $json;\nif (b.url && !o.error) {\n  return { json: { sql: `insert into activity (role_id, candidate_id, text) values (${sqlText(c.role_id)}::uuid, ${sqlText(c.candidate_id)}::uuid, 'Sent to GoHighLevel: Closed - No Response') returning id` } };\n}\nconst why = !b.url ? 'the ghl_sync_url setting is empty' : (o.error.message || JSON.stringify(o.error)).slice(0, 300);\nreturn { json: { sql: `insert into alerts (alert_key, level, title, details) values (${sqlText('ghl-closed:' + c.pipeline_id)}, 'error', 'GoHighLevel not moved to Closed - No Response', left(${sqlText(c.name + ' (' + c.title_role + '): ' + why + '. Move the card by hand.')}, 800)) on conflict (alert_key) do nothing returning alert_key` } };\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1104,
+        640
+      ],
+      "id": "8da9372f-fd8a-4e96-ac2c-0a0d05b202b3",
+      "name": "GHL: what happened? (Code in JavaScript)"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "={{ $json.sql }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        1328,
+        640
+      ],
+      "id": "77de2c06-a6df-4233-9505-eba2a98cbbc8",
+      "name": "Log GHL result (Execute a SQL query)",
+      "credentials": {
+        "postgres": {
+          "id": "qy9GPRfPZaw8ItZb",
+          "name": "AA-RC Supabase"
+        }
+      }
     }
   ],
-  "pinData": {},
   "connections": {
     "Every 15 minutes (Schedule Trigger)": {
       "main": [
@@ -224,6 +295,11 @@
         [
           {
             "node": "Sort them (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Build GHL data (Code in JavaScript)",
             "type": "main",
             "index": 0
           }
@@ -281,6 +357,39 @@
           }
         ]
       ]
+    },
+    "Build GHL data (Code in JavaScript)": {
+      "main": [
+        [
+          {
+            "node": "Send to GHL workflow (HTTP Request)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send to GHL workflow (HTTP Request)": {
+      "main": [
+        [
+          {
+            "node": "GHL: what happened? (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GHL: what happened? (Code in JavaScript)": {
+      "main": [
+        [
+          {
+            "node": "Log GHL result (Execute a SQL query)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": false,
@@ -291,16 +400,9 @@
     "errorWorkflow": "AG4UIECo3uGZlSG1",
     "timezone": "Asia/Beirut",
     "callerPolicy": "workflowsFromSameOwner",
-    "executionTimeout": 300,
-    "availableInMCP": false,
-    "redactCallerExecutions": true
-  },
-  "versionId": "e8b9464a-b3f2-4327-aa7e-0865a8c1cdba",
-  "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "c3005fb383106b154c0cabcf7e6068a406c213ecf488ca0f944eb6a0246db863"
+    "availableInMCP": false
   },
   "nodeGroups": [],
-  "id": "exvMUJdh9r6Hqnic",
-  "tags": []
+  "tags": [],
+  "pinData": {}
 }
