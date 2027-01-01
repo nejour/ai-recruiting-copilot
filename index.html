@@ -237,7 +237,7 @@ function pipeline() {
   for (const p of DATA.pipeline || []) (by[p.stage] ||= []).push(p);
   const waiting = DATA.waiting_approval || [];
   const col = (name, list, sub, cls = "", by = "") => `<div class="col ${cls}"><h3>${esc(name)} <span>${list.length}</span></h3><div class="by">${by}</div>${list.map((p) => `<div class="mini"><b>${esc(p.name)}</b><span>${esc(p.role)}</span>${sub(p)}</div>`).join("") || `<p class="help">Nobody</p>`}</div>`;
-  return `<div><h1>Candidates per pipeline stage</h1><p class="lede">The GoHighLevel pipeline <b>AA-Candidate Pipeline</b>. The automation moves candidates up to <b>Replied</b> and to <b>Closed - No Response</b>. Recruiters move the rest in GoHighLevel, and the watchdog copies those moves here every 15 minutes.</p></div>
+  return `<div><h1>Candidates per pipeline stage</h1><p class="lede">The GoHighLevel pipeline <b>AA-Candidate Pipeline</b>. The automation moves candidates up to <b>Replied</b> and to <b>Closed - No Response</b>. Recruiters move the rest in GoHighLevel, and GoHighLevel reports each move here straight away.</p></div>
   <div class="board">
     ${col("Shortlisted", waiting.map((w) => ({ name: w.name, role: w.role, score: w.score })), (p) => `<span> · ${p.score}/100</span>`, "", "waiting for a click in Slack")}
     ${STAGES.map((s) => col(s, by[s] || [], (p) => `<div class="help">since ${esc(fmtDate(p.since))}</div>`, MANUAL.has(s) ? "manual" : s.startsWith("Closed") ? "closed" : "", MANUAL.has(s) ? "moved by a recruiter in GHL" : "moved by the automation")).join("")}
