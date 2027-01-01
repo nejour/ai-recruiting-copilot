@@ -282,7 +282,7 @@ function roleCard(r) {
 
 function cvLink(label) {
   const file = String(label || "").split(" (")[0].split(" · ")[0];
-  return (DATA.repo_cvs || []).includes(file) ? `<a href="/data/cvs/${encodeURIComponent(file)}" target="_blank" rel="noopener">${esc(label)}</a>` : esc(label);
+  return (DATA.repo_cvs || []).includes(file) ? `<a href="/api/cv?f=${encodeURIComponent(file)}" target="_blank" rel="noopener">${esc(label)}</a>` : esc(label);
 }
 
 // ---------------------------------------------------------------- pipeline

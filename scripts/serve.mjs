@@ -23,7 +23,7 @@ if (process.argv.includes("--demo")) {
   api = createApi({ db: { rpc, insert }, n8n: demoN8n(db), passcode: "demo", demo: true });
 } else api = createApi();
 
-const ROUTES = { "/api/portal": "portal", "/api/ask": "ask", "/api/test-run": "testRun", "/api/upload-cv": "uploadCv", "/api/add-role": "addRole" };
+const ROUTES = { "/api/portal": "portal", "/api/ask": "ask", "/api/test-run": "testRun", "/api/upload-cv": "uploadCv", "/api/add-role": "addRole", "/api/cv": "cv" };
 const TYPES = { ".html": "text/html; charset=utf-8", ".woff2": "font/woff2", ".txt": "text/plain; charset=utf-8", ".pdf": "application/pdf", ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document", ".json": "application/json" };
 http.createServer(async (req, res) => {
   const p = decodeURIComponent(new URL(req.url, "http://x").pathname);
