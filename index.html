@@ -106,6 +106,9 @@
   .help { font-size: 13.5px; color: var(--ink-2); }
   .help li { margin-bottom: 4px; }
   .result { margin-top: 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .chips button { font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 999px; background: var(--brand-bg); border-color: transparent; color: var(--brand); }
+  .chips button:hover { border-color: var(--brand); }
   .sr { position: absolute; left: -9999px; }
   @media (max-width: 820px) { header.top { position: static; } .tiles { grid-template-columns: repeat(2, 1fr); } .two { grid-template-columns: 1fr; } .tbl .hide-s { display: none; } .item { grid-template-columns: 1fr; } }
   .modal-back { position: fixed; inset: 0; background: rgba(8, 14, 28, .55); backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 20px; animation: fade .15s ease-out; }
@@ -323,6 +326,7 @@ function test() {
     </section>
     <section class="card"><h2>Ask your own question</h2><p class="sub">The same bot as <code>/aa-ask</code> in Slack.</p>
       <div class="row" style="margin-top:12px"><input type="text" id="q" placeholder="e.g. who has 3+ years of GHL and speaks Arabic?"><button id="ask">Ask</button></div>
+      <div class="chips" aria-label="Example questions">${SUGGESTIONS.map((x) => `<button type="button" data-q="${esc(x.q)}" title="${esc(x.q)}">${esc(x.label)}</button>`).join("")}</div>
       <div id="answer" class="result"></div></section>
   </div>
   <section class="card"><h2>The 10 questions</h2><p class="sub">${esc(DATA.test_rule || "")}</p>
@@ -337,7 +341,16 @@ function answerHtml(a) {
    ${a.unreadable ? `<p class="help">⚠️ ${a.unreadable} CV file(s) couldn't be read and are not searched.</p>` : ""}`;
 }
 
+// One click fills the box and asks (saves typing during a demo).
+const SUGGESTIONS = [
+  { label: "3+ yrs GHL + Arabic", q: "who has 3+ years of GHL and speaks Arabic?" },
+  { label: "Salesforce CPQ (no match)", q: "who has Salesforce CPQ experience?" },
+  { label: "React 4+ yrs + Node.js", q: "React developers with at least 4 years of React who also know Node.js" },
+  { label: "Spanish + Zendesk", q: "customer success people who speak spanish and use zendesk" },
+];
+
 function bindTest() {
+  document.querySelectorAll("[data-q]").forEach((b) => (b.onclick = () => { $("#q").value = b.dataset.q; $("#ask").click(); }));
   $("#ask").onclick = async () => {
     const q = $("#q").value.trim(); if (!q) return;
     $("#ask").disabled = true; $("#answer").innerHTML = "<p class='help'>Searching…</p>";
