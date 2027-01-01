@@ -132,14 +132,32 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const fmtDate = (d) => d ? new Date(d).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
 const STAGES = ["Outreach Approved", "Contacted", "Replied", "Interviewing", "Submitted to Client", "Placed", "Closed - No Response", "Closed - Not a Fit"];
 const MANUAL = new Set(["Interviewing", "Submitted to Client", "Placed", "Closed - Not a Fit"]);
-let DATA = null, PASS = "";
+let DATA = null, PASS = "", DEMO_HINT = false;
 try { PASS = sessionStorage.getItem("rc-pass") || ""; } catch (e) {}
 
-async function load() {
+async function load(error = "") {
   if (window.__PORTAL__) { DATA = window.__PORTAL__; render(); return; } // static preview snapshot
+  const locked = (msg) => {
+    $("#status").innerHTML = "";
+    $("#app").innerHTML = `<div class="card" style="max-width:460px;margin:60px auto;text-align:center"><h2>🔒 Recruiter portal</h2><p class="sub">${esc(msg)}</p><p><button class="primary" id="unlock">Enter passcode</button></p></div>`;
+    $("#unlock").addEventListener("click", () => load());
+  };
   try {
-    const r = await fetch("/api/portal", { cache: "no-store" });
-    DATA = await r.json();
+    const typed = !PASS;
+    if (typed) {
+      // Ask the server first (no passcode): it says whether this is the demo, so the window can show the hint.
+      const probe = await fetch("/api/portal", { cache: "no-store" }).then((r) => r.json()).catch(() => ({}));
+      DEMO_HINT = !!probe.demo;
+      if (probe.ok === false && !probe.need_passcode) throw new Error(probe.error || "Could not load");
+      if (!(await passcode(error))) return locked("This portal is for recruiters. Enter the passcode to open it.");
+    }
+    const r = await fetch("/api/portal", { cache: "no-store", headers: { "X-Portal-Passcode": PASS } });
+    const j = await r.json().catch(() => ({ ok: false, error: "HTTP " + r.status }));
+    if (r.status === 401) {
+      PASS = ""; try { sessionStorage.removeItem("rc-pass"); } catch (e) {}
+      return load(typed ? "Wrong passcode, try again." : "");
+    }
+    DATA = j;
     if (!DATA.ok) throw new Error(DATA.error || "Could not load");
   } catch (e) {
     $("#app").innerHTML = `<div class="card"><h2>The portal can't load its data</h2><p class="sub">${esc(e.message)}</p></div>`;
@@ -155,7 +173,7 @@ function askPasscode(error = "") {
     back.className = "modal-back";
     back.innerHTML = `<form class="modal" role="dialog" aria-modal="true" aria-labelledby="pc-title">
       <h2 id="pc-title">🔒 Recruiter passcode</h2>
-      <p>${DATA.demo ? 'In the demo the passcode is <b>demo</b>.' : "Needed to upload CVs, add a role or run the test."}</p>
+      <p>${(DATA && DATA.demo) || DEMO_HINT ? 'In the demo the passcode is <b>demo</b>.' : "This portal is for recruiters only."}</p>
       <label class="sr" for="pc-input">Passcode</label>
       <input id="pc-input" type="password" autocomplete="current-password" placeholder="Passcode">
       <div class="err">${error}</div>

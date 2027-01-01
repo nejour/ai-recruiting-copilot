@@ -301,17 +301,19 @@ test("test page grading is strict: extra or missing people fail", () => {
   assert.equal(gradeRun([q, nm], [{ matches: [{ name: "A" }, { name: "B" }] }, { no_match: true, matches: [] }]).score, 2);
 });
 
-test("portal server: reading is open, changes need the passcode, keys never leave the server", async () => {
+test("portal server: reading and changes need the passcode, keys never leave the server", async () => {
   const calls = [];
   const api = createApi({ db: { rpc: async () => ({ roles: [], status: {} }), insert: async (t, r) => calls.push(["insert", t, r.score]) },
     n8n: async (hook, body) => { calls.push([hook, body.question]); return { ok: true, no_match: true, matches: [] }; }, passcode: "s3cret" });
-  const call = async (fn, method, body) => {
+  const call = async (fn, method, body, headers = {}) => {
     const out = { headers: {} };
     const res = { statusCode: 0, setHeader: (k, v) => (out.headers[k] = v), end: (s) => (out.body = JSON.parse(s)) };
-    await api[fn]({ method, body }, res);
+    await api[fn]({ method, body, headers }, res);
     return { code: res.statusCode, ...out.body };
   };
-  const p = await call("portal", "GET");
+  assert.equal((await call("portal", "GET")).code, 401, "no passcode: nothing is shown");
+  assert.equal((await call("portal", "GET", undefined, { "x-portal-passcode": "wrong" })).code, 401);
+  const p = await call("portal", "GET", undefined, { "x-portal-passcode": "s3cret" });
   assert.equal(p.ok, true);
   assert.equal(p.test_questions.length, 10);
   assert.ok(!JSON.stringify(p).includes("s3cret"));

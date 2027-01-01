@@ -108,7 +108,7 @@ Slack
 
 Portal
 - One page on Vercel with 5 tabs: Roles & shortlists, Pipeline, Test (10 questions), CV bank, Add a role.
-- Reading is open (made-up data); uploading CVs, adding roles and running the test need a recruiter passcode checked on the server.
+- The whole portal is behind one recruiter passcode, checked on the server for every call (viewing included), asked in a window in the page and remembered for the browser tab.
 - The Supabase service key, n8n webhook secret and passcode live only in Vercel environment variables; the browser only talks to `/api/*`.
 - The test page grades strictly: a question passes only if the bot returns exactly the right people, or "no good match" when nobody fits.
 - The right answers come from the data the CVs were generated from (`data/ground-truth/`), not from the bot.
