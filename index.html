@@ -108,6 +108,12 @@
   .result { margin-top: 12px; }
   .sr { position: absolute; left: -9999px; }
   @media (max-width: 820px) { header.top { position: static; } .tiles { grid-template-columns: repeat(2, 1fr); } .two { grid-template-columns: 1fr; } .tbl .hide-s { display: none; } .item { grid-template-columns: 1fr; } }
+  .modal-back { position: fixed; inset: 0; background: rgba(8, 14, 28, .55); backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 20px; animation: fade .15s ease-out; }
+  .modal { background: var(--surface); color: var(--ink); border: 1px solid var(--border); border-radius: 14px; width: 100%; max-width: 380px; padding: 24px; box-shadow: 0 20px 50px rgba(0, 0, 0, .35); animation: pop .18s ease-out; }
+  .modal h2 { margin: 0 0 6px; font-size: 18px; } .modal p { margin: 0 0 16px; font-size: 14px; color: var(--ink-2); }
+  .modal .err { color: var(--bad); font-size: 13.5px; margin: 8px 0 0; min-height: 18px; }
+  .modal .row { justify-content: flex-end; margin-top: 16px; }
+  @keyframes fade { from { opacity: 0; } } @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.98); } }
 </style>
 </head>
 <body>
@@ -142,20 +148,50 @@ async function load() {
   render();
 }
 
-function passcode() {
-  if (PASS) return PASS;
-  const p = prompt(DATA.demo ? 'Recruiter passcode (in the demo it is "demo")' : "Recruiter passcode");
-  if (p) { PASS = p; try { sessionStorage.setItem("rc-pass", p); } catch (e) {} }
+// Recruiter passcode: a small window in the middle of the screen (no browser prompt). Remembered for this tab only.
+function askPasscode(error = "") {
+  return new Promise((resolve) => {
+    const back = document.createElement("div");
+    back.className = "modal-back";
+    back.innerHTML = `<form class="modal" role="dialog" aria-modal="true" aria-labelledby="pc-title">
+      <h2 id="pc-title">🔒 Recruiter passcode</h2>
+      <p>${DATA.demo ? 'In the demo the passcode is <b>demo</b>.' : "Needed to upload CVs, add a role or run the test."}</p>
+      <label class="sr" for="pc-input">Passcode</label>
+      <input id="pc-input" type="password" autocomplete="current-password" placeholder="Passcode">
+      <div class="err">${error}</div>
+      <div class="row"><button type="button" class="cancel">Cancel</button><button type="submit" class="primary">Continue</button></div>
+    </form>`;
+    const input = back.querySelector("input");
+    const done = (v) => { back.remove(); document.removeEventListener("keydown", esc); resolve(v); };
+    const esc = (e) => { if (e.key === "Escape") done(""); };
+    back.querySelector("form").addEventListener("submit", (e) => { e.preventDefault(); const v = input.value.trim(); if (v) done(v); else back.querySelector(".err").textContent = "Type the passcode first."; });
+    back.querySelector(".cancel").addEventListener("click", () => done(""));
+    back.addEventListener("click", (e) => { if (e.target === back) done(""); });
+    document.addEventListener("keydown", esc);
+    document.body.appendChild(back);
+    input.focus();
+  });
+}
+async function passcode(error = "") {
+  if (PASS && !error) return PASS;
+  const p = await askPasscode(error);
+  PASS = p || "";
+  try { if (p) sessionStorage.setItem("rc-pass", p); else sessionStorage.removeItem("rc-pass"); } catch (e) {}
   return PASS;
 }
 async function post(url, body) {
   if (window.__PORTAL__) return { ok: false, error: "This is a preview snapshot: asking, uploading and running the test work on the live portal (or with npm run demo)." };
-  const pc = passcode();
-  if (!pc) return { ok: false, error: "A recruiter passcode is needed for this." };
-  const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...body, passcode: pc }) });
-  const j = await r.json().catch(() => ({ ok: false, error: "HTTP " + r.status }));
-  if (r.status === 401) { PASS = ""; try { sessionStorage.removeItem("rc-pass"); } catch (e) {} }
-  return j;
+  let error = "";
+  for (let tries = 0; tries < 3; tries++) {
+    const pc = await passcode(error);
+    if (!pc) return { ok: false, error: "A recruiter passcode is needed for this." };
+    const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...body, passcode: pc }) });
+    const j = await r.json().catch(() => ({ ok: false, error: "HTTP " + r.status }));
+    if (r.status !== 401) return j;
+    PASS = ""; try { sessionStorage.removeItem("rc-pass"); } catch (e) {}
+    error = "Wrong passcode, try again.";
+  }
+  return { ok: false, error: "Wrong recruiter passcode." };
 }
 
 function statusBar() {
