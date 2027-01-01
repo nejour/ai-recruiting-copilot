@@ -284,7 +284,9 @@ function roleCard(r) {
 }
 
 function cvLink(label) {
-  const file = String(label || "").split(" (")[0].split(" · ")[0];
+  // the label is "<file> (CV dated …)": take the longest known file name it starts with ("CV - Omar Haddad (1).pdf" has brackets too)
+  const l = String(label || "");
+  const file = (DATA.repo_cvs || []).filter((f) => l.startsWith(f)).sort((a, b) => b.length - a.length)[0] || "";
   return (DATA.repo_cvs || []).includes(file) ? `<a href="/api/cv?f=${encodeURIComponent(file)}" target="_blank" rel="noopener">${esc(label)}</a>` : esc(label);
 }
 
@@ -327,8 +329,9 @@ function test() {
     <section class="card"><h2>Ask your own question</h2><p class="sub">The same bot as <code>/aa-ask</code> in Slack.</p>
       <div class="row" style="margin-top:12px"><input type="text" id="q" placeholder="e.g. who has 3+ years of GHL and speaks Arabic?"><button id="ask">Ask</button></div>
       <div class="chips" aria-label="Example questions">${SUGGESTIONS.map((x) => `<button type="button" data-q="${esc(x.q)}" title="${esc(x.q)}">${esc(x.label)}</button>`).join("")}</div>
-      <div id="answer" class="result"></div></section>
+</section>
   </div>
+  <section class="card" id="answer-card" hidden><h2>Answer</h2><div id="answer"></div></section>
   <section class="card"><h2>The 10 questions</h2><p class="sub">${esc(DATA.test_rule || "")}</p>
     <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>#</th><th>Question</th><th>Right answer</th><th>Bot's answer</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
 }
@@ -353,7 +356,8 @@ function bindTest() {
   document.querySelectorAll("[data-q]").forEach((b) => (b.onclick = () => { $("#q").value = b.dataset.q; $("#ask").click(); }));
   $("#ask").onclick = async () => {
     const q = $("#q").value.trim(); if (!q) return;
-    $("#ask").disabled = true; $("#answer").innerHTML = "<p class='help'>Searching…</p>";
+    $("#ask").disabled = true; $("#answer-card").hidden = false; $("#answer").innerHTML = "<p class='help'>Searching…</p>";
+    $("#answer-card").scrollIntoView({ behavior: "smooth", block: "nearest" });
     $("#answer").innerHTML = answerHtml(await post("/api/ask", { question: q }));
     $("#ask").disabled = false;
   };
