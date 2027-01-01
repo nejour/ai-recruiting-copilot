@@ -1,0 +1,620 @@
+{
+  "name": "AA-RC-4 Ask the CV Bank",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "aa-rc-ask",
+        "responseMode": "responseNode",
+        "options": {
+          "rawBody": true
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "73435c54-90cc-422f-9930-48033ef7ffb5",
+      "name": "Slack /aa-ask (Webhook)",
+      "webhookId": "d114cf37-d52f-4aee-9f3b-721a02a30f18"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "aa-rc-ask-api",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        16,
+        160
+      ],
+      "id": "30af90d2-5325-4c90-a592-bb6586d5f835",
+      "name": "Portal ask API (Webhook)",
+      "webhookId": "207eadc4-3ea3-4a0d-bab4-3ab460eba2d2",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "Eh3axdnXwADc4lNI",
+          "name": "AA-RC Webhook Secret"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Helpers this step uses (from lib/, tested in tests/)\nfunction utf8Decode(bytes) {\n  let s = \"\";\n  for (let i = 0; i < bytes.length;) {\n    const b = bytes[i++];\n    let c;\n    if (b < 0x80) c = b;\n    else if (b >= 0xf0) c = ((b & 7) << 18) | ((bytes[i++] & 63) << 12) | ((bytes[i++] & 63) << 6) | (bytes[i++] & 63);\n    else if (b >= 0xe0) c = ((b & 15) << 12) | ((bytes[i++] & 63) << 6) | (bytes[i++] & 63);\n    else if (b >= 0xc0) c = ((b & 31) << 6) | (bytes[i++] & 63);\n    else c = 0xfffd;\n    s += String.fromCodePoint(c);\n  }\n  return s;\n}\n\n// ===== this step =====\nlet raw = '';\ntry { raw = utf8Decode(new Uint8Array(await this.helpers.getBinaryDataBuffer(0, 'data'))); } catch (e) { raw = ''; }\nconst h = $input.first().json.headers || {};\nreturn [{ json: { raw, ts: h['x-slack-request-timestamp'] || null, sig: h['x-slack-signature'] || null, body: $input.first().json.body || {} } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "d06cf09f-ea05-406d-941c-052d04602c24",
+      "name": "Keep the raw request (Code in JavaScript)"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "select * from app_settings",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        448,
+        160
+      ],
+      "id": "797eae22-7237-4555-91b5-7a38b008e30a",
+      "name": "Load settings (Execute a SQL query)",
+      "executeOnce": true,
+      "credentials": {
+        "postgres": {
+          "id": "qy9GPRfPZaw8ItZb",
+          "name": "AA-RC Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Helpers this step uses (from lib/, tested in tests/)\nfunction utf8Encode(str) {\n  const s = String(str), out = [];\n  for (let i = 0; i < s.length; i++) {\n    let c = s.codePointAt(i);\n    if (c > 0xffff) i++;\n    if (c < 0x80) out.push(c);\n    else if (c < 0x800) out.push(0xc0 | (c >> 6), 0x80 | (c & 63));\n    else if (c < 0x10000) out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));\n    else out.push(0xf0 | (c >> 18), 0x80 | ((c >> 12) & 63), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));\n  }\n  return Uint8Array.from(out);\n}\n\nconst ASK_PROMPT = `You turn a recruiter's question about candidates into a list of requirements (JSON).\n- One item per requirement. \"term\" = the words from the question, copied exactly (e.g. \"GHL\", \"Salesforce CPQ\", \"Arabic\").\n- kind: \"skill\" (a tool, software, platform or job skill such as \"executive assistant\" or \"customer success\"), \"language\" (a spoken language), \"place\" (country/city/region), \"total_experience\" (years of work overall), \"other\".\n- min_years: a number only if the question gives years for that item (\"3+ years of GHL\" -> 3; \"10+ years\" -> 10). Otherwise 0.\n- level for languages: \"native\", \"fluent\" or \"any\". \"speaks Arabic\" -> \"any\".\n- must: false only if the question says it is optional (nice to have, bonus, ideally, preferably). Otherwise true.\n- Words that only name the kind of person (\"developers\", \"people\", \"candidates\", \"someone\", \"media buyers\") are NOT requirements, unless they name a skill.\n- Never add a requirement that is not in the question.`;\n\nconst ASK_SCHEMA = {\n  type: \"OBJECT\",\n  properties: {\n    requirements: {\n      type: \"ARRAY\",\n      items: {\n        type: \"OBJECT\",\n        properties: {\n          term: { type: \"STRING\" },\n          kind: { type: \"STRING\", enum: [\"skill\", \"language\", \"place\", \"total_experience\", \"other\"] },\n          min_years: { type: \"NUMBER\" },\n          level: { type: \"STRING\", enum: [\"native\", \"fluent\", \"any\"] },\n          must: { type: \"BOOLEAN\" },\n        },\n        required: [\"term\", \"kind\", \"min_years\", \"must\"],\n      },\n    },\n  },\n  required: [\"requirements\"],\n};\n\nfunction geminiAskRequest(question) {\n  return {\n    contents: [{ role: \"user\", parts: [{ text: ASK_PROMPT + \"\\n\\nQuestion: \" + String(question).slice(0, 600) }] }],\n    generationConfig: { temperature: 0, responseMimeType: \"application/json\", responseSchema: ASK_SCHEMA },\n  };\n}\n\nconst K = new Uint32Array([0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2]);\n\nconst utf8 = (s) => utf8Encode(s);\n\nfunction sha256(bytes) {\n  const b = bytes instanceof Uint8Array ? bytes : utf8(bytes);\n  const len = b.length, padded = new Uint8Array(((len + 9 + 63) >> 6) << 6);\n  padded.set(b); padded[len] = 0x80;\n  const bits = len * 8, dv = new DataView(padded.buffer);\n  dv.setUint32(padded.length - 4, bits >>> 0); dv.setUint32(padded.length - 8, Math.floor(bits / 2 ** 32));\n  const H = new Uint32Array([0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]);\n  const W = new Uint32Array(64);\n  const rotr = (x, n) => (x >>> n) | (x << (32 - n));\n  for (let o = 0; o < padded.length; o += 64) {\n    for (let i = 0; i < 16; i++) W[i] = dv.getUint32(o + i * 4);\n    for (let i = 16; i < 64; i++) {\n      const s0 = rotr(W[i - 15], 7) ^ rotr(W[i - 15], 18) ^ (W[i - 15] >>> 3), s1 = rotr(W[i - 2], 17) ^ rotr(W[i - 2], 19) ^ (W[i - 2] >>> 10);\n      W[i] = (W[i - 16] + s0 + W[i - 7] + s1) >>> 0;\n    }\n    let [a, bb, c, d, e, f, g, h] = H;\n    for (let i = 0; i < 64; i++) {\n      const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25), ch = (e & f) ^ (~e & g);\n      const t1 = (h + S1 + ch + K[i] + W[i]) >>> 0;\n      const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22), mj = (a & bb) ^ (a & c) ^ (bb & c);\n      const t2 = (S0 + mj) >>> 0;\n      h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = bb; bb = a; a = (t1 + t2) >>> 0;\n    }\n    H[0] += a; H[1] += bb; H[2] += c; H[3] += d; H[4] += e; H[5] += f; H[6] += g; H[7] += h;\n  }\n  const out = new Uint8Array(32), odv = new DataView(out.buffer);\n  for (let i = 0; i < 8; i++) odv.setUint32(i * 4, H[i]);\n  return out;\n}\n\nfunction hmacSha256Hex(key, message) {\n  let k = utf8(key);\n  if (k.length > 64) k = sha256(k);\n  const pad = (x) => { const p = new Uint8Array(64); for (let i = 0; i < 64; i++) p[i] = (k[i] || 0) ^ x; return p; };\n  const m = utf8(message);\n  const inner = new Uint8Array(64 + m.length); inner.set(pad(0x36)); inner.set(m, 64);\n  const ih = sha256(inner);\n  const outer = new Uint8Array(96); outer.set(pad(0x5c)); outer.set(ih, 64);\n  return Array.from(sha256(outer)).map((x) => x.toString(16).padStart(2, \"0\")).join(\"\");\n}\n\nfunction verifySlack({ rawBody, timestamp, signature, signingSecret, nowSec = Math.floor(Date.now() / 1000) }) {\n  if (!signingSecret) return { ok: false, why: \"Slack signing secret is not set\" };\n  if (!rawBody || !timestamp || !signature) return { ok: false, why: \"request is not signed\" };\n  if (Math.abs(nowSec - Number(timestamp)) > 300) return { ok: false, why: \"request is older than 5 minutes (replay)\" };\n  const expected = \"v0=\" + hmacSha256Hex(signingSecret, `v0:${timestamp}:${rawBody}`);\n  let diff = expected.length ^ String(signature).length;\n  for (let i = 0; i < expected.length; i++) diff |= expected.charCodeAt(i) ^ String(signature).charCodeAt(i);\n  return diff === 0 ? { ok: true } : { ok: false, why: \"signature does not match\" };\n}\n\nfunction parseForm(raw) {\n  const out = {};\n  for (const part of String(raw || \"\").split(\"&\")) {\n    if (!part) continue;\n    const i = part.indexOf(\"=\");\n    const k = decodeURIComponent((i < 0 ? part : part.slice(0, i)).replace(/\\+/g, \" \"));\n    out[k] = decodeURIComponent((i < 0 ? \"\" : part.slice(i + 1)).replace(/\\+/g, \" \"));\n  }\n  return out;\n}\n\nfunction parseSlash(form) {\n  return {\n    text: String(form.text || \"\").trim(), user_id: form.user_id, user_name: form.user_name, channel: form.channel_id,\n    response_url: form.response_url, command: form.command, team_id: form.team_id,\n  };\n}\n\n// ===== this step =====\nconst pick = (n) => { try { return $(n).first().json; } catch (e) { return null; } };\nconst s = $('Load settings (Execute a SQL query)').first().json;\nconst api = pick('Portal ask API (Webhook)');\nif (api) {\n  const q = String((api.body || {}).question || '').trim().slice(0, 500);\n  if (!q) return [{ json: { ok: false, from: 'api', code: 400, body: { ok: false, error: 'question is required' } } }];\n  return [{ json: { ok: true, from: 'api', question: q, user: 'portal', ask_body: geminiAskRequest(q), source: (api.body || {}).source || 'portal' } }];\n}\nconst k = pick('Keep the raw request (Code in JavaScript)');\nconst v = verifySlack({ rawBody: k.raw, timestamp: k.ts, signature: k.sig, signingSecret: s.slack_signing_secret });\nconst sl = parseSlash(k.raw ? parseForm(k.raw) : k.body);\nif (!v.ok) return [{ json: { ok: false, from: 'slack', code: 200, body: { response_type: 'ephemeral', text: '⛔ Not accepted: ' + v.why } } }];\nif (!sl.text) return [{ json: { ok: false, from: 'slack', code: 200, body: { response_type: 'ephemeral', text: 'Ask me about candidates, e.g. `/aa-ask who has 3+ years of GHL and speaks Arabic?`' } } }];\nreturn [{ json: { ok: true, from: 'slack', question: sl.text.slice(0, 500), user: sl.user_id, response_url: sl.response_url, ask_body: geminiAskRequest(sl.text),\n  code: 200, body: { response_type: 'ephemeral', text: '🔎 Searching the CV bank for: ' + sl.text } } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        160
+      ],
+      "id": "207e9c3a-bd51-47ea-a6b8-cfe166119516",
+      "name": "Read the question (Code in JavaScript)"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "a741d829-692a-4a9b-8230-217d4bb93ca5",
+              "leftValue": "={{ $json.from === 'slack' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        896,
+        160
+      ],
+      "id": "aef784a0-6580-43fa-8168-55bbd5d9c68c",
+      "name": "From Slack? (If)"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "responseCode": "={{ $json.code || 200 }}"
+        }
+      },
+      "id": "e0731ff4-a2ca-4a68-bc85-fcb3d4dacdca",
+      "name": "Answer Slack now (within 3 s) (Respond to Webhook)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1136,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "0ce06a59-ee43-453a-af98-e8a45cadda19",
+              "leftValue": "={{ $('Read the question (Code in JavaScript)').first().json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "092649e6-e5de-4af1-b36e-19e546c84616",
+      "name": "Slack question OK? (If)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1376,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Load settings (Execute a SQL query)').first().json.gemini_api_base }}/models/{{ $('Load settings (Execute a SQL query)').first().json.gemini_model }}:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($('Read the question (Code in JavaScript)').first().json.ask_body) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "4acfdefb-1b68-4e74-9d8f-42113e629fa1",
+      "name": "Gemini: understand the question (HTTP Request)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1648,
+        224
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "1SpvFffNw8pXsfh9",
+          "name": "AA-RC Gemini key"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "select coalesce((select json_agg(s order by s.full_name) from search_candidates s), '[]'::json) as candidates,\n  (select count(distinct f.file_hash) from cv_files f where f.status in ('unreadable','failed')\n     and not exists (select 1 from cv_files g where g.file_hash = f.file_hash and g.status = 'processed'))::int as unreadable",
+        "options": {}
+      },
+      "id": "f7c7f07c-2f2c-4d34-989b-de48e9941861",
+      "name": "Load the CV bank (Execute a SQL query)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        1856,
+        224
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "qy9GPRfPZaw8ItZb",
+          "name": "AA-RC Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Helpers this step uses (from lib/, tested in tests/)\nfunction cleanText(v, max = 500) {\n  if (v === undefined || v === null) return null;\n  if (Array.isArray(v)) v = v.join(\", \");\n  const s = String(v).replace(/[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F]/g, \"\").replace(/[ \\t]+/g, \" \").trim();\n  if (!s) return null;\n  return s.length > max ? s.slice(0, max) : s;\n}\n\nfunction sqlText(v) {\n  if (v === undefined || v === null) return \"null\";\n  return \"'\" + String(v).replace(/\\u0000/g, \"\").replace(/'/g, \"''\") + \"'\";\n}\n\nfunction stripNul(v) {\n  if (typeof v === \"string\") return v.replace(/\\u0000/g, \"\");\n  if (Array.isArray(v)) return v.map(stripNul);\n  if (v && typeof v === \"object\") {\n    const o = {};\n    for (const [k, x] of Object.entries(v)) if (x !== undefined) o[k] = stripNul(x);\n    return o;\n  }\n  return v;\n}\n\nfunction sqlJson(obj) {\n  return sqlText(JSON.stringify(stripNul(obj ?? null))) + \"::jsonb\";\n}\n\nfunction geminiText(resp) {\n  const c = resp && resp.candidates && resp.candidates[0];\n  // Newer \"thinking\" models (Gemini 3.x) may add thought parts and a thoughtSignature: keep only the answer text.\n  const t = c && c.content && c.content.parts && c.content.parts.filter((p) => !p.thought).map((p) => p.text || \"\").join(\"\");\n  if (!t) {\n    const why = (resp && resp.promptFeedback && resp.promptFeedback.blockReason) || (c && c.finishReason) || (resp && resp.error && resp.error.message) || \"empty answer\";\n    throw new Error(\"Gemini gave no answer: \" + why);\n  }\n  return t;\n}\n\nfunction geminiJson(resp) {\n  const t = geminiText(resp).trim().replace(/^```(?:json)?\\s*|\\s*```$/g, \"\");\n  try { return JSON.parse(t); } catch (e) { throw new Error(\"Gemini answer was not valid JSON\"); }\n}\n\nconst SKILLS = {\n  \"GoHighLevel\": [\"gohighlevel\", \"go high level\", \"go highlevel\", \"highlevel\", \"high level crm\", \"ghl\", \"leadconnector\"],\n  \"Zapier\": [\"zapier\"],\n  \"Make\": [\"make.com\", \"integromat\"],\n  \"n8n\": [\"n8n\"],\n  \"ClickFunnels\": [\"clickfunnels\", \"click funnels\"],\n  \"Kajabi\": [\"kajabi\"],\n  \"ActiveCampaign\": [\"activecampaign\", \"active campaign\"],\n  \"HubSpot\": [\"hubspot\", \"hub spot\"],\n  \"Twilio\": [\"twilio\"],\n  \"Webhooks\": [\"webhooks\", \"webhook\", \"rest apis\", \"rest api\"],\n  \"Email marketing\": [\"email marketing\", \"drip campaigns\", \"newsletters\", \"email sequences\"],\n  \"WordPress\": [\"wordpress\"],\n  \"Customer Success\": [\"customer success\", \"customer success manager\", \"csm\"],\n  \"Zendesk\": [\"zendesk\"],\n  \"Intercom\": [\"intercom\"],\n  \"Salesforce\": [\"salesforce\", \"sfdc\"],\n  \"Freshdesk\": [\"freshdesk\"],\n  \"Onboarding\": [\"onboarding\", \"onboarded\"],\n  \"Account management\": [\"account management\", \"account manager\", \"book of accounts\"],\n  \"Gainsight\": [\"gainsight\"],\n  \"Jira\": [\"jira\"],\n  \"React\": [\"react\", \"react.js\", \"reactjs\", \"react js\"],\n  \"Node.js\": [\"node.js\", \"nodejs\", \"node js\"],\n  \"TypeScript\": [\"typescript\"],\n  \"PostgreSQL\": [\"postgresql\", \"postgres\", \"psql\"],\n  \"AWS\": [\"aws\", \"amazon web services\"],\n  \"Python\": [\"python\"],\n  \"Django\": [\"django\"],\n  \"Next.js\": [\"next.js\", \"nextjs\"],\n  \"Docker\": [\"docker\"],\n  \"MongoDB\": [\"mongodb\", \"mongo\"],\n  \"GraphQL\": [\"graphql\"],\n  \"Vue.js\": [\"vue.js\", \"vuejs\", \"vue\"],\n  \"PHP\": [\"php\"],\n  \"Laravel\": [\"laravel\"],\n  \"JavaScript\": [\"javascript\"],\n  \"Meta Ads\": [\"meta ads\", \"meta ad\", \"facebook ads\", \"facebook ad\", \"facebook & instagram ads\", \"facebook and instagram ads\", \"fb ads\", \"instagram ads\", \"meta advertising\"],\n  \"Google Ads\": [\"google ads\", \"google ad\", \"google adwords\", \"adwords\", \"local services ads\"],\n  \"TikTok Ads\": [\"tiktok ads\", \"tik tok ads\"],\n  \"Google Analytics\": [\"google analytics\", \"ga4\"],\n  \"Looker Studio\": [\"looker studio\", \"google data studio\", \"data studio\"],\n  \"Copywriting\": [\"copywriting\", \"ad copy\", \"copywriter\"],\n  \"Shopify\": [\"shopify\"],\n  \"LinkedIn Ads\": [\"linkedin ads\"],\n  \"Executive Assistant\": [\"executive assistant\", \"exec assistant\", \"executive assistants\"],\n  \"QuickBooks Online\": [\"quickbooks online\", \"quickbooks\", \"qbo\", \"quick books\"],\n  \"Xero\": [\"xero\"],\n  \"Calendar management\": [\"calendar management\", \"managed calendars\", \"calendars across\"],\n  \"Google Workspace\": [\"google workspace\", \"g suite\", \"gsuite\"],\n  \"Microsoft Office\": [\"microsoft office\", \"ms office\", \"excel\"],\n  \"Bookkeeping\": [\"bookkeeping\", \"bookkeeper\", \"keep our books\", \"kept the books\"],\n  \"Data entry\": [\"data entry\"],\n  \"Clio\": [\"clio\"],\n};\n\nconst LANGUAGES = {\n  \"English\": [\"english\"], \"Arabic\": [\"arabic\", \"arabe\"], \"French\": [\"french\", \"français\", \"francais\"],\n  \"Spanish\": [\"spanish\", \"español\", \"espanol\", \"castellano\"], \"Portuguese\": [\"portuguese\", \"português\", \"portugues\"],\n  \"Tagalog\": [\"tagalog\", \"filipino\"], \"Urdu\": [\"urdu\"], \"Hindi\": [\"hindi\"], \"Malayalam\": [\"malayalam\"],\n  \"Swahili\": [\"swahili\", \"kiswahili\"], \"Zulu\": [\"zulu\", \"isizulu\"], \"Polish\": [\"polish\"], \"Romanian\": [\"romanian\"],\n  \"Twi\": [\"twi\"], \"German\": [\"german\", \"deutsch\"], \"Italian\": [\"italian\"], \"Turkish\": [\"turkish\"], \"Russian\": [\"russian\"],\n  \"Mandarin\": [\"mandarin\", \"chinese\"], \"Japanese\": [\"japanese\"], \"Dutch\": [\"dutch\"], \"Bengali\": [\"bengali\"],\n};\n\nconst LEVEL_RANK = { basic: 1, professional: 2, fluent: 3, native: 4 };\n\nconst LEVEL_WORDS = { basic: \"basic\", professional: \"conversational\", fluent: \"fluent\", native: \"native\" };\n\nfunction normText(s) {\n  return \" \" + String(s || \"\").toLowerCase()\n    .normalize(\"NFKD\").replace(/[\\u0300-\\u036f]/g, \"\")\n    .replace(/[^a-z0-9+#.&]+/g, \" \")\n    .replace(/\\.(\\s|$)/g, \" \")\n    .replace(/\\s+/g, \" \").trim() + \" \";\n}\n\nconst ALIAS_INDEX = (() => {\n  const idx = [];\n  for (const [name, aliases] of Object.entries(SKILLS)) for (const a of [name, ...aliases]) idx.push([normText(a).trim(), name]);\n  return idx.sort((x, y) => y[0].length - x[0].length);\n})();\n\nfunction canonicalSkill(term) {\n  const t = normText(term).trim();\n  if (!t) return null;\n  for (const [a, name] of ALIAS_INDEX) if (a === t) return name;\n  return null;\n}\n\nfunction canonicalLanguage(term) {\n  const t = normText(term).trim();\n  for (const [name, aliases] of Object.entries(LANGUAGES)) if (t === normText(name).trim() || aliases.some((a) => normText(a).trim() === t)) return name;\n  return null;\n}\n\nfunction textHasPhrase(text, phrase) {\n  const p = normText(phrase).trim();\n  return !!p && normText(text).includes(` ${p} `);\n}\n\nconst COMMON = new Set((\"a an the and or with who whom has have having had is are be been worked work working works experience experienced experiences \" +\n  \"years year yrs yr of in on at as for to from by any anyone someone somebody everyone people person persons candidate candidates developer developers \" +\n  \"dev devs engineer engineers specialist specialists expert experts buyer buyers manager managers assistant assistants list find show give me us our \" +\n  \"that also both plus least more than over above or more minimum min do does did know knows knowing use uses using used run runs running ran \" +\n  \"can could should would good strong solid real hands hand background skills skill knowledge speak speaks speaking spoken fluent native language \" +\n  \"languages based located living live lives clients client set up setup done do please need want looking look all every top best which what \" +\n  \"who's whos whose with? job jobs role roles media people? ideally preferably bonus nice\").split(/\\s+/));\n\nconst COUNTRIES = [\"Lebanon\", \"Egypt\", \"Jordan\", \"Morocco\", \"Philippines\", \"Mexico\", \"Colombia\", \"Argentina\", \"Peru\", \"Chile\", \"Brazil\", \"Pakistan\",\n  \"India\", \"Kenya\", \"South Africa\", \"Poland\", \"Romania\", \"Ghana\", \"Nigeria\", \"Ukraine\", \"Tunisia\", \"United Arab Emirates\", \"Saudi Arabia\", \"Turkey\"];\n\nconst REGIONS = {\n  \"latam\": [\"Mexico\", \"Colombia\", \"Argentina\", \"Peru\", \"Chile\", \"Brazil\"], \"latin america\": [\"Mexico\", \"Colombia\", \"Argentina\", \"Peru\", \"Chile\", \"Brazil\"],\n  \"middle east\": [\"Lebanon\", \"Egypt\", \"Jordan\", \"United Arab Emirates\", \"Saudi Arabia\"], \"mena\": [\"Lebanon\", \"Egypt\", \"Jordan\", \"Morocco\", \"Tunisia\"],\n  \"africa\": [\"Kenya\", \"South Africa\", \"Ghana\", \"Nigeria\", \"Egypt\", \"Morocco\"], \"europe\": [\"Poland\", \"Romania\", \"Ukraine\"],\n  \"asia\": [\"Philippines\", \"India\", \"Pakistan\"],\n};\n\nfunction canonicalPlace(term) {\n  const t = normText(term).trim();\n  if (REGIONS[t]) return REGIONS[t];\n  const c = COUNTRIES.find((x) => normText(x).trim() === t || (t === \"the philippines\" && x === \"Philippines\") || (t === \"uae\" && x === \"United Arab Emirates\"));\n  return c ? [c] : null;\n}\n\nfunction makeRequirement({ term, kind, min_years = 0, level = \"any\", must = true }) {\n  const t = cleanText(term, 80);\n  if (!t) return null;\n  const yrs = Math.max(0, Math.min(40, Number(min_years) || 0));\n  const lang = canonicalLanguage(t);\n  if (lang && kind !== \"skill\") return { type: \"language\", language: lang, min_level: level === \"native\" ? \"native\" : level === \"fluent\" ? \"fluent\" : \"professional\", must: !!must, term: t };\n  const place = kind === \"place\" ? canonicalPlace(t) : null;\n  if (place) return { type: \"place\", countries: place, must: !!must, term: t };\n  if (kind === \"total_experience\") return yrs ? { type: \"total_years\", min_years: yrs, must: !!must, term: t } : null;\n  // \"Zapier or Make\", \"Zendesk/Freshdesk\": any one of them is enough\n  const alts = t.split(/\\s+or\\s+|\\s*\\/\\s*|,\\s*/i).map((x) => canonicalSkill(x.trim())).filter(Boolean);\n  if (alts.length >= 2) return { type: \"skill_any\", skills: [...new Set(alts)], min_years: yrs, must: !!must, term: t };\n  const words = normText(t).trim().split(\" \").filter((w) => !COMMON.has(w));\n  const skill = canonicalSkill(t) || (words.length ? canonicalSkill(words.join(\" \")) : null);\n  if (skill) return { type: \"skill\", skill, min_years: yrs, must: !!must, term: t };\n  if (!words.length) return null; // \"developers\", \"people\"... not a requirement\n  return { type: \"keyword\", phrase: words.join(\" \"), min_years: 0, must: !!must, term: t, years_ignored: yrs > 0 };\n}\n\nfunction validateAiQuery(raw) {\n  const list = (raw && Array.isArray(raw.requirements)) ? raw.requirements : null;\n  if (!list) throw new Error(\"AI answer has no requirements list\");\n  return mergeRequirements(list.map(makeRequirement).filter(Boolean));\n}\n\nfunction mergeRequirements(reqs) {\n  const out = [];\n  for (const r of reqs) {\n    const key = r.type + \":\" + (r.skill || (r.skills || []).join(\"|\") || r.language || r.phrase || (r.countries || []).join(\",\") || r.min_years);\n    const prev = out.find((x) => x._k === key);\n    if (prev) { prev.min_years = Math.max(prev.min_years || 0, r.min_years || 0); prev.must = prev.must || r.must; }\n    else out.push({ ...r, _k: key });\n  }\n  return out.map(({ _k, ...r }) => r);\n}\n\nfunction understandQuestion(geminiResponse, question) {\n  try {\n    const reqs = validateAiQuery(geminiJson(geminiResponse));\n    if (reqs.length) return { reqs, how: \"AI\" };\n    const rules = parseQuestionRules(question);\n    return { reqs: rules, how: rules.length ? \"backup rules (the AI found no requirement)\" : \"AI\" };\n  } catch (e) {\n    return { reqs: parseQuestionRules(question), how: \"backup rules (AI unavailable: \" + e.message + \")\" };\n  }\n}\n\nconst SKILL_ALIASES = Object.entries(SKILLS).flatMap(([n, a]) => [n, ...a].map((x) => [normText(x).trim(), n])).sort((x, y) => y[0].length - x[0].length);\n\nfunction parseQuestionRules(question) {\n  const words = normText(question).trim().split(\" \");\n  const reqs = [];\n  const used = new Array(words.length).fill(false);\n  const optional = (i) => words.slice(Math.max(0, i - 4), i).some((w) => [\"nice\", \"bonus\", \"ideally\", \"preferably\", \"optional\", \"plus\"].includes(w));\n  // skills (longest spelling first), with the word after it checked: \"salesforce cpq\" is not \"salesforce\"\n  for (let i = 0; i < words.length; i++) {\n    if (used[i]) continue;\n    for (const [alias, name] of SKILL_ALIASES) {\n      const aw = alias.split(\" \");\n      if (words.slice(i, i + aw.length).join(\" \") !== alias) continue;\n      if (alias === \"make\" || alias === \"ts\" || alias === \"js\") continue;\n      const next = words[i + aw.length];\n      const r = next && !COMMON.has(next) && !SKILL_ALIASES.some(([a]) => a.split(\" \")[0] === next) && !canonicalLanguage(next) && !/^\\d/.test(next)\n        ? { type: \"keyword\", phrase: alias + \" \" + next, min_years: 0, must: !optional(i), term: alias + \" \" + next, at: i, end: i + aw.length + 1 }\n        : { type: \"skill\", skill: name, min_years: 0, must: !optional(i), term: alias, at: i, end: i + aw.length };\n      for (let k = i; k < r.end; k++) used[k] = true;\n      reqs.push(r);\n      break;\n    }\n  }\n  // languages\n  words.forEach((w, i) => {\n    const l = canonicalLanguage(w);\n    if (!l || used[i]) return;\n    const near = words.slice(Math.max(0, i - 3), i + 2);\n    const level = near.includes(\"native\") ? \"native\" : near.includes(\"fluent\") ? \"fluent\" : \"professional\";\n    reqs.push({ type: \"language\", language: l, min_level: level, must: !optional(i), term: w, at: i });\n    used[i] = true;\n  });\n  // places\n  const qn = normText(question);\n  for (const k of [...Object.keys(REGIONS), ...COUNTRIES.map((c) => normText(c).trim())]) {\n    if (qn.includes(` ${k} `)) { const pl = canonicalPlace(k); if (pl) reqs.push({ type: \"place\", countries: pl, must: true, term: k, at: words.indexOf(k.split(\" \")[0]) }); }\n  }\n  // years: \"3+ years of X\", \"at least 4 years of X\", \"X 3 years or more\", \"10+ years of experience\"\n  words.forEach((w, i) => {\n    const m = w.match(/^(\\d{1,2})\\+?$/);\n    if (!m || !/^(years?|yrs?)$/.test(words[i + 1] || \"\")) return;\n    const n = Number(m[1]);\n    const skillReqs = reqs.filter((r) => r.type === \"skill\");\n    const after = skillReqs.filter((r) => r.at > i).sort((a, b) => a.at - b.at)[0];\n    const before = skillReqs.filter((r) => r.at < i).sort((a, b) => b.at - a.at)[0];\n    const target = after && after.at - i <= 8 ? after : before && i - before.at <= 6 ? before : after || null;\n    if (target) target.min_years = Math.max(target.min_years, n);\n    else reqs.push({ type: \"total_years\", min_years: n, must: true, term: `${n}+ years`, at: i });\n  });\n  return mergeRequirements(reqs.map(({ at, end, ...r }) => r));\n}\n\nfunction describeQuery(reqs) {\n  return reqs.map((r) => {\n    const opt = r.must ? \"\" : \" (nice to have)\";\n    if (r.type === \"skill\") return `${r.skill}${r.min_years ? ` ≥ ${r.min_years} yrs` : \"\"}${opt}`;\n    if (r.type === \"skill_any\") return `${r.skills.join(\" or \")}${r.min_years ? ` ≥ ${r.min_years} yrs` : \"\"}${opt}`;\n    if (r.type === \"language\") return `${r.min_level === \"professional\" ? \"speaks \" : r.min_level + \" \"}${r.language}${opt}`;\n    if (r.type === \"place\") return `based in ${r.countries.join(\" / \")}${opt}`;\n    if (r.type === \"total_years\") return `${r.min_years}+ years of work overall${opt}`;\n    return `\"${r.phrase}\" written in the CV${opt}`;\n  }).join(\" · \");\n}\n\nconst yrs = (months) => Math.round((months / 12) * 10) / 10;\n\nconst fmtYears = (months) => `${yrs(months)} yr${yrs(months) === 1 ? \"\" : \"s\"}`;\n\nconst shortYm = (ym) => (ym === \"present\" ? \"now\" : ym.slice(0, 4));\n\nfunction jobsWith(c, skill) {\n  return (c.profile.jobs || []).filter((j) => (j.skills || []).includes(skill));\n}\n\nfunction checkRequirement(r, c) {\n  const p = c.profile;\n  if (r.type === \"skill\") {\n    const months = (p.skill_months || {})[r.skill] || 0;\n    const listed = (p.skills || []).includes(r.skill);\n    const js = jobsWith(c, r.skill);\n    const where = js.length ? ` (since ${shortYm(js[js.length - 1].start)}, latest at ${js[0].company})` : \"\";\n    if (!months && !listed) return { m: 0, gap: `no ${r.skill} in CV` };\n    if (!r.min_years) return { m: 1, fact: months ? `${r.skill} ${fmtYears(months)}${where}` : `${r.skill} (listed in skills)`, months };\n    if (months >= r.min_years * 12) return { m: 1, fact: `${r.skill} ${fmtYears(months)}${where}`, months, extra: months / (r.min_years * 12) - 1 };\n    if (months > 0) return { m: Math.min(0.8, months / (r.min_years * 12)), fact: `${r.skill} ${fmtYears(months)}${where}`, gap: `${r.skill} ${fmtYears(months)}, needs ${r.min_years}`, months };\n    return { m: 0.3, fact: `${r.skill} listed`, gap: `${r.skill} listed, but no job with dates shows it` };\n  }\n  if (r.type === \"skill_any\") {\n    const tries = r.skills.map((s) => checkRequirement({ ...r, type: \"skill\", skill: s }, c)).sort((a, b) => b.m - a.m || (b.months || 0) - (a.months || 0));\n    const best = tries[0];\n    return best.m > 0 ? best : { m: 0, gap: `none of ${r.skills.join(\" / \")}` };\n  }\n  if (r.type === \"language\") {\n    const l = (p.languages || []).find((x) => x.name === r.language);\n    if (!l) return { m: 0, gap: `no ${r.language}` };\n    const have = LEVEL_RANK[l.level] || 0, need = LEVEL_RANK[r.min_level] || 2;\n    if (have >= need) return { m: 1, fact: `${r.language}: ${l.as_written || LEVEL_WORDS[l.level]}` };\n    if (l.level === \"basic\") return { m: 0, gap: `${r.language} only basic` };\n    return { m: 0.5, fact: `${r.language}: ${l.as_written || LEVEL_WORDS[l.level]}`, gap: `${r.language} ${LEVEL_WORDS[l.level]}, wanted ${r.min_level}` };\n  }\n  if (r.type === \"keyword\") {\n    return textHasPhrase(c.text, r.phrase) ? { m: 1, fact: `CV mentions \"${r.phrase}\"` } : { m: 0, gap: `\"${r.phrase}\" not in CV` };\n  }\n  if (r.type === \"place\") {\n    const ok = r.countries.some((k) => normText(p.country).trim() === normText(k).trim());\n    return ok ? { m: 1, fact: `${p.city ? p.city + \", \" : \"\"}${p.country}` } : { m: 0, gap: `based in ${p.country || \"unknown\"}` };\n  }\n  if (r.type === \"total_years\") {\n    const t = p.total_months || 0;\n    if (t >= r.min_years * 12) return { m: 1, fact: `${fmtYears(t)} of work`, months: t };\n    return t ? { m: Math.min(0.8, t / (r.min_years * 12)), fact: `${fmtYears(t)} of work`, gap: `${fmtYears(t)} of work, needs ${r.min_years}` } : { m: 0, gap: \"no dated jobs\" };\n  }\n  return { m: 0, gap: \"unknown requirement\" };\n}\n\nfunction scoreCandidate(reqs, c) {\n  const checks = reqs.map((r) => ({ r, ...checkRequirement(r, c) }));\n  const musts = checks.filter((x) => x.r.must), nice = checks.filter((x) => !x.r.must);\n  const avg = (a) => (a.length ? a.reduce((s, x) => s + x.m, 0) / a.length : null);\n  const mAvg = avg(musts) ?? 1, nAvg = avg(nice);\n  const depthParts = checks.filter((x) => x.r.must && x.m === 1 && x.extra !== undefined).map((x) => Math.min(1, x.extra));\n  // experience backed by dated jobs counts; a skill only listed in a \"Skills\" section adds no depth\n  const depthMonths = checks.filter((x) => (x.r.type === \"skill\" || x.r.type === \"skill_any\") && x.m > 0).map((x) => Math.min(1, (x.months || 0) / 96));\n  const depth = depthParts.length ? avg(depthParts.map((m) => ({ m }))) : depthMonths.length ? avg(depthMonths.map((m) => ({ m }))) : 0.5;\n  const score = Math.round(75 * mAvg + 15 * (nAvg === null ? mAvg : nAvg) + 10 * depth);\n  const excluded = musts.some((x) => x.m === 0);\n  const strong = !excluded && musts.every((x) => x.m === 1);\n  return { score: excluded ? 0 : score, label: excluded ? \"no\" : strong ? \"strong\" : \"close\", checks };\n}\n\nfunction money(c) {\n  const p = c.profile, bits = [];\n  if (p.city || p.country) bits.push([p.city, p.country].filter(Boolean).join(\", \"));\n  if (p.rate) bits.push(`$${p.rate}/hr`);\n  if (p.availability) bits.push(p.availability);\n  return bits.join(\" · \");\n}\n\nfunction reasonLines(result, c, { budgetMax = null } = {}) {\n  const musts = result.checks.filter((x) => x.r.must), nice = result.checks.filter((x) => !x.r.must);\n  const l1 = musts.map((x) => (x.m === 1 ? \"✓ \" : \"~ \") + (x.fact || x.gap)).join(\" · \") || \"Matches the request\";\n  const parts = [];\n  const gaps = musts.filter((x) => x.m < 1).map((x) => x.gap);\n  if (gaps.length) parts.push(\"Short on: \" + gaps.join(\", \"));\n  const niceHave = nice.filter((x) => x.m >= 1).map((x) => x.fact.split(\" (\")[0]);\n  const niceNone = nice.filter((x) => x.m === 0).map((x) => (x.r.skill || (x.r.skills || []).join(\"/\") || x.r.language || x.r.phrase));\n  const nicePart = nice.filter((x) => x.m > 0 && x.m < 1).map((x) => x.gap);\n  if (niceHave.length) parts.push(\"Bonus: \" + niceHave.join(\", \"));\n  if (nicePart.length) parts.push(nicePart.join(\", \"));\n  if (niceNone.length && parts.length < 3) parts.push(\"No \" + niceNone.join(\", \"));\n  const m = money(c);\n  if (m) parts.push(m + (budgetMax && c.profile.rate && c.profile.rate > budgetMax ? \" ⚠ above budget\" : \"\"));\n  return [truncate(l1, 170), truncate(parts.join(\" · \"), 170)];\n}\n\nconst truncate = (s, n) => (s.length > n ? s.slice(0, n - 1) + \"…\" : s);\n\nfunction cvLabel(c) {\n  const d = c.cv_date || (c.profile && c.profile.cv_date);\n  const when = d ? ` (CV dated ${monthName(d)})` : c.received_at ? ` (received ${String(c.received_at).slice(0, 10)})` : \"\";\n  return `${c.cv_file}${when}${c.read_by_ocr ? \" · read from a scan\" : \"\"}`;\n}\n\nfunction monthName(ym) {\n  const [y, m] = String(ym).split(\"-\");\n  return [\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\", \"Jul\", \"Aug\", \"Sep\", \"Oct\", \"Nov\", \"Dec\"][Number(m) - 1] + \" \" + y;\n}\n\nfunction search(reqs, candidates, { mode = \"ask\", limit = 5, budgetMax = null } = {}) {\n  if (!reqs.length) return { matches: [], close: [], no_match: true, message: \"I couldn't find any requirement in that question. Try e.g. “who has 3+ years of GoHighLevel and speaks Arabic?”\", understood: \"\" };\n  const scored = candidates.map((c) => ({ c, ...scoreCandidate(reqs, c) }))\n    .filter((x) => x.label !== \"no\")\n    .sort((a, b) => b.score - a.score || (b.c.cv_date || \"\").localeCompare(a.c.cv_date || \"\") || a.c.full_name.localeCompare(b.c.full_name));\n  const toOut = (x, i) => {\n    const [r1, r2] = reasonLines(x, x.c, { budgetMax });\n    return { rank: i + 1, candidate_id: x.c.candidate_id, version_id: x.c.version_id, name: x.c.full_name, score: x.score, label: x.label, reason1: r1, reason2: r2, cv: cvLabel(x.c), cv_file: x.c.cv_file };\n  };\n  const strong = scored.filter((x) => x.label === \"strong\");\n  const close = scored.filter((x) => x.label === \"close\");\n  const understood = describeQuery(reqs);\n  let matches, closeOut;\n  if (mode === \"shortlist\") {\n    matches = [...strong, ...close].slice(0, limit).map(toOut);\n    closeOut = [];\n  } else {\n    matches = strong.slice(0, limit).map(toOut);\n    closeOut = close.slice(0, 3).map((x, i) => toOut(x, i));\n  }\n  const no_match = strong.length === 0 && (mode === \"ask\" || close.length === 0);\n  let message;\n  if (no_match) message = \"No good match in the CV bank. \" + closestHint(reqs, candidates);\n  else if (mode === \"ask\") message = `${strong.length} ${strong.length === 1 ? \"person matches\" : \"people match\"}${strong.length > limit ? `, here are the top ${limit}` : \"\"}.`;\n  else message = strong.length >= limit ? `Top ${limit} strong matches.` : `${strong.length} strong match${strong.length === 1 ? \"\" : \"es\"}${matches.length > strong.length ? `, plus ${matches.length - strong.length} close match${matches.length - strong.length === 1 ? \"\" : \"es\"} (marked)` : \"\"}.`;\n  return { matches, close: closeOut, no_match, message, understood, total_strong: strong.length };\n}\n\nfunction closestHint(reqs, candidates) {\n  const hints = [];\n  for (const r of reqs.filter((x) => x.must)) {\n    const have = candidates.map((c) => ({ c, ...checkRequirement({ ...r, min_years: 0 }, c) })).filter((x) => x.m > 0);\n    if (!have.length) {\n      hints.push(r.type === \"keyword\" ? `No CV mentions \"${r.phrase}\".` : r.type === \"skill\" ? `No CV mentions ${r.skill}.` : r.type === \"skill_any\" ? `No CV mentions ${r.skills.join(\" or \")}.` : r.type === \"language\" ? `Nobody lists ${r.language}.` : `Nobody is based in ${(r.countries || []).join(\"/\")}.`);\n    } else if (r.type === \"skill\" && r.min_years) {\n      const best = candidates.map((c) => ({ c, m: (c.profile.skill_months || {})[r.skill] || 0 })).sort((a, b) => b.m - a.m)[0];\n      if (best && best.m < r.min_years * 12) hints.push(`The most ${r.skill} experience in the CV bank is ${fmtYears(best.m)} (${best.c.full_name}).`);\n    }\n  }\n  return hints.join(\" \") || \"Some people meet part of it, but nobody meets every must-have.\";\n}\n\nconst section = (text) => ({ type: \"section\", text: { type: \"mrkdwn\", text: String(text).slice(0, 2990) } });\n\nconst context = (text) => ({ type: \"context\", elements: [{ type: \"mrkdwn\", text: String(text).slice(0, 2990) }] });\n\nfunction itemText(it) {\n  const tag = it.label === \"close\" ? \"⚠️ close match\" : \"✅ strong match\";\n  return `*${it.rank}. ${it.name}* — *${it.score}/100* ${tag}\\n${it.reason1}\\n${it.reason2}\\n📄 _${it.cv_label || it.cv}_`;\n}\n\nfunction askBlocks(question, result, { unreadable = 0, portalUrl = \"\", askedBy = \"\" } = {}) {\n  const blocks = [section(`${askedBy ? `<@${askedBy}> asked` : \"You asked\"}: *${question}*\\n_I looked for: ${result.understood || \"—\"}_`)];\n  if (result.no_match) blocks.push(section(`🚫 *${result.message}*\\nI won't suggest anyone who doesn't meet every must-have.`));\n  else {\n    blocks.push(section(`*${result.message}*`));\n    for (const it of result.matches) blocks.push(section(itemText({ ...it, cv_label: it.cv })));\n  }\n  if (result.close && result.close.length) blocks.push(context(\"Close, but not a match: \" + result.close.map((c) => `${c.name} (${c.reason2.split(\" · \")[0].replace(/^Short on: /, \"short on \")})`).join(\"; \")));\n  if (unreadable) blocks.push(context(`⚠️ ${unreadable} CV file(s) couldn't be read and are not searched. See the portal.`));\n  return blocks;\n}\n\nconst rank = (l) => ({ basic: 1, professional: 2, fluent: 3, native: 4 })[l] || 0;\n\nfunction sqlLogAsk(source, user, question, understood, result) {\n  return `insert into ask_log (source, asked_by, question, understood, result) values (${sqlText(source)}, ${sqlText(user)}, ${sqlText(question)}, ${sqlText(understood)}, ${sqlJson(result)}) returning id`;\n}\n\n// ===== this step =====\nconst q = $('Read the question (Code in JavaScript)').first().json;\nconst s = $('Load settings (Execute a SQL query)').first().json;\nconst { reqs, how } = understandQuestion($('Gemini: understand the question (HTTP Request)').first().json, q.question);\nconst row = $input.first().json;\nconst r = search(reqs, row.candidates || [], { mode: 'ask' });\nconst slack = { response_type: 'in_channel', replace_original: false, text: r.message, blocks: askBlocks(q.question, r, { unreadable: row.unreadable, askedBy: q.user, portalUrl: s.portal_url }) };\nconst api = { ok: true, question: q.question, understood: r.understood, how, no_match: r.no_match, message: r.message,\n  matches: r.matches.map((m) => ({ name: m.name, score: m.score, reason1: m.reason1, reason2: m.reason2, cv: m.cv })),\n  close: r.close.map((m) => ({ name: m.name, score: m.score, reason2: m.reason2 })), unreadable: row.unreadable };\nreturn [{ json: { from: q.from, response_url: q.response_url, slack, code: 200, body: api,\n  sql: sqlLogAsk(q.from === 'slack' ? 'slack' : q.source, q.user, q.question, r.understood, api) } }];\n"
+      },
+      "id": "8f614787-7acf-4457-8da2-50ce9a243ed2",
+      "name": "Search + score (Code in JavaScript)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2080,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "{{ $json.sql }}",
+        "options": {}
+      },
+      "id": "793be493-ee65-4273-adf6-ee1096e3984f",
+      "name": "Log the question (Execute a SQL query)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        2336,
+        224
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "qy9GPRfPZaw8ItZb",
+          "name": "AA-RC Supabase"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "2a4c87dd-1f75-4523-a79d-fc52c1f9cbd3",
+              "leftValue": "={{ $('Search + score (Code in JavaScript)').first().json.from === 'slack' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "2e4d8059-456d-4c48-a02c-d16d3a08b199",
+      "name": "Asked in Slack? (If)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2592,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Search + score (Code in JavaScript)').first().json.response_url }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($('Search + score (Code in JavaScript)').first().json.slack) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "64789ba4-50b5-42f8-bf3a-d9994b54413e",
+      "name": "Slack: post the answer (HTTP Request)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2880,
+        112
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { code: 200, body: $('Search + score (Code in JavaScript)').first().json.body } }];\n"
+      },
+      "id": "0b903032-4e4b-43e0-aedb-cbec22a0571f",
+      "name": "Portal answer (Code in JavaScript)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2880,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "responseCode": "={{ $json.code || 200 }}"
+        }
+      },
+      "id": "1e011833-7f59-4021-a4ed-40d0b05ce5e3",
+      "name": "Answer the portal (Respond to Webhook)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        3136,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "2fe2a85d-012a-48fa-a065-90c5deac1f45",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1136,
+        240
+      ],
+      "id": "dd6fc807-ad00-4aa7-b0ce-000f44eb25ae",
+      "name": "Portal question OK? (If)"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "responseCode": "={{ $json.code || 200 }}"
+        }
+      },
+      "id": "64f34024-bb56-4433-a522-0aaa1bbbcc15",
+      "name": "Answer the portal (bad request) (Respond to Webhook)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1376,
+        336
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Slack /aa-ask (Webhook)": {
+      "main": [
+        [
+          {
+            "node": "Keep the raw request (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep the raw request (Code in JavaScript)": {
+      "main": [
+        [
+          {
+            "node": "Load settings (Execute a SQL query)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Portal ask API (Webhook)": {
+      "main": [
+        [
+          {
+            "node": "Load settings (Execute a SQL query)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load settings (Execute a SQL query)": {
+      "main": [
+        [
+          {
+            "node": "Read the question (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read the question (Code in JavaScript)": {
+      "main": [
+        [
+          {
+            "node": "From Slack? (If)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "From Slack? (If)": {
+      "main": [
+        [
+          {
+            "node": "Answer Slack now (within 3 s) (Respond to Webhook)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Portal question OK? (If)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Answer Slack now (within 3 s) (Respond to Webhook)": {
+      "main": [
+        [
+          {
+            "node": "Slack question OK? (If)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack question OK? (If)": {
+      "main": [
+        [
+          {
+            "node": "Gemini: understand the question (HTTP Request)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini: understand the question (HTTP Request)": {
+      "main": [
+        [
+          {
+            "node": "Load the CV bank (Execute a SQL query)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search + score (Code in JavaScript)": {
+      "main": [
+        [
+          {
+            "node": "Log the question (Execute a SQL query)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log the question (Execute a SQL query)": {
+      "main": [
+        [
+          {
+            "node": "Asked in Slack? (If)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load the CV bank (Execute a SQL query)": {
+      "main": [
+        [
+          {
+            "node": "Search + score (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Portal answer (Code in JavaScript)": {
+      "main": [
+        [
+          {
+            "node": "Answer the portal (Respond to Webhook)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Asked in Slack? (If)": {
+      "main": [
+        [
+          {
+            "node": "Slack: post the answer (HTTP Request)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Portal answer (Code in JavaScript)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Portal question OK? (If)": {
+      "main": [
+        [
+          {
+            "node": "Gemini: understand the question (HTTP Request)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Answer the portal (bad request) (Respond to Webhook)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "AG4UIECo3uGZlSG1",
+    "timezone": "Asia/Beirut",
+    "callerPolicy": "workflowsFromSameOwner",
+    "executionTimeout": 300,
+    "availableInMCP": false,
+    "redactCallerExecutions": true
+  },
+  "versionId": "bc1612c4-70e7-4967-878c-7d610c8e136d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c3005fb383106b154c0cabcf7e6068a406c213ecf488ca0f944eb6a0246db863"
+  },
+  "nodeGroups": [],
+  "id": "n6wtuOM1N6Xb2A4D",
+  "tags": []
+}
