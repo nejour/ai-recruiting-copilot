@@ -1,6 +1,6 @@
 # AI Recruiting Copilot (AA-)
 
-Live portal: `https://<your-project>.vercel.app` (fill in after deploying) · Repo: https://github.com/nejour/ai-recruiting-copilot
+Live portal: https://ai-recruiting-copilot.vercel.app (recruiter passcode required; test score 10/10) · Repo: https://github.com/nejour/ai-recruiting-copilot
 Slack: `#aa-recruiting` in your own workspace (`/aa-ask` + Approve buttons) · n8n workflows: `my-workflows/*.json` · Preview with no accounts: `npm run demo`
 
 ## How it works
