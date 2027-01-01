@@ -583,7 +583,7 @@
       ]
     }
   },
-  "active": false,
+  "active": true,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
@@ -591,11 +591,9 @@
     "errorWorkflow": "AG4UIECo3uGZlSG1",
     "timezone": "Asia/Beirut",
     "callerPolicy": "workflowsFromSameOwner",
-    "executionTimeout": 300,
-    "availableInMCP": false,
-    "redactCallerExecutions": true
+    "availableInMCP": false
   },
-  "versionId": "8cc02e64-7cef-4138-9400-6810a1346c7a",
+  "versionId": "ec00a505-9ea0-47d3-8ef8-7fa4c811d131",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "c3005fb383106b154c0cabcf7e6068a406c213ecf488ca0f944eb6a0246db863"

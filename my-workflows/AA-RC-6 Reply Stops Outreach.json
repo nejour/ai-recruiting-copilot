@@ -422,11 +422,9 @@
     "errorWorkflow": "AG4UIECo3uGZlSG1",
     "timezone": "Asia/Beirut",
     "callerPolicy": "workflowsFromSameOwner",
-    "executionTimeout": 300,
-    "availableInMCP": false,
-    "redactCallerExecutions": true
+    "availableInMCP": false
   },
-  "versionId": "053fe3af-881a-40fc-8e0f-f08f1fa509d2",
+  "versionId": "67845eb8-612b-4361-9f28-41c1868c2121",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "c3005fb383106b154c0cabcf7e6068a406c213ecf488ca0f944eb6a0246db863"
