@@ -3,6 +3,7 @@
 Live portal: https://ai-recruiting-copilot.vercel.app (recruiter passcode required; test score 10/10) · Repo: https://github.com/nejour/ai-recruiting-copilot
 
 Demo video (Loom): https://www.loom.com/share/ec1ab20db8824b11a4b3a28635183a0f
+
 Slack: `#aa-recruiting` in your own workspace (`/aa-ask` + Approve buttons) · n8n workflows: `my-workflows/*.json` · Preview with no accounts: `npm run demo`
 
 ## How it works
